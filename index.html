@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>8 дорог неба: туры, лечение и экскурсии на Хайнане</title>
+<meta name="claude:search" content="Сайт турагентства «8 дорог неба»: отдых, лечение и экскурсии на острове Хайнань (Санья). Подборщик туров и экскурсий с отправкой заявки в WhatsApp, популярные экскурсии, бухты, блок доверия. Кремовый фон с контурными пагодами и полупрозрачные карточки в стиле нефрита.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF8EA;--ink:#3F360F;--txt:#5B4E1B;--mut:#7A6D3F;--jade:#2F7D68;--gold:#C9A227;--g1:#14604A;
+  --grad:linear-gradient(100deg,#2F7D68 0%,#6E9A4E 55%,#A8861A 100%);
+  --f:'Montserrat','Segoe UI',Roboto,Arial,sans-serif;--fh:var(--f);
+  --pg:url(assets/pagoda.webp);
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 1rem/1.55 var(--f);padding-bottom:150px;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+a{color:inherit;text-decoration:none}svg{display:block}
+:focus-visible{outline:3px solid var(--jade);outline-offset:3px;border-radius:8px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.todo{background:rgba(244,182,63,.3);border-radius:4px;padding:0 4px}
+.grad{background:var(--grad);color:#fff}
+h1,h2,h3{color:var(--ink)}
+
+/* background layer */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pg{position:absolute;top:6vh;left:-4vw;width:min(50vw,380px);aspect-ratio:2/3;background:var(--pg) center/contain no-repeat;opacity:.75}
+.pg.r{left:auto;right:-4vw;transform:scaleX(-1)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px)}
+.o1{width:70vw;height:70vw;max-width:520px;max-height:520px;right:-20vw;top:-8vw;background:rgba(80,160,130,.38)}
+.o2{width:60vw;height:60vw;max-width:460px;max-height:460px;left:-15vw;bottom:-6vw;background:rgba(236,196,76,.34)}
+
+/* glass */
+.glass{position:relative;overflow:hidden;background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(176,216,196,.30));border:1px solid rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 12px 32px rgba(47,125,104,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -10px 24px rgba(120,185,160,.16)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.glass>*{position:relative}
+
+/* burger + menu */
+.burger{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;width:56px;height:56px;border:1px solid rgba(255,255,255,.8);border-radius:16px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 6px 18px rgba(47,125,104,.2);display:grid;place-items:center;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:25;background:rgba(63,54,15,.35)}
+.menu[hidden]{display:none}
+.menu div{position:absolute;right:14px;left:14px;top:calc(env(safe-area-inset-top,0px) + 80px);max-width:340px;margin-left:auto;border-radius:22px;padding:10px;background:rgba(255,252,242,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.menu a{display:block;padding:14px 16px;border-radius:14px;font-weight:600;color:var(--ink)}
+.menu a:active{background:rgba(47,125,104,.12)}
+
+/* header + hero */
+.bar{display:flex;align-items:center;padding-top:14px;min-height:84px}
+.logo img{display:block;height:64px;width:auto}
+.pill{display:block;width:fit-content;max-width:100%;margin:6px auto 14px;padding:8px 22px;border:1.5px solid rgba(201,162,39,.7);border-radius:999px;background:rgba(255,250,230,.75);color:#5A4A10;font-weight:600;font-size:.92rem;text-align:center}
+.hero1{display:flex;align-items:center;gap:6px;padding-bottom:18px}
+.hero1 h1{flex:1;min-width:0;margin:0;font:700 clamp(1.3rem,5.8vw,2.5rem)/1.15 var(--f);letter-spacing:.005em}
+.hphoto{flex:none;width:min(50vw,400px);height:auto;margin-right:-14px}
+
+/* launcher */
+.panel{padding:6px 0 22px}
+.g{display:grid;gap:12px;margin-bottom:12px}.g2{grid-template-columns:1fr 1fr}
+.lc{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:110px;padding:14px;border-radius:24px}
+.lc b{font-weight:700;font-size:.98rem;line-height:1.2;color:var(--ink)}
+.lc.wide{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:84px}
+.ico{display:block;width:48px;height:48px;flex:none}
+.banner{display:flex;align-items:center;gap:14px;min-height:92px;padding:12px 18px;margin-bottom:12px;border-radius:24px;color:#fff;border:1px solid rgba(255,255,255,.45);background:linear-gradient(110deg,rgba(14,77,65,.92) 20%,rgba(47,125,104,.85) 65%,rgba(201,162,39,.85) 130%);box-shadow:0 14px 32px rgba(14,77,65,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.banner b{display:block;font-size:1rem;line-height:1.25;color:#fff}
+
+/* picker */
+.hero2{padding:30px 0 14px}
+.hero2 h2{margin:0 0 16px;font:700 clamp(1.45rem,6.4vw,2.3rem)/1.12 var(--f)}
+.card{border-radius:26px;padding:16px;overflow:visible;background:linear-gradient(140deg,rgba(255,255,255,.7),rgba(190,226,208,.38))}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(47,125,104,.14);margin-bottom:14px}
+.seg button{border:0;border-radius:10px;padding:13px;font:600 1rem var(--f);background:transparent;color:var(--jade);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(47,125,104,.18)}
+.grp[hidden]{display:none}
+.f{display:block;margin-bottom:12px}
+.f>small,.cap{display:block;margin:0 0 5px 4px;font-size:.78rem;font-weight:600;color:var(--mut)}
+.fld{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);border:1px solid rgba(47,125,104,.25);border-radius:14px;padding:0 12px;min-height:54px;position:relative}
+.fld>span{flex:none;display:grid}.fld svg{stroke:#2F7D68}
+.fld select,.fld input,.fld .val{flex:1;min-width:0;width:100%;border:0;background:transparent;font:500 .98rem var(--f);color:var(--ink);padding:15px 0;outline:0;text-align:left}
+.fld select{-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232F7D68' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right 2px center no-repeat;padding-right:22px}
+.fld .val{cursor:pointer}.fld .val.emp{color:var(--mut)}
+.fld:focus-within{box-shadow:0 0 0 3px rgba(47,125,104,.35)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ages{display:grid;gap:8px;margin-bottom:6px}.hint{margin:0 4px 12px;font-size:.78rem;color:var(--mut)}
+.note{margin:2px 4px 14px;font-size:.84rem;font-weight:500;color:var(--jade)}
+.btn{display:block;width:100%;padding:16px;border-radius:999px;text-align:center;font:600 1.02rem var(--f);border:0;cursor:pointer;box-shadow:0 8px 20px rgba(47,125,104,.28)}
+.hr{height:1px;background:rgba(47,125,104,.25);margin:20px 4px 16px}
+.help{text-align:center;margin:0 0 14px;font-size:1rem;color:var(--ink);font-weight:500}
+.cal .pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:12;background:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(63,54,15,.25);padding:12px}
+.pop[hidden]{display:none}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ch b{color:var(--ink);font-size:.95rem}
+.ch button{border:0;background:#EEF3EA;border-radius:10px;width:36px;height:36px;font-size:1.2rem;color:var(--jade);cursor:pointer}
+.ch button:disabled{opacity:.3}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cg i{font-size:.7rem;color:var(--mut);font-style:normal;padding:4px 0}
+.cg button{border:0;background:none;border-radius:10px;padding:9px 0;font:500 .9rem var(--f);color:var(--ink);cursor:pointer}
+.cg button.on{background:#2F7D68;color:#fff}.cg button.ok{background:#E3F0E8;color:#2F7D68;font-weight:700}.cg button:disabled{opacity:.3;cursor:default}
+.fld .val:disabled{cursor:default;opacity:.75}
+
+/* excursions */
+.sec{padding:30px 0 8px}
+.sec h2{margin:0 0 6px;font:700 clamp(1.45rem,6.4vw,2.2rem)/1.12 var(--f)}
+.sec .lead{margin:0 0 16px;color:var(--mut);font-weight:500}
+.mas{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:120px;gap:12px}
+.ph{position:relative;overflow:hidden;border-radius:28px;background-size:cover;background-position:center;cursor:pointer;display:block;color:#fff;border:0;padding:0;font-family:var(--f);text-align:left;box-shadow:0 10px 26px rgba(47,125,104,.22)}
+.ph.w{grid-column:1/-1;grid-row:span 2}.ph.t{grid-row:span 4}.ph.s{grid-row:span 2}
+.ph span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;font-weight:700;font-size:.95rem;line-height:1.2;background:linear-gradient(0deg,rgba(8,40,32,.62),rgba(8,40,32,.22));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ph em{flex:none;width:36px;height:36px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+
+/* why + safe + team */
+.why{padding:36px 0 8px;text-align:center}
+.why h2{margin:0 0 20px;font:700 clamp(1.25rem,5.4vw,1.8rem)/1.22 var(--f)}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wc{border-radius:28px;padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.wc .ico{width:60px;height:60px}
+.wc h3{margin:0;font:700 .98rem/1.25 var(--f)}
+.wc p{margin:0;font-size:.9rem}
+.wc .bt{margin-top:auto;display:block;width:100%;padding:13px 8px;border-radius:999px;font:700 .8rem var(--f);text-transform:uppercase;letter-spacing:.02em}
+.safe{margin-top:24px;border-radius:28px;padding:22px 20px;text-align:left}
+.safe h2{margin:0 0 12px;font:700 1.2rem/1.25 var(--f)}
+.safe ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.safe li{padding-left:26px;position:relative;font-size:.94rem}
+.safe li::before{content:"";position:absolute;left:0;top:.4em;width:14px;height:14px;border-radius:50%;background:var(--grad)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.person{border-radius:24px;padding:18px 12px;text-align:center}
+.person i{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font:700 1.4rem var(--f);font-style:normal}
+.person b{display:block;color:var(--ink)}.person span{font-size:.9rem;color:var(--mut)}
+footer{padding:28px 0 8px;text-align:center;color:var(--mut);font-size:.9rem}
+footer p{margin:0}.flogo{display:block;height:84px;width:auto;margin:0 auto 12px}
+
+/* dock */
+.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;background:rgba(255,251,238,.78);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-radius:28px 28px 0 0;border-top:1px solid rgba(255,255,255,.9);padding:14px 16px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(47,125,104,.16)}
+.dr{display:flex;gap:10px}
+.send{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 0 26px;height:66px;border-radius:999px;font:600 1.08rem/1.15 var(--f);box-shadow:0 8px 20px rgba(47,125,104,.3)}
+.send i{flex:none;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ms{flex:none;width:66px;height:66px;border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.62rem;font-weight:600;letter-spacing:-.01em}
+.ms.wa{background:#4FBF66}.ms.tg{background:#3E8FD0}.ms.mx{background:#3F3FD6}.ms[hidden]{display:none}
+.legal{display:block;margin-top:8px;text-align:center;color:var(--mut);font-size:.7rem;line-height:1.3}
+@media (max-width:400px){.send{font-size:.95rem;padding-left:16px}.ms{width:62px}.send i{width:42px;height:42px}}
+
+.bts{display:grid;gap:10px}
+.btn.alt{background:rgba(255,255,255,.85);color:var(--jade);box-shadow:inset 0 0 0 2px var(--jade)}
+.total{margin:2px 0 10px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid rgba(47,125,104,.25);color:var(--ink);font-weight:500}
+.total b{font-size:1.2rem;color:var(--jade)}.total small{display:block;margin-top:4px;color:var(--mut);font-size:.8rem;font-weight:500}
+.pimg{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 10px}
+body.boot header,body.boot main,body.boot .dock{opacity:0}body header,body main,body .dock{transition:opacity .25s}
+.sl{background-size:cover;background-position:center}
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(63,54,15,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal[hidden]{display:none}
+.mbox{width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,rgba(255,252,242,.97),rgba(226,240,230,.95));color:var(--txt)}
+.mbox h3{margin:0 40px 12px 0;font:700 1.3rem/1.2 var(--f)}
+.mx{position:sticky;top:0;float:right;width:40px;height:40px;border:0;border-radius:50%;background:rgba(47,125,104,.14);color:var(--jade);font-size:1.4rem;cursor:pointer;z-index:2}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px;-webkit-overflow-scrolling:touch}
+.sl{flex:0 0 100%;scroll-snap-align:center;height:210px;border-radius:20px;display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:600}
+.by{margin:0 0 12px}.by b{color:var(--ink)}.by p{margin:2px 0 0;font-size:.92rem}
+.mbox .btn{margin-top:10px}
+@media (min-width:700px){.modal{align-items:center}.mbox{border-radius:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script id="defaults" type="application/json">{"v": 1, "settings": {"noindex": true}, "contacts": {"whatsapp": "77078711702", "waHeal": "8618889909524", "waExc": "8618389266650", "telegram": "iamgalimullin", "channel": "dorog8travel", "max": ""}, "texts": {"slogan": "✦ Мы точно знаем где хорошо", "heroTitle": "ХАЙНАНЬ: отдых, лечение, экскурсии", "cardTours": "Туры на Хайнань", "cardExc": "Экскурсии", "healBanner": "Лечение на Хайнане. Помощь в подборе клиники", "cardBays": "Бухты и отели Саньи", "cardWhy": "Почему нужно выбрать нас", "cardSupport": "Поддержка туристов", "pickerTitle": "Подбор туров и экскурсий", "tabTours": "Туры", "tabExc": "Экскурсии", "bookBtn": "Забронировать", "helpText": "Если вы затрудняетесь с выбором, напишите нам прямо сейчас и мы в режиме реального времени поможем вам определиться с отелем", "helpBtn": "Получить консультацию", "excTitle": "Популярные экскурсии", "excLead": "Наши рекомендации вам", "whyTitle": "Почему отдых на Хайнане лучше забронировать у нас", "whyHealT": "Лечение с результатом", "whyHealP": "Прямые контакты с клиниками и подбор врача, который специализируется именно на вашей проблеме.", "whyHealB": "Узнать больше", "whyGuideT": "Свой гид на острове", "whyGuideP": "Экскурсии проводит гид нашего агентства, а не случайный подрядчик.", "whyChinaT": "Только Китай", "whyChinaP": "Наша специализация — Китай. Подписывайтесь на наш Telegram-канал.", "whyChinaB": "Подписаться", "whySupT": "Поддержка 24/7", "whySupP": "Мы на связи в любое время дня и ночи, без выходных и праздников.", "safeTitle": "«8 дорог неба» — это безопасно", "teamTitle": "Мы и наша команда онлайн", "teamLead": "Поможем выбрать и забронировать тур, ответим на вопросы и поддержим на острове.", "footerText": "Туры, лечение и экскурсии на острове Хайнань", "payNote": "Оплата на месте в юанях, предоплата не нужна.", "excNote": "Детям ниже 100 см бесплатно. Уточняйте у гида заранее."}, "legal": {"ip": "8 ДОРОГ НЕБА", "bin": "851025301023", "notice": "KZ12UWG00017662"}, "team": [{"name": "Галимуллин Рамиль", "role": "Руководитель", "photo": ""}, {"name": "Артем", "role": "Гид на Хайнане", "photo": ""}], "cities": [{"n": "Астана", "mode": "schedule", "active": true, "days": [3, 6], "nights": [6, 9, 13, 16, 20], "extra": [], "blocked": []}, {"n": "Алматы", "mode": "schedule", "active": true, "days": [1, 2, 5], "nights": [3, 7, 10, 14, 17, 21], "extra": [], "blocked": []}, {"n": "Шымкент", "mode": "schedule", "active": true, "days": [4, 6], "nights": [6, 8, 13, 15, 20], "extra": [], "blocked": []}, {"n": "Атырау", "mode": "request", "active": true, "days": [], "nights": [], "extra": [], "blocked": []}, {"n": "Актау", "mode": "request", "active": true, "days": [], "nights": [], "extra": [], "blocked": []}], "tours": ["Санья", "Санья + Хайкоу", "Санья + Чунцин"], "bays": [{"n": "Дадунхай", "text": "Основная бухта для туристов из СНГ: небольшая и активная, много кафе и ресторанов, персонал говорит по-русски. Море часто с волнами, купаться можно только в огороженных местах.", "active": true}, {"n": "Хайтанбэй", "text": "", "active": true}, {"n": "Циньшуй", "text": "", "active": true}, {"n": "Саньябэй", "text": "Городская бухта с самой длинной береговой линией, около 20 км. Купаться можно где хочешь, но вода темнее из-за цвета песка. Кухня в основном китайская, русскоязычных кафе нет.", "active": true}, {"n": "Санья Сити", "text": "", "active": true}, {"n": "Тяньли", "text": "", "active": true}, {"n": "Туфу", "text": "", "active": true}, {"n": "Сяншуй", "text": "", "active": true}, {"n": "Сяодунхай", "text": "", "active": true}, {"n": "Ялонгбэй", "text": "Бухта примерно в 30 минутах от Дадунхая: пляж больше, море спокойнее, отели с большими зелёными территориями. Кафе собраны в одном месте, от дальнего отеля придётся ехать на такси.", "active": true}, {"n": "Яджоу", "text": "", "active": true}], "heal": {"title": "Лечение на Хайнане", "text": "Информация о лечении и подборе клиники скоро появится на этой странице."}, "excursions": [{"id": "e1", "n": "Романтический парк", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "VIP", "price": 300, "perBoat": false}, {"n": "Обычные", "price": 280, "perBoat": false}]}, {"id": "e2", "n": "Центр буддизма Наньшань", "active": true, "pop": true, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "С русскоговорящим гидом", "price": 300, "perBoat": false}]}, {"id": "e3", "n": "Центр буддизма Наньшань + Небесные Гроты", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Без гида", "price": 300, "perBoat": false}, {"n": "С гидом", "price": 350, "perBoat": false}]}, {"id": "e4", "n": "Остров Обезьян (фуникулёр + лодочки)", "active": true, "pop": true, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 220, "perBoat": false}]}, {"id": "e5", "n": "Термальные источники Наньтян", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 180, "perBoat": false}]}, {"id": "e6", "n": "Термальные источники Hilton", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 270, "perBoat": false}]}, {"id": "e7", "n": "Остров Обезьян + источники Наньтян", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Без обеда", "price": 360, "perBoat": false}, {"n": "С обедом", "price": 400, "perBoat": false}]}, {"id": "e8", "n": "Янода (фуникулёр + стеклянный мост)", "active": true, "pop": true, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 370, "perBoat": false}]}, {"id": "e9", "n": "Парк Ялуньвань (стеклянный и подвесной мост, 4D кино)", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 320, "perBoat": false}]}, {"id": "e10", "n": "Парк Байхуа (гид, автобус, спуск на лодке)", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 400, "perBoat": false}]}, {"id": "e11", "n": "Аттракционный парк Фули", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Океанариум + мини-зоопарк", "price": 330, "perBoat": false}, {"n": "Аквапарк", "price": 170, "perBoat": false}]}, {"id": "e12", "n": "Морская рыбалка (без обеда)", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 270, "perBoat": false}]}, {"id": "e13", "n": "Рыбалка на озере (с обедом)", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 230, "perBoat": false}]}, {"id": "e14", "n": "Деревня Ли и Мяо", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "С гидом (зиплайн + шоу + обед)", "price": 260, "perBoat": false}, {"n": "Полный пакет", "price": 360, "perBoat": false}]}, {"id": "e15", "n": "Аквапарк Atlantis", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 300, "perBoat": false}]}, {"id": "e16", "n": "Океанариум Atlantis", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 260, "perBoat": false}]}, {"id": "e17", "n": "Аквапарк + океанариум Atlantis", "active": true, "pop": true, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 500, "perBoat": false}]}, {"id": "e18", "n": "Зоопарк Сафари", "active": true, "pop": true, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 350, "perBoat": false}]}, {"id": "e19", "n": "Сафари-зоопарк + Вулкан", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 550, "perBoat": false}]}, {"id": "e20", "n": "Парк Феникс (с фуникулёром)", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 150, "perBoat": false}]}, {"id": "e21", "n": "Яхта, прогулка индивидуальная", "active": true, "pop": true, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Маленькая яхта", "price": 1300, "perBoat": true}, {"n": "Большая яхта", "price": 1600, "perBoat": true}]}, {"id": "e22", "n": "Вечерняя прогулка по морю на яхте", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 150, "perBoat": false}]}, {"id": "e23", "n": "Рафтинг на горе Пять пальцев", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 320, "perBoat": false}]}, {"id": "e24", "n": "Инстаграмная экскурсия", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Стандартная", "price": 500, "perBoat": false}]}, {"id": "e25", "n": "Обзорная экскурсия", "active": true, "pop": false, "desc": "", "photos": [], "childCm": 100, "childNote": "", "variants": [{"n": "Бесплатно", "price": 0, "perBoat": false}, {"n": "Платная", "price": 300, "perBoat": false}]}]}</script>
+</head>
+<body class="boot">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gi" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#14604A" style="stop-color:var(--g1)"/><stop offset=".55" stop-color="#7A9A32"/><stop offset="1" stop-color="#F2C230"/></linearGradient></defs></svg>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="pg"></i><i class="pg r"></i></div>
+
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button>
+<nav class="menu" id="menu" hidden><div>
+  <a href="#poisk">Подбор туров и экскурсий</a><a href="#ekskursii">Популярные экскурсии</a><a href="#pochemu">Почему мы</a><a href="#bezopasno">Безопасность</a><a href="#komanda">Команда</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="bar"><a class="logo" href="#top"><img src="assets/logo.webp" alt="8 дорог неба — туристическое агентство" width="182" height="64"></a></div>
+  <span class="pill" data-t="slogan">✦ Мы точно знаем где хорошо</span>
+  <div class="hero1"><h1 data-t="heroTitle">ХАЙНАНЬ: отдых, лечение, экскурсии</h1><img class="hphoto" src="assets/hero.webp" alt="" width="400" height="209"></div>
+</div></header>
+
+<main id="top">
+  <section class="panel"><div class="wrap">
+    <div class="g g2">
+      <a class="lc glass" href="#poisk" data-tab="tour"><i class="ico" data-ic="palm"></i><b data-t="cardTours">Туры на Хайнань</b></a>
+      <a class="lc glass" href="#poisk" data-tab="exc"><i class="ico" data-ic="pagoda"></i><b data-t="cardExc">Экскурсии</b></a>
+    </div>
+    <a class="banner" href="#" data-modal="heal"><i class="ico" data-ic="heal" data-m="#fff" data-f="rgba(255,255,255,.12)" data-r="rgba(255,255,255,.9)"></i><div><b data-t="healBanner">Лечение на Хайнане. Помощь в подборе клиники</b></div></a>
+    <div class="g g2">
+      <a class="lc glass" href="#" data-modal="bays"><i class="ico" data-ic="bay"></i><b data-t="cardBays">Бухты и отели Саньи</b></a>
+      <a class="lc glass" href="#pochemu"><i class="ico" data-ic="lantern"></i><b data-t="cardWhy">Почему нужно выбрать нас</b></a>
+    </div>
+    <a class="lc glass wide" data-wa href="#" target="_blank" rel="noopener"><i class="ico" data-ic="buoy"></i><b data-t="cardSupport">Поддержка туристов</b></a>
+  </div></section>
+
+  <section class="hero2" id="poisk"><div class="wrap">
+    <h2 data-t="pickerTitle">Подбор туров и экскурсий</h2>
+    <form class="card glass" id="f" onsubmit="return false">
+      <div class="seg" role="tablist"><button type="button" class="on" data-k="tour" data-t="tabTours">Туры</button><button type="button" data-k="exc" data-t="tabExc">Экскурсии</button></div>
+
+      <div class="grp" id="gT">
+        <label class="f"><small>Выбрать тур</small><div class="fld"><span data-ic="pin"></span><select id="tTour"></select></div></label>
+        <label class="f"><small>Город вылета</small><div class="fld"><span data-ic="plane"></span><select id="tCity"></select></div></label>
+        <div class="f"><small>Планируемая дата вылета</small><div class="fld cal" id="cT"><span data-ic="cal"></span><button type="button" class="val emp">Выберите дату</button><div class="pop" hidden></div></div></div>
+        <label class="f"><small>Количество ночей</small><div class="fld"><span data-ic="clock"></span><select id="tNights"></select></div></label>
+        <div class="two">
+          <label class="f"><small>Взрослые</small><div class="fld"><span data-ic="user"></span><select id="tAd"></select></div></label>
+          <label class="f"><small>Дети</small><div class="fld"><span data-ic="user"></span><select id="tCh"></select></div></label>
+        </div>
+        <div class="ages" id="ages"></div>
+        <p class="hint" id="ageHint" hidden>Впишите полное количество лет ребенка на момент окончания поездки</p>
+        <label class="f"><small>Бухта</small><div class="fld"><span data-ic="sliders"></span><select id="tBay"></select></div></label>
+        <div class="bts"><a class="btn grad" id="waT" target="_blank" rel="noopener" href="#">Отправить в WhatsApp</a><a class="btn alt" id="tgT" target="_blank" rel="noopener" href="#">Отправить в Telegram</a></div>
+      </div>
+
+      <div class="grp" id="gE" hidden>
+        <label class="f"><small>Экскурсия</small><div class="fld"><span data-ic="pin"></span><select id="eName"></select></div></label>
+        <label class="f"><small>Вариант</small><div class="fld"><span data-ic="sliders"></span><select id="eOpt"></select></div></label>
+        <div class="f"><small>Дата экскурсии</small><div class="fld cal" id="cE"><span data-ic="cal"></span><button type="button" class="val emp">Выберите дату</button><div class="pop" hidden></div></div></div>
+        <label class="f"><small id="eNLabel">Количество человек (дети до 100 см не считаются)</small><div class="fld"><span data-ic="user"></span><select id="eN"></select></div></label>
+        <div class="total" id="eTot" aria-live="polite"></div>
+        <p class="note" id="eNote">Детям ниже 100 см бесплатно. Уточняйте у гида заранее.</p>
+        <a class="btn grad" id="waE" data-t="bookBtn" target="_blank" rel="noopener" href="#">Забронировать</a>
+      </div>
+
+      <div class="hr"></div>
+      <p class="help" data-t="helpText">Если вы затрудняетесь с выбором, напишите нам прямо сейчас и мы в режиме реального времени поможем вам определиться с отелем</p>
+      <a class="btn grad" data-wa data-t="helpBtn" target="_blank" rel="noopener" href="#">Получить консультацию</a>
+    </form>
+  </div></section>
+
+  <section class="sec" id="ekskursii"><div class="wrap">
+    <h2 data-t="excTitle">Популярные экскурсии</h2>
+    <p class="lead" data-t="excLead">Наши рекомендации вам</p>
+    <div class="mas" id="mas"></div>
+  </div></section>
+
+  <section class="why" id="pochemu"><div class="wrap">
+    <h2 data-t="whyTitle">Почему отдых на Хайнане лучше забронировать у нас</h2>
+    <div class="wg">
+      <div class="wc glass"><i class="ico" data-ic="heal"></i><h3 data-t="whyHealT">Лечение с результатом</h3><p data-t="whyHealP">Прямые контакты с клиниками и подбор врача, который специализируется именно на вашей проблеме.</p><a class="bt grad" href="#" data-modal="heal" data-t="whyHealB">Узнать больше</a></div>
+      <div class="wc glass"><i class="ico" data-ic="guide"></i><h3 data-t="whyGuideT">Свой гид на острове</h3><p data-t="whyGuideP">Экскурсии проводит гид нашего агентства, а не случайный подрядчик.</p></div>
+      <div class="wc glass"><i class="ico" data-ic="lantern"></i><h3 data-t="whyChinaT">Только Китай</h3><p data-t="whyChinaP">Наша специализация — Китай. Подписывайтесь на наш Telegram-канал.</p><a class="bt grad" data-ch data-t="whyChinaB" href="#" target="_blank" rel="noopener">Подписаться</a></div>
+      <div class="wc glass"><i class="ico" data-ic="buoy"></i><h3 data-t="whySupT">Поддержка 24/7</h3><p data-t="whySupP">Мы на связи в любое время дня и ночи, без выходных и праздников.</p></div>
+    </div>
+    <div class="safe glass" id="bezopasno">
+      <h2 data-t="safeTitle">«8 дорог неба» — это безопасно</h2>
+      <ul>
+        <li>ИП «8 ДОРОГ НЕБА»</li>
+        <li>БИН: 851025301023</li>
+        <li>Уведомление о начале осуществления турагентской деятельности № KZ12UWG00017662</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec" id="komanda"><div class="wrap">
+    <h2 data-t="teamTitle">Мы и наша команда онлайн</h2>
+    <p class="lead" data-t="teamLead">Поможем выбрать и забронировать тур, ответим на вопросы и поддержим на острове.</p>
+    <div class="people">
+      <div class="person glass"><i class="grad">Р</i><b>Галимуллин Рамиль</b><span>Руководитель</span></div>
+      <div class="person glass"><i class="grad">А</i><b>Артем</b><span>Гид на Хайнане</span></div>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <img class="flogo" src="assets/logo-full.webp" alt="8 дорог неба — туристическое агентство" width="244" height="84">
+    <p data-t="footerText">Туры, лечение и экскурсии на острове Хайнань</p>
+  </div></footer>
+</main>
+
+<div class="dock">
+  <div class="dr">
+    <a class="send grad" href="#poisk"><span>Отправьте<br>заявку</span><i data-bare="send" data-w="30" data-m="#2F7D68"></i></a>
+    <a class="ms wa" data-wa href="#" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Z"/><path d="M16.600 14.300c-.2-.1-1.400-.7-1.600-.8s-.4-.1-.5.100l-.7.900c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.7-1.700c-.2-.4-.4-.4-.5-.4h-.4a.8.800 0 0 0-.6.300 2.500 2.500 0 0 0-.8 1.900c0 1.100.8 2.200.9 2.300s1.600 2.500 4 3.500c1.500.6 2.100.7 2.800.6.4-.1 1.400-.6 1.600-1.100s.2-1 .1-1.100-.2-.2-.4-.3Z"/></svg>WhatsApp</a>
+    <a class="ms tg" data-tg href="#" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M21.500 3.500 2.800 10.700c-.9.400-.9 1.200-.2 1.400l4.700 1.500 1.800 5.600c.2.600.4.800.9.800.4 0 .6-.2.900-.5l2.200-2.100 4.600 3.400c.8.500 1.500.2 1.700-.8L22.700 5c.3-1.200-.5-1.800-1.200-1.500ZM8.700 13.200l9.500-6c.4-.3.8-.1.5.2l-7.800 7.100-.3 3.300-1.900-4.600Z"/></svg>Telegram</a>
+    <a class="ms mx" data-max href="#" target="_blank" rel="noopener" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.800 13.500L3 21l4.700-1.200A9 9 0 1 0 12 3Z"/></svg>Max</a>
+  </div>
+  <span class="legal">ИП «8 ДОРОГ НЕБА», БИН 851025301023</span>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mbox glass" role="dialog" aria-modal="true"><button class="mx" id="mclose" aria-label="Закрыть">×</button><div id="mbody"></div></div></div>
+
+<script>
+var CONFIG,TOURS,CITY,BAYS,BAYTXT,EXC,POP,C,T;
+var GRADS=['linear-gradient(180deg,#9FD5EE 0%,#CFEAF3 40%,#3AA9B8 41%,#1F7F93 100%)','linear-gradient(180deg,#BFE6F2 0%,#53BFD0 45%,#E9D8A8 46%,#D9BF7E 100%)','linear-gradient(160deg,#9DCF8A,#3F8A57 60%,#24593F)','linear-gradient(180deg,#F6C07A 0%,#E98F6A 40%,#5B7FA3 41%,#2F4F77 100%)','linear-gradient(180deg,#8FD3E8,#2A9DB5 55%,#1B6F86)','linear-gradient(170deg,#7FC59B,#2F8B64 55%,#1C5A47)'];
+var SIZES=['w','t','s','s','s','s'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function paras(s){return String(s||'').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function okDay(c,d){var s=iso(d);return (c.extra||[]).indexOf(s)>=0||((c.d||[]).indexOf(d.getDay())>=0&&(c.blocked||[]).indexOf(s)<0)}
+function apply(c){
+  C=c;T=c.texts||{};CONFIG=c.contacts||{};
+  TOURS=(c.tours||[]).filter(Boolean);
+  CITY=(c.cities||[]).filter(function(x){return x.active!==false}).map(function(x){return {n:x.n,req:x.mode==='request',d:x.days||[],nt:x.nights||[],extra:x.extra||[],blocked:x.blocked||[]}});
+  var bs=(c.bays||[]).filter(function(b){return b.active!==false});
+  BAYS=bs.map(function(b){return b.n});BAYTXT={};bs.forEach(function(b){if(b.text)BAYTXT[b.n]=b.text});
+  EXC=(c.excursions||[]).filter(function(e){return e.active!==false}).map(function(e){return {n:e.n,pop:!!e.pop,desc:e.desc||'',photos:(e.photos||[]).filter(Boolean),cm:e.childCm||100,note:e.childNote||'',v:(e.variants||[]).map(function(v){return [v.n,+v.price||0,v.perBoat?1:0]})}}).filter(function(e){return e.v.length});
+  POP=[];EXC.forEach(function(e,i){if(e.pop)POP.push([i,SIZES[POP.length]||'s',GRADS[POP.length%GRADS.length]])});
+}
+var G={
+  heal:'<path d="M20 13h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="{m}"/><circle cx="35" cy="14" r="4" fill="{g}"/>',
+  palm:'<circle cx="31" cy="30" r="6" fill="{g}"/><path d="M22 37C22 31 23 25 26 19" stroke="{m}" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M26 19C21 14 15 15 12 19 17 17.5 21 17.5 26 19Z" fill="{m}"/><path d="M26 19C31 14 37 15 40 19 35 17.5 31 17.5 26 19Z" fill="{m}"/><path d="M26 19C24 14 27 10 32 9 30 13 29 16 26 19Z" fill="{m}"/><path d="M26 19C21 15 19 12 14 11 19 15 22 16 26 19Z" fill="{m}" opacity=".85"/><path d="M11 38Q16 34.5 21 38T31 38T37 38" stroke="{m}" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+  pagoda:'<path d="M24 9v5" stroke="{g}" stroke-width="2" stroke-linecap="round"/><path d="M14 23Q22 22 24 14Q26 22 34 23Q29 24.5 24 24.5Q19 24.5 14 23Z" fill="{m}"/><rect x="19" y="24.5" width="10" height="4" fill="{g}"/><path d="M10 34Q20 33 24 26Q28 33 38 34Q31 36 24 36Q17 36 10 34Z" fill="{m}"/><path d="M15 39h18" stroke="{m}" stroke-width="2.4" stroke-linecap="round"/>',
+  guide:'<circle cx="21" cy="17" r="4" fill="{m}"/><path d="M13 38V32q0-6 8-6t8 6v6Z" fill="{m}"/><path d="M28 29L33 19" stroke="{m}" stroke-width="2.6" stroke-linecap="round"/><path d="M33 19V10" stroke="{m}" stroke-width="2.2" stroke-linecap="round"/><path d="M33 10l6 2.5-6 2.5Z" fill="{g}"/>',
+  bay:'<path d="M13 28a11 11 0 0 1 22 0Z" fill="{g}"/><path d="M9 31Q14 27.5 19 31T29 31T39 31" stroke="{m}" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M11 36Q16 32.5 21 36T31 36T37 36" stroke="{m}" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>',
+  lantern:'<rect x="18" y="9" width="12" height="3.5" rx="1.5" fill="{g}"/><ellipse cx="24" cy="23.5" rx="10.5" ry="10" fill="{m}"/><ellipse cx="24" cy="23.5" rx="4.5" ry="10" fill="none" stroke="{g}" stroke-width="1.8"/><rect x="19" y="33" width="10" height="3" rx="1.5" fill="{g}"/><path d="M24 36V40" stroke="{g}" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="41" r="1.6" fill="{g}"/>',
+  buoy:'<circle cx="24" cy="24" r="9" fill="none" stroke="{m}" stroke-width="6"/><circle cx="24" cy="24" r="9" fill="none" stroke="{g}" stroke-width="6" stroke-dasharray="7.07 7.07" transform="rotate(-22.5 24 24)"/>',
+  team:'<path d="M8 37q0-8 7-8 3 0 5 2v6Z" fill="{g}"/><path d="M40 37q0-8-7-8-3 0-5 2v6Z" fill="{g}"/><circle cx="15" cy="23" r="3.5" fill="{g}"/><circle cx="33" cy="23" r="3.5" fill="{g}"/><path d="M15 38q0-12 9-12t9 12Z" fill="{m}"/><circle cx="24" cy="18" r="4.5" fill="{m}"/>',
+  stamp:'<rect x="21" y="9" width="6" height="8" rx="2" fill="{m}"/><rect x="15" y="17" width="18" height="4.5" rx="1.5" fill="{g}"/><rect x="13" y="25" width="22" height="13" rx="2" fill="none" stroke="{m}" stroke-width="2.6"/><path d="M19 31.5l3.5 3.5 6.5-7" stroke="{g}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  chat:'<path d="M12 12h24a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H23l-7 6v-6h-4a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z" fill="{m}"/><circle cx="17.5" cy="22" r="2" fill="{g}"/><circle cx="24" cy="22" r="2" fill="{g}"/><circle cx="30.5" cy="22" r="2" fill="{g}"/>',
+  pay:'<path d="M12 11h24a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H23l-7 6v-6h-4a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" fill="{m}"/><path d="M20 28V15.5h6a4.2 4.2 0 0 1 0 8.4H20M17.5 26h8.5" stroke="{g}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  call:'<path d="M15 16C15 27 20 32 31 32" stroke="{m}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="15" cy="16" r="4.5" fill="{g}"/><circle cx="32" cy="32" r="4.5" fill="{g}"/><path d="M27 12.5a10 10 0 0 1 8.5 8.5M27 18a5 5 0 0 1 3 3" stroke="{g}" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+  coin:'<circle cx="24" cy="24" r="12" fill="{g}"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="{m}" stroke-width="2"/><path d="M21.5 29.5V18.5h4.3a3 3 0 0 1 0 6h-4.3M19.5 27h6.5" stroke="{m}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  send:'<path d="M6 22L42 7 32 41 22 29Z" fill="{m}"/><path d="M22 29L42 7" stroke="{g}" stroke-width="2.6" stroke-linecap="round"/><path d="M22 29v11l6-7Z" fill="{g}"/>'
+};
+function ic(k,o){
+  o=o||{};
+  var inner=(G[k]||'').split('{m}').join('currentColor').split('{g}').join('#E3AE22');
+  var ring=o.bare?'':'<circle cx="24" cy="24" r="21.5" fill="'+(o.f||'none')+'" stroke="'+(o.r||'url(#gi)')+'" stroke-width="2.4"/>';
+  var z=o.w||'100%';
+  return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 48 48" style="color:'+(o.m||'var(--ic)')+'" aria-hidden="true">'+ring+inner+'</svg>';
+}
+var S={
+  plane:'<path d="M3 13l18-7-5 14-4-5-4 3z"/><path d="M12 15l9-9" stroke="#E3AE22"/>',
+  pin:'<path d="M12 21.5C7.5 16 5.5 12.8 5.5 9.5a6.5 6.5 0 0 1 13 0c0 3.3-2 6.5-6.5 12Z"/><circle cx="12" cy="9.5" r="2.3" fill="#E3AE22" stroke="none"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="4.5"/><path d="M8.5 3v4M15.5 3v4M3.5 10.5h17"/><circle cx="12" cy="15.5" r="1.9" fill="#E3AE22" stroke="none"/>',
+  clock:'<circle cx="12" cy="12" r="8.8"/><path d="M12 7.5V12l3.2 2" stroke="#E3AE22" stroke-width="2.4"/>',
+  user:'<circle cx="12" cy="8.5" r="3.8" fill="#E3AE22"/><path d="M4.5 20.5c.8-4.3 4-6 7.5-6s6.7 1.7 7.500 6"/>',
+  sliders:'<path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2.3" fill="#E3AE22"/><circle cx="12" cy="15" r="2.3" fill="#E3AE22"/><circle cx="19" cy="8" r="2.3" fill="#E3AE22"/>'
+};
+function init(){
+  var $=function(s){return document.querySelector(s)},all=function(s){return document.querySelectorAll(s)};
+  function wa(t,n){return 'https://wa.me/'+(n||CONFIG.whatsapp)+(t?'?text='+encodeURIComponent(t):'')}
+  function tg(t){return 'https://t.me/'+CONFIG.telegram+(t?'?text='+encodeURIComponent(t):'')}
+  all('[data-t]').forEach(function(e){var v=T[e.dataset.t];if(v!=null&&v!=='')e.textContent=v});
+  var L=C.legal||{};
+  var li=[];if(L.ip)li.push('ИП «'+esc(L.ip)+'»');if(L.bin)li.push('БИН: '+esc(L.bin));if(L.notice)li.push('Уведомление о начале осуществления турагентской деятельности № '+esc(L.notice));
+  $('.safe ul').innerHTML=li.map(function(x){return '<li>'+x+'</li>'}).join('');
+  $('.legal').textContent=[L.ip?'ИП «'+L.ip+'»':'',L.bin?'БИН '+L.bin:''].filter(Boolean).join(', ');
+  $('.people').innerHTML=(C.team||[]).map(function(m){return '<div class="person glass">'+(m.photo?'<img class="pimg" src="'+esc(m.photo)+'" alt="">':'<i class="grad">'+esc((m.name||'?').trim().charAt(0))+'</i>')+'<b>'+esc(m.name)+'</b><span>'+esc(m.role)+'</span></div>'}).join('');
+  all('.ico[data-ic]').forEach(function(e){var d=e.dataset;e.innerHTML=ic(d.ic,{m:d.m,f:d.f,r:d.r})});
+  all('[data-bare]').forEach(function(e){var d=e.dataset;e.innerHTML=ic(d.bare,{bare:1,w:+d.w||36,m:d.m})});
+  all('span[data-ic]').forEach(function(e){e.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(S[e.dataset.ic]||'')+'</svg>'});
+  all('[data-wa]').forEach(function(e){e.href=wa()});
+  all('[data-tg]').forEach(function(e){e.href=tg()});
+  all('[data-ch]').forEach(function(e){e.href='https://t.me/'+CONFIG.channel});
+  if(CONFIG.max){var m=$('[data-max]');m.href=CONFIG.max;m.hidden=false}
+
+  /* menu */
+  var b=$('#burger'),mn=$('#menu');
+  function tog(o){mn.hidden=!o;b.setAttribute('aria-expanded',o)}
+  b.onclick=function(){tog(mn.hidden)};
+  mn.onclick=function(e){if(e.target===mn||e.target.tagName==='A')tog(false)};
+
+  /* helpers */
+  function fill(sel,arr,ph){sel.innerHTML=(ph?'<option value="" disabled selected>'+ph+'</option>':'')+arr.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+  function seq(a,z){var r=[];for(var i=a;i<=z;i++)r.push(i);return r}
+  function val(sel){return sel.value||'не выбрано'}
+
+  /* calendar */
+  var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  function cal(root){
+    var t=new Date();t.setHours(0,0,0,0);var y=t.getFullYear(),m=t.getMonth(),sel=null,allow=null;
+    var btn=root.querySelector('.val'),pop=root.querySelector('.pop');
+    root.api={set:function(days,req,wait){
+      allow=days||null;sel=null;pop.hidden=true;
+      if(req)root.dataset.v='по запросу';else delete root.dataset.v;
+      btn.disabled=!!(req||wait);
+      btn.textContent=req?'По запросу':(wait?'Сначала выберите город':'Выберите дату');
+      btn.classList.toggle('emp',!req);link();
+    }};
+    function draw(){
+      var off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+      var past=(y===t.getFullYear()&&m<=t.getMonth());
+      var h='<div class="ch"><button type="button" data-s="-1"'+(past?' disabled':'')+'>‹</button><b>'+MN[m]+' '+y+'</b><button type="button" data-s="1">›</button></div><div class="cg">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(function(d){return '<i>'+d+'</i>'}).join('');
+      for(var i=0;i<off;i++)h+='<span></span>';
+      for(var d=1;d<=n;d++){var dt=new Date(y,m,d),bad=dt<t||(allow&&!okDay(allow,dt)),cl=(sel&&+sel===+dt)?'on':(allow&&!bad?'ok':'');h+='<button type="button" data-d="'+d+'"'+(bad?' disabled':'')+(cl?' class="'+cl+'"':'')+'>'+d+'</button>'}
+      pop.innerHTML=h+'</div>';
+    }
+    btn.onclick=function(e){e.stopPropagation();var o=pop.hidden;all('.pop').forEach(function(p){p.hidden=true});pop.hidden=!o;if(o)draw()};
+    pop.onclick=function(e){
+      e.stopPropagation();var x=e.target.closest('button');if(!x)return;
+      if(x.dataset.s){m+=+x.dataset.s;if(m>11){m=0;y++}if(m<0){m=11;y--}draw();return}
+      sel=new Date(y,m,+x.dataset.d);
+      root.dataset.v=('0'+sel.getDate()).slice(-2)+'.'+('0'+(sel.getMonth()+1)).slice(-2)+'.'+sel.getFullYear();
+      btn.textContent=root.dataset.v;btn.classList.remove('emp');pop.hidden=true;link();
+    };
+  }
+  document.addEventListener('click',function(){all('.pop').forEach(function(p){p.hidden=true})});
+  cal($('#cT'));cal($('#cE'));$('#cT').api.set(null,0,1);
+
+  /* tours */
+  fill($('#tTour'),TOURS,'Выберите');fill($('#tCity'),CITY.map(function(c){return c.n}),'Выберите');
+  fill($('#tNights'),[],'Сначала выберите город');$('#tNights').disabled=true;
+  fill($('#tAd'),seq(1,9));$('#tAd').value=2;fill($('#tCh'),seq(0,6));
+  fill($('#tBay'),BAYS.concat(['Нужен совет']),'Выберите');
+  $('#tCity').onchange=function(){
+    var c=CITY[this.selectedIndex-1],s=$('#tNights');s.disabled=false;
+    if(c.req){fill(s,['по запросу']);s.value='по запросу'}else fill(s,c.nt,'Выберите');
+    $('#cT').api.set(c.req?null:c,c.req);
+  };
+  $('#tCh').onchange=function(){
+    var k=+this.value,h='';for(var i=1;i<=k;i++)h+='<div class="fld"><span data-ic="user"></span><input placeholder="Возраст ребёнка '+(k>1?i:'')+'" inputmode="numeric" data-age></div>';
+    $('#ages').innerHTML=h;$('#ageHint').hidden=!k;
+    all('#ages span[data-ic]').forEach(function(e){e.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+S.user+'</svg>'});link();
+  };
+
+  /* excursions picker with live total */
+  function price(v){return v[1]===0?'бесплатно':v[1]+' ¥'+(v[2]?' за лодку':'')}
+  function optText(v){return v[1]===0?v[0]:v[0]+' — '+price(v)}
+  fill($('#eName'),EXC.map(function(x){return x.n}),'Выберите экскурсию');
+  fill($('#eOpt'),[],'Сначала выберите экскурсию');$('#eOpt').disabled=true;
+  fill($('#eN'),seq(1,15));
+  function variants(){
+    var i=$('#eName').selectedIndex-1,s=$('#eOpt');if(i<0)return;
+    s.disabled=false;s.innerHTML=EXC[i].v.map(function(v){return '<option>'+esc(optText(v))+'</option>'}).join('');
+  }
+  function sum(){
+    var i=$('#eName').selectedIndex-1;
+    if(i<0)return {html:'Выберите экскурсию, и мы посчитаем стоимость',text:'не рассчитано',name:'не выбрана',opt:'не выбран'};
+    var v=EXC[i].v[$('#eOpt').selectedIndex],n=+$('#eN').value,t;
+    if(v[1]===0)t='бесплатно';else if(v[2])t=v[1]+' ¥ за лодку';else t=n+' × '+v[1]+' ¥ = '+(n*v[1])+' ¥';
+    return {html:'Итого: <b>'+t+'</b><small>'+esc(T.payNote)+'</small>',text:t,name:EXC[i].n,opt:optText(v)};
+  }
+  $('#eName').onchange=function(){variants();link()};
+
+  /* tabs */
+  function tab(k){
+    all('.seg button').forEach(function(x){x.classList.toggle('on',x.dataset.k===k)});
+    $('#gT').hidden=k!=='tour';$('#gE').hidden=k!=='exc';
+  }
+  all('.seg button').forEach(function(x){x.onclick=function(){tab(x.dataset.k)}});
+  all('[data-tab]').forEach(function(x){x.addEventListener('click',function(){tab(x.dataset.tab)})});
+
+  /* messages */
+  function link(){
+    var ages=[].map.call(all('[data-age]'),function(e){return e.value.trim()||'?'}).join(', ');
+    var t='Здравствуйте! Хочу подобрать тур.\nТур: '+val($('#tTour'))+'\nГород вылета: '+val($('#tCity'))+'\nДата вылета: '+($('#cT').dataset.v||'не выбрано')
+      +'\nНочей: '+val($('#tNights'))+'\nВзрослых: '+$('#tAd').value+'\nДетей: '+$('#tCh').value+($('#tCh').value>0?' (возраст: '+ages+')':'')+'\nБухта: '+val($('#tBay'));
+    $('#waT').href=wa(t);$('#tgT').href=tg(t);
+    var s=sum();$('#eTot').innerHTML=s.html;var xe=EXC[$('#eName').selectedIndex-1];$('#eNLabel').textContent='Количество человек (дети до '+(xe?xe.cm:100)+' см не считаются)';$('#eNote').textContent=(xe&&xe.note)?xe.note:(T.excNote||'');
+    var e='Здравствуйте! Хочу забронировать экскурсию.\nЭкскурсия: '+s.name+'\nВариант: '+s.opt+'\nДата: '+($('#cE').dataset.v||'не выбрано')+'\nКоличество человек: '+$('#eN').value+'\nИтого: '+s.text;
+    $('#waE').href=wa(e,CONFIG.waExc);
+  }
+  $('#f').addEventListener('input',link);$('#f').addEventListener('change',link);link();
+
+  /* modal */
+  var md=$('#modal'),mb=$('#mbody');
+  function open(html){mb.innerHTML=html;md.hidden=false;document.body.style.overflow='hidden';$('.mbox').scrollTop=0}
+  function close(){md.hidden=true;document.body.style.overflow=''}
+  $('#mclose').onclick=close;md.onclick=function(e){if(e.target===md)close()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function car(x,g){var ph=x.photos.length?x.photos.map(function(u){return '<div class="sl" style="background-image:url(\''+esc(u)+'\')"></div>'}):[0,1,2].map(function(i){return '<div class="sl" style="background:'+g+'">Фото '+(i+1)+'</div>'});return '<div class="car">'+ph.join('')+'</div>'}
+  all('[data-modal]').forEach(function(a){a.onclick=function(e){
+    e.preventDefault();
+    if(a.dataset.modal==='heal'){
+      var hm='Здравствуйте! Нужна консультация по лечению на Хайнане.';
+      open('<h3>'+esc((C.heal||{}).title||'Лечение на Хайнане')+'</h3>'+(paras((C.heal||{}).text)||'<p>Информация скоро появится.</p>')
+        +'<a class="btn grad" href="'+wa(hm,CONFIG.waHeal)+'" target="_blank" rel="noopener">Получить консультацию в WhatsApp</a>'
+        +'<a class="btn alt" href="'+tg(hm)+'" target="_blank" rel="noopener">Получить консультацию в Telegram</a>');
+    }else open('<h3>Бухты и отели Саньи</h3>'+BAYS.map(function(n){return '<div class="by"><b>'+esc(n)+'</b><p>'+esc(BAYTXT[n]||'Описание скоро появится.')+'</p></div>'}).join(''));
+  }});
+
+  /* excursion tiles */
+  var arrow='<em><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>';
+  POP.forEach(function(p){
+    var x=EXC[p[0]],a=document.createElement('button');a.type='button';a.className='ph '+p[1];a.style.backgroundImage=(x.photos[0]?'url(\''+x.photos[0]+'\'),':'')+p[2];a.style.backgroundSize='cover';
+    a.innerHTML='<span>'+esc(x.n)+arrow+'</span>';
+    a.onclick=function(){
+      open('<h3>'+esc(x.n)+'</h3>'+car(x,p[2])+(paras(x.desc)||'<p>Описание экскурсии скоро появится.</p>')+'<p><b>Стоимость</b><br>'+x.v.map(function(v){return esc(optText(v))}).join('<br>')+'</p><button type="button" class="btn grad" id="pick">Выбрать эту экскурсию</button>');
+      $('#pick').onclick=function(){close();tab('exc');$('#eName').selectedIndex=p[0]+1;variants();link();$('#poisk').scrollIntoView({behavior:'smooth'})};
+    };
+    $('#mas').appendChild(a);
+  });
+}
+
+var DEF=JSON.parse(document.getElementById('defaults').textContent),started=false;
+function go(c){if(started)return;started=true;try{apply(c);init()}catch(e){if(c!==DEF){apply(DEF);init()}else throw e}document.body.classList.remove('boot')}
+setTimeout(function(){go(DEF)},2500);
+fetch('/api/content',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(go).catch(function(){go(DEF)});
+</script>
+</body>
+</html>

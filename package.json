@@ -1,0 +1,9 @@
+{
+  "name": "8-dorog-neba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт турагентства «8 дорог неба» с админ-панелью (Vercel + Vercel Blob)",
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "STORE_DRIVER=fs SESSION_SECRET=dev-secret-change-me-please SETUP_CODE=dev node dev-server.js" },
+  "dependencies": { "@vercel/blob": "^1.0.0" }
+}

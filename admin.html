@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Панель администратора — 8 дорог неба</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FDF8EA;color:#3F360F;font:400 16px/1.5 'Montserrat','Segoe UI',Roboto,Arial,sans-serif;padding-bottom:110px}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 4px}h2{font-size:1.05rem;margin:0}
+.muted{color:#7A6D3F;font-size:.9rem}
+.card{background:#fff;border:1px solid #E3EBDD;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(47,125,104,.08)}
+label{display:block;margin:10px 0 0}label>span{display:block;font-size:.8rem;font-weight:600;color:#7A6D3F;margin:0 0 4px 2px}
+input[type=text],input[type=password],input[type=number],input[type=tel],textarea,select{width:100%;padding:12px;border:1px solid #CADEC8;border-radius:12px;font:inherit;background:#fff;color:#3F360F}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid rgba(47,125,104,.35)}
+.chk{display:flex;align-items:center;gap:10px;margin:10px 0 0}.chk input{width:22px;height:22px;accent-color:#2F7D68}.chk span{margin:0;font-size:.95rem;font-weight:500;color:#3F360F}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:600;background:linear-gradient(100deg,#2F7D68,#6E9A4E 55%,#A8861A);color:#fff}
+.btn.sec{background:#fff;color:#2F7D68;box-shadow:inset 0 0 0 2px #2F7D68}.btn.sm{padding:9px 14px;font-size:.85rem}.btn.red{background:#fff;color:#B3261E;box-shadow:inset 0 0 0 2px #B3261E}
+details{background:#fff;border:1px solid #E3EBDD;border-radius:18px;margin:12px 0;box-shadow:0 4px 14px rgba(47,125,104,.08)}
+details>summary{padding:16px;font-weight:700;cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:'▾';float:right;color:#2F7D68}details[open]>summary::after{content:'▴'}
+.body{padding:0 16px 16px}
+details.it{box-shadow:none;background:#FBFDF9;margin:10px 0}details.it>summary{padding:12px 14px;font-weight:600;font-size:.95rem}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:99px;background:#E3F0E8;color:#2F7D68;margin-left:6px}.badge.off{background:#EEE;color:#777}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.row{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:end}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.days label{margin:0;display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #CADEC8;border-radius:99px;font-size:.9rem}
+.days input{accent-color:#2F7D68}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ph .t{position:relative;width:96px}.ph img{width:96px;height:72px;object-fit:cover;border-radius:10px;display:block}
+.ph .t div{display:flex;justify-content:space-between;margin-top:3px}.ph .t button{border:0;background:#EEF3EA;border-radius:8px;width:28px;height:26px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,251,238,.95);backdrop-filter:blur(10px);border-top:1px solid #E3EBDD;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}.bar .in .msg{flex:1;font-size:.85rem}.ok{color:#2F7D68}.err{color:#B3261E}
+.gate{max-width:420px;margin:8vh auto}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="gate"><div class="gate"><h1>Панель администратора</h1><p class="muted">8 дорог неба</p><div id="gbox" class="card">Загрузка…</div></div></div>
+<div class="wrap hide" id="app">
+  <h1>Панель администратора</h1>
+  <p class="muted">Меняйте тексты, цены и фото, затем нажмите «Сохранить» внизу. Дизайн и расположение блоков здесь не меняются.</p>
+  <div id="secs"></div>
+  <p><button class="btn sec sm" id="logout">Выйти</button> <a class="muted" href="/" target="_blank" rel="noopener">Открыть сайт</a></p>
+</div>
+<div class="bar hide" id="bar"><div class="in"><span class="msg" id="msg"></span><button class="btn" id="save">Сохранить</button></div></div>
+
+<script>
+var C=null,TW=[],dirty=false;
+var $=function(s){return document.querySelector(s)};
+function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k==='on'){for(var ev in a.on)e.addEventListener(ev,a.on[ev])}else if(k==='class')e.className=a[k];else if(k==='value')e.value=a[k];else if(k==='checked')e.checked=!!a[k];else e.setAttribute(k,a[k])}
+  for(var i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(function(c){if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))})}return e}
+async function api(a,body){
+  var r=await fetch('/api/admin?a='+a,{method:body!==undefined?'POST':'GET',headers:{'Content-Type':'application/json'},body:body!==undefined?JSON.stringify(body):undefined});
+  var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error||'Ошибка '+r.status);return j}
+function touch(){dirty=true;$('#msg').textContent='Есть несохранённые изменения';$('#msg').className='msg'}
+function say(t,ok){$('#msg').textContent=t;$('#msg').className='msg '+(ok?'ok':'err')}
+
+/* ---------- поля ---------- */
+function txt(label,o,k,opt){opt=opt||{};var el=h(opt.area?'textarea':'input',{type:opt.type||'text',value:o[k]==null?'':o[k],placeholder:opt.ph||''});
+  if(opt.area)el.value=o[k]||'';el.addEventListener('input',function(){o[k]=opt.num?(el.value===''?0:Number(el.value)):el.value;touch();if(opt.after)opt.after()});
+  if(opt.num)el.setAttribute('inputmode','decimal');return h('label',0,h('span',0,label),el)}
+function chk(label,o,k,after){var el=h('input',{type:'checkbox',checked:o[k]});el.addEventListener('change',function(){o[k]=el.checked;touch();if(after)after()});return h('label',{class:'chk'},el,h('span',0,label))}
+function sel(label,o,k,opts,after){var el=h('select');opts.forEach(function(p){var op=h('option',{value:p[0]},p[1]);if(o[k]===p[0])op.selected=true;el.append(op)});el.addEventListener('change',function(){o[k]=el.value;touch();if(after)after()});return h('label',0,h('span',0,label),el)}
+function numlist(label,o,k,hint){var el=h('input',{type:'text',value:(o[k]||[]).join(', '),placeholder:hint||''});el.addEventListener('input',function(){o[k]=el.value.split(/[,\s;]+/).map(Number).filter(function(x){return x>0});touch()});return h('label',0,h('span',0,label),el)}
+function d2i(s){var m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s.trim());return m?m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2):null}
+function i2d(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)}
+function datelist(label,o,k){var el=h('textarea',{placeholder:'ДД.ММ.ГГГГ, по одной в строке'});el.value=(o[k]||[]).map(i2d).join('\n');el.addEventListener('input',function(){o[k]=el.value.split(/\n/).map(d2i).filter(Boolean);touch()});return h('label',0,h('span',0,label),el)}
+var WD=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']];
+function days(o,k){var w=h('div',{class:'days'});WD.forEach(function(d){var c=h('input',{type:'checkbox',checked:(o[k]||[]).indexOf(d[0])>=0});c.addEventListener('change',function(){var a=(o[k]||[]).filter(function(x){return x!==d[0]});if(c.checked)a.push(d[0]);o[k]=a;touch()});w.append(h('label',0,c,d[1]))});return h('div',0,h('span',{class:'muted'},'Дни вылета'),w)}
+
+/* ---------- фото ---------- */
+function shrink(f,max){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){var fr=new FileReader();fr.onload=function(){ok(fr.result.split(',')[1])};fr.readAsDataURL(b)},'image/jpeg',.82)};im.onerror=function(){no(new Error('Не удалось открыть фото'))};im.src=URL.createObjectURL(f)})}
+function photos(o,k,max,size){
+  var box=h('div');
+  function draw(){box.innerHTML='';var arr=o[k]=o[k]||[];var w=h('div',{class:'ph'});
+    arr.forEach(function(u,i){w.append(h('div',{class:'t'},h('img',{src:u,alt:''}),h('div',0,
+      h('button',{type:'button',title:'Влево',on:{click:function(){if(i>0){arr.splice(i-1,0,arr.splice(i,1)[0]);touch();draw()}}}},'←'),
+      h('button',{type:'button',title:'Удалить',on:{click:function(){arr.splice(i,1);touch();draw()}}},'✕'),
+      h('button',{type:'button',title:'Вправо',on:{click:function(){if(i<arr.length-1){arr.splice(i+1,0,arr.splice(i,1)[0]);touch();draw()}}}},'→'))))});
+    box.append(w);
+    if(arr.length<max){var f=h('input',{type:'file',accept:'image/*',multiple:'multiple',class:'hide'});
+      var b=h('button',{type:'button',class:'btn sec sm',on:{click:function(){f.click()}}},'+ Добавить фото');
+      f.addEventListener('change',async function(){b.disabled=true;try{for(var i=0;i<f.files.length&&o[k].length<max;i++){b.textContent='Загрузка '+(i+1)+'/'+f.files.length+'…';var d=await shrink(f.files[i],size);var r=await api('upload',{type:'image/jpeg',data:d});o[k].push(r.url)}touch()}catch(e){say(e.message,false)}draw()});
+      box.append(h('div',{class:'tools'},b,f))}}
+  draw();return box}
+
+/* ---------- списки ---------- */
+function list(arr,title,render,make,addText,after){
+  var box=h('div');
+  function draw(){box.innerHTML='';arr.forEach(function(it,i){
+    var tl=h('div',{class:'tools'},
+      h('button',{type:'button',class:'btn sec sm',on:{click:function(){if(i>0){arr.splice(i-1,0,arr.splice(i,1)[0]);touch();draw()}}}},'↑'),
+      h('button',{type:'button',class:'btn sec sm',on:{click:function(){if(i<arr.length-1){arr.splice(i+1,0,arr.splice(i,1)[0]);touch();draw()}}}},'↓'),
+      h('button',{type:'button',class:'btn sec sm',on:{click:function(){var c=JSON.parse(JSON.stringify(it));if(c.id)c.id='e'+Date.now();arr.splice(i+1,0,c);touch();draw()}}},'Копия'),
+      h('button',{type:'button',class:'btn red sm',on:{click:function(){if(confirm('Удалить «'+(title(it,i)||'без названия')+'»?')){arr.splice(i,1);touch();draw()}}}},'Удалить'));
+    var d=h('details',{class:'it'},h('summary',0,title(it,i)||'(без названия)'),h('div',{class:'body'},render(it,i,function(){draw()}),tl));box.append(d)});
+    box.append(h('div',{class:'tools'},h('button',{type:'button',class:'btn sec sm',on:{click:function(){arr.push(make());touch();draw()}}},addText||'+ Добавить')));if(after)after()}
+  draw();return box}
+function section(title,body,open){return h('details',open?{open:'open'}:{},h('summary',0,title),h('div',{class:'body'},body))}
+
+/* ---------- разделы ---------- */
+var TL={slogan:'Слоган (плашка вверху)',heroTitle:'Заголовок на первом экране',cardTours:'Плитка «Туры»',cardExc:'Плитка «Экскурсии»',healBanner:'Баннер про лечение',cardBays:'Плитка «Бухты»',cardWhy:'Плитка «Почему выбрать нас»',cardSupport:'Плитка «Поддержка туристов»',pickerTitle:'Заголовок подбора',tabTours:'Вкладка «Туры»',tabExc:'Вкладка «Экскурсии»',helpText:'Текст «Если вы затрудняетесь с выбором…»',helpBtn:'Кнопка под этим текстом',bookBtn:'Кнопка «Забронировать»',excNote:'Памятка про детей (общая для всех экскурсий)',payNote:'Фраза под итогом экскурсии',excTitle:'Заголовок «Популярные экскурсии»',excLead:'Подпись под ним',whyTitle:'Заголовок блока «Почему отдых на Хайнане…»',whyHealT:'Карточка «Лечение»: заголовок',whyHealP:'Карточка «Лечение»: текст',whyHealB:'Карточка «Лечение»: кнопка',whyGuideT:'Карточка «Гид»: заголовок',whyGuideP:'Карточка «Гид»: текст',whyChinaT:'Карточка «Китай»: заголовок',whyChinaP:'Карточка «Китай»: текст',whyChinaB:'Карточка «Китай»: кнопка',whySupT:'Карточка «Поддержка»: заголовок',whySupP:'Карточка «Поддержка»: текст',safeTitle:'Заголовок блока безопасности',teamTitle:'Заголовок «Мы и наша команда»',teamLead:'Подпись под ним',footerText:'Текст внизу страницы'};
+function build(){
+  var S=$('#secs');S.innerHTML='';var c=C;
+  S.append(section('Экскурсии',[h('p',{class:'muted'},'Отметьте «В популярных» у шести экскурсий: они появятся плитками на главной. Цена 0 показывается как «бесплатно». «За всю лодку» — цена не умножается на число людей.'),
+    list(c.excursions,function(e){return e.n+(e.active===false?' (скрыта)':'')},function(e){
+      return h('div',0,txt('Название',e,'n'),chk('Показывать на сайте',e,'active'),chk('В популярных (плитка на главной)',e,'pop'),
+        txt('Описание (пустая строка — новый абзац)',e,'desc',{area:1}),
+        h('p',{class:'muted'},'Варианты и цены (¥)'),
+        list(e.variants,function(v){return v.n+' — '+v.price+' ¥'},function(v){return h('div',0,txt('Название варианта',v,'n'),txt('Цена, ¥',v,'price',{num:1,type:'number'}),chk('Цена за всю лодку / группу',v,'perBoat'))},function(){return {n:'Новый вариант',price:0,perBoat:false}},'+ Добавить вариант'),
+        txt('Дети бесплатно до, см',e,'childCm',{num:1,type:'number'}),txt('Своя памятка про детей (необязательно)',e,'childNote'),
+        h('p',{class:'muted'},'Фото (до 8, первое — на плитке)'),photos(e,'photos',8,1600))},
+      function(){return {id:'e'+Date.now(),n:'Новая экскурсия',active:true,pop:false,desc:'',photos:[],childCm:100,childNote:'',variants:[{n:'Стандартная',price:0,perBoat:false}]}},'+ Добавить экскурсию')],true));
+  S.append(section('Города вылета и дни',[h('p',{class:'muted'},'«По расписанию» — календарь показывает только отмеченные дни. «По запросу» — даты не выбираются. Исключения: впишите даты, когда рейс добавлен или отменён.'),
+    list(c.cities,function(x){return x.n+(x.mode==='request'?' · по запросу':'')+(x.active===false?' (скрыт)':'')},function(x,i,redraw){
+      var inner=h('div');
+      function fill(){inner.innerHTML='';if(x.mode!=='request'){inner.append(days(x,'days'),numlist('Количество ночей через запятую',x,'nights','6, 9, 13'),datelist('Дополнительные даты вылета',x,'extra'),datelist('Отменённые даты',x,'blocked'))}}
+      fill();return h('div',0,txt('Город',x,'n'),chk('Показывать',x,'active'),sel('Режим',x,'mode',[['schedule','По расписанию'],['request','По запросу']],fill),inner)},
+      function(){return {n:'Новый город',mode:'schedule',active:true,days:[],nights:[],extra:[],blocked:[]}},'+ Добавить город')]));
+  S.append(section('Туры и бухты в подборе',[h('p',{class:'muted'},'Список «Выбрать тур»'),
+    list(TW=c.tours.map(function(t){return {t:t}}),function(o){return o.t},function(o){return txt('Название',o,'t')},function(){return {t:'Новый тур'}}),
+    h('p',{class:'muted'},'Бухты (описания видны в окне «Бухты и отели Саньи»)'),
+    list(c.bays,function(b){return b.n+(b.active===false?' (скрыта)':'')},function(b){return h('div',0,txt('Название',b,'n'),chk('Показывать',b,'active'),txt('Описание',b,'text',{area:1}))},function(){return {n:'Новая бухта',text:'',active:true}},'+ Добавить бухту')]));
+  S.append(section('Лечение',[txt('Заголовок окна',c.heal,'title'),txt('Текст окна (пустая строка — новый абзац)',c.heal,'text',{area:1})]));
+  S.append(section('Контакты',[txt('WhatsApp основной (цифры, без +)',c.contacts,'whatsapp',{type:'tel'}),txt('WhatsApp для лечения',c.contacts,'waHeal',{type:'tel'}),txt('WhatsApp для заказа экскурсий',c.contacts,'waExc',{type:'tel'}),txt('Telegram (имя без @)',c.contacts,'telegram'),txt('Telegram-канал (имя без @)',c.contacts,'channel'),txt('Max (ссылка, можно пусто)',c.contacts,'max')]));
+  S.append(section('Реквизиты',[txt('ИП (название)',c.legal,'ip'),txt('БИН',c.legal,'bin'),txt('Номер уведомления о турагентской деятельности',c.legal,'notice')]));
+  S.append(section('Команда',[list(c.team,function(m){return m.name},function(m){return h('div',0,txt('Имя',m,'name'),txt('Должность',m,'role'),h('p',{class:'muted'},'Фото (необязательно)'),(function(){var w={p:m.photo?[m.photo]:[]};var box=photos(w,'p',1,600);var obs=new MutationObserver(function(){m.photo=w.p[0]||''});obs.observe(box,{childList:true,subtree:true});return box})())},function(){return {name:'Новый человек',role:'',photo:''}},'+ Добавить человека')]));
+  S.append(section('Тексты на сайте',Object.keys(c.texts).map(function(k){return txt(TL[k]||k,c.texts,k,{area:(c.texts[k]||'').length>60})})));
+  S.append(settings());
+}
+function settings(){
+  var vbox=h('div'),pw={};
+  function loadV(){vbox.textContent='Загрузка…';api('versions').then(function(r){vbox.innerHTML='';if(!r.versions.length)vbox.append(h('p',{class:'muted'},'Пока нет сохранённых версий.'));r.versions.forEach(function(v){var d=v.id.replace(/T(\d{2})-(\d{2})-(\d{2}).*/,' $1:$2');vbox.append(h('div',{class:'tools'},h('span',0,d),h('button',{type:'button',class:'btn sec sm',on:{click:async function(){if(!confirm('Вернуть версию от '+d+'? Текущие несохранённые правки пропадут.'))return;try{await api('restore',{id:v.id});await reload();say('Версия возвращена',true)}catch(e){say(e.message,false)}}}},'Вернуть')))})}).catch(function(e){vbox.textContent=e.message})}
+  var vs=h('details',{class:'it'},h('summary',0,'Прошлые версии (последние 10)'),h('div',{class:'body'},vbox));vs.addEventListener('toggle',function(){if(vs.open)loadV()});
+  return section('Настройки',[chk('Скрыть сайт от поисковиков (выключите перед запуском на домене)',C.settings,'noindex'),
+    h('details',{class:'it'},h('summary',0,'Сменить пароль'),h('div',{class:'body'},txt('Текущий пароль',pw,'cur',{type:'password'}),txt('Новый пароль (от 8 символов)',pw,'nw',{type:'password'}),h('div',{class:'tools'},h('button',{type:'button',class:'btn sm',on:{click:async function(){try{await api('password',{current:pw.cur||'',next:pw.nw||''});say('Пароль изменён',true)}catch(e){say(e.message,false)}}}},'Сменить пароль')))),vs])}
+
+/* ---------- запуск ---------- */
+async function reload(){var r=await api('content');C=r.content;dirty=false;build()}
+async function save(){
+  C.tours=TW.map(function(o){return String(o.t||'').trim()}).filter(Boolean);
+  try{say('Сохранение…',true);var r=await api('save',{content:C});dirty=false;say('Сохранено. На сайте изменения появятся в течение минуты.',true)}catch(e){say(e.message,false)}}
+$('#save').onclick=save;
+$('#logout').onclick=async function(){await api('logout',{});location.reload()};
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+function gate(html){$('#gbox').innerHTML='';$('#gbox').append(html)}
+function form(fields,btn,fn){var vals={};var f=h('div');fields.forEach(function(x){f.append(txt(x[1],vals,x[0],{type:x[2]||'text'}))});var err=h('p',{class:'err'});f.append(err,h('button',{type:'button',class:'btn',on:{click:async function(){err.textContent='';try{await fn(vals);location.reload()}catch(e){err.textContent=e.message}}}},btn));return f}
+(async function(){
+  var s;try{s=await api('status')}catch(e){return gate(h('p',{class:'err'},'Не удалось связаться с сервером: '+e.message))}
+  if(!s.envOk)return gate(h('p',{class:'err'},'Не задана переменная SESSION_SECRET в настройках Vercel. Откройте инструкцию README.'));
+  if(!s.configured){if(!s.setupCodeSet)return gate(h('p',{class:'err'},'Не задана переменная SETUP_CODE в настройках Vercel. Откройте инструкцию README.'));
+    return gate(h('div',0,h('h2',0,'Первый вход'),h('p',{class:'muted'},'Придумайте логин и пароль администратора. Код настройки вам дал тот, кто запускал сайт.'),form([['code','Код настройки'],['login','Логин'],['password','Пароль (от 8 символов)','password']],'Создать и войти',function(v){return api('setup',v)})))}
+  if(!s.authed)return gate(h('div',0,h('h2',0,'Вход'),form([['login','Логин'],['password','Пароль','password']],'Войти',function(v){return api('login',v)})));
+  $('#gate').classList.add('hide');$('#app').classList.remove('hide');$('#bar').classList.remove('hide');
+  await reload();
+})();
+</script>
+</body>
+</html>
