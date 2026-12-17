@@ -1,670 +1,705 @@
 {
- "v": 1,
- "settings": {
-  "noindex": true
- },
- "contacts": {
-  "whatsapp": "77078711702",
-  "waHeal": "8618889909524",
-  "waExc": "8618389266650",
-  "telegram": "iamgalimullin",
-  "channel": "dorog8travel",
-  "max": ""
- },
- "texts": {
-  "slogan": "✦ Мы точно знаем где хорошо",
-  "heroTitle": "ХАЙНАНЬ: отдых, лечение, экскурсии",
-  "cardTours": "Туры на Хайнань",
-  "cardExc": "Экскурсии",
-  "healBanner": "Лечение на Хайнане. Помощь в подборе клиники",
-  "cardBays": "Бухты и отели Саньи",
-  "cardWhy": "Почему нужно выбрать нас",
-  "cardSupport": "Поддержка туристов",
-  "pickerTitle": "Подбор туров и экскурсий",
-  "tabTours": "Туры",
-  "tabExc": "Экскурсии",
-  "bookBtn": "Забронировать",
-  "helpText": "Если вы затрудняетесь с выбором, напишите нам прямо сейчас и мы в режиме реального времени поможем вам определиться с отелем",
-  "helpBtn": "Получить консультацию",
-  "excTitle": "Популярные экскурсии",
-  "excLead": "Наши рекомендации вам",
-  "whyTitle": "Почему отдых на Хайнане лучше забронировать у нас",
-  "whyHealT": "Лечение с результатом",
-  "whyHealP": "Прямые контакты с клиниками и подбор врача, который специализируется именно на вашей проблеме.",
-  "whyHealB": "Узнать больше",
-  "whyGuideT": "Свой гид на острове",
-  "whyGuideP": "Экскурсии проводит гид нашего агентства, а не случайный подрядчик.",
-  "whyChinaT": "Только Китай",
-  "whyChinaP": "Наша специализация — Китай. Подписывайтесь на наш Telegram-канал.",
-  "whyChinaB": "Подписаться",
-  "whySupT": "Поддержка 24/7",
-  "whySupP": "Мы на связи в любое время дня и ночи, без выходных и праздников.",
-  "safeTitle": "«8 дорог неба» — это безопасно",
-  "teamTitle": "Мы и наша команда онлайн",
-  "teamLead": "Поможем выбрать и забронировать тур, ответим на вопросы и поддержим на острове.",
-  "footerText": "Туры, лечение и экскурсии на острове Хайнань",
-  "payNote": "Оплата на месте в юанях, предоплата не нужна.",
-  "excNote": "Детям ниже 100 см бесплатно. Уточняйте у гида заранее."
- },
- "legal": {
-  "ip": "8 ДОРОГ НЕБА",
-  "bin": "851025301023",
-  "notice": "KZ12UWG00017662"
- },
- "team": [
-  {
-   "name": "Галимуллин Рамиль",
-   "role": "Руководитель",
-   "photo": ""
+  "v": 1,
+  "settings": {
+    "noindex": true
   },
-  {
-   "name": "Артем",
-   "role": "Гид на Хайнане",
-   "photo": ""
-  }
- ],
- "cities": [
-  {
-   "n": "Астана",
-   "mode": "schedule",
-   "active": true,
-   "days": [
-    3,
-    6
-   ],
-   "nights": [
-    6,
-    9,
-    13,
-    16,
-    20
-   ],
-   "extra": [],
-   "blocked": []
+  "contacts": {
+    "whatsapp": "77078711702",
+    "waHeal": "8618889909524",
+    "waExc": "8618389266650",
+    "telegram": "iamgalimullin",
+    "channel": "dorog8travel",
+    "max": ""
   },
-  {
-   "n": "Алматы",
-   "mode": "schedule",
-   "active": true,
-   "days": [
-    1,
-    2,
-    5
-   ],
-   "nights": [
-    3,
-    7,
-    10,
-    14,
-    17,
-    21
-   ],
-   "extra": [],
-   "blocked": []
+  "texts": {
+    "slogan": "✦ Мы точно знаем где хорошо",
+    "heroTitle": "ХАЙНАНЬ: отдых, лечение, экскурсии",
+    "cardTours": "Туры на Хайнань",
+    "cardExc": "Экскурсии",
+    "healBanner": "Лечение на Хайнане. Помощь в подборе клиники",
+    "cardBays": "Какую бухту выбрать?",
+    "cardWhy": "Почему нужно выбрать нас",
+    "cardSupport": "Поддержка туристов",
+    "pickerTitle": "Подбор туров и экскурсий",
+    "tabTours": "Туры",
+    "tabExc": "Экскурсии",
+    "bookBtn": "Забронировать",
+    "helpText": "Если вы затрудняетесь с выбором, напишите нам прямо сейчас и мы в режиме реального времени поможем вам определиться с отелем",
+    "helpBtn": "Получить консультацию",
+    "excTitle": "Популярные экскурсии",
+    "excLead": "Наши рекомендации вам",
+    "whyTitle": "Почему отдых на Хайнане лучше забронировать у нас",
+    "whyHealT": "Лечение с результатом",
+    "whyHealP": "Прямые контакты с клиниками и подбор врача, который специализируется именно на вашей проблеме.",
+    "whyHealB": "Узнать больше",
+    "whyGuideT": "Свой гид на острове",
+    "whyGuideP": "Экскурсии проводит гид нашего агентства, а не случайный подрядчик.",
+    "whyChinaT": "Только Китай",
+    "whyChinaP": "Наша специализация — Китай. Подписывайтесь на наш Telegram-канал.",
+    "whyChinaB": "Подписаться",
+    "whySupT": "Поддержка 24/7",
+    "whySupP": "Мы на связи в любое время дня и ночи, без выходных и праздников.",
+    "safeTitle": "«8 дорог неба» — это безопасно",
+    "teamTitle": "Мы и наша команда онлайн",
+    "teamLead": "Поможем выбрать и забронировать тур, ответим на вопросы и поддержим на острове.",
+    "footerText": "Туры, лечение и экскурсии на острове Хайнань",
+    "payNote": "Оплата на месте в юанях, предоплата не нужна.",
+    "excNote": "Детям ниже 100 см бесплатно. Уточняйте у гида заранее.",
+    "navPick": "Подбор туров и экскурсий",
+    "navExc": "Популярные экскурсии",
+    "navWhy": "Почему мы",
+    "navSafe": "Безопасность",
+    "navTeam": "Команда",
+    "fTour": "Выбрать тур",
+    "fCity": "Город вылета",
+    "fDate": "Планируемая дата вылета",
+    "fNights": "Количество ночей",
+    "fAdults": "Взрослые",
+    "fKids": "Дети",
+    "fAgeHint": "Впишите полное количество лет ребенка на момент окончания поездки",
+    "fBay": "Бухта",
+    "btnWA": "Отправить в WhatsApp",
+    "btnTG": "Отправить в Telegram",
+    "fExc": "Экскурсия",
+    "fVar": "Вариант",
+    "fExcDate": "Дата экскурсии",
+    "fPeople": "Количество человек (дети до {cm} см не считаются)",
+    "dateEmpty": "Выберите дату",
+    "dateWait": "Сначала выберите город",
+    "dateReq": "По запросу",
+    "phSelect": "Выберите",
+    "phExc": "Выберите экскурсию",
+    "phExcFirst": "Сначала выберите экскурсию",
+    "phCityFirst": "Сначала выберите город",
+    "baysTitle": "",
+    "healEmpty": "Информация скоро появится.",
+    "bayEmpty": "Описание скоро появится.",
+    "excEmpty": "Описание экскурсии скоро появится.",
+    "healWA": "Получить консультацию в WhatsApp",
+    "healTG": "Получить консультацию в Telegram",
+    "lblCost": "Стоимость",
+    "btnPick": "Выбрать эту экскурсию",
+    "dockSend": "Отправьте заявку"
   },
-  {
-   "n": "Шымкент",
-   "mode": "schedule",
-   "active": true,
-   "days": [
-    4,
-    6
-   ],
-   "nights": [
-    6,
-    8,
-    13,
-    15,
-    20
-   ],
-   "extra": [],
-   "blocked": []
+  "legal": {
+    "ip": "8 ДОРОГ НЕБА",
+    "bin": "851025301023",
+    "notice": "KZ12UWG00017662"
   },
-  {
-   "n": "Атырау",
-   "mode": "request",
-   "active": true,
-   "days": [],
-   "nights": [],
-   "extra": [],
-   "blocked": []
-  },
-  {
-   "n": "Актау",
-   "mode": "request",
-   "active": true,
-   "days": [],
-   "nights": [],
-   "extra": [],
-   "blocked": []
-  }
- ],
- "tours": [
-  "Санья",
-  "Санья + Хайкоу",
-  "Санья + Чунцин"
- ],
- "bays": [
-  {
-   "n": "Дадунхай",
-   "text": "Основная бухта для туристов из СНГ: небольшая и активная, много кафе и ресторанов, персонал говорит по-русски. Море часто с волнами, купаться можно только в огороженных местах.",
-   "active": true
-  },
-  {
-   "n": "Хайтанбэй",
-   "text": "",
-   "active": true
-  },
-  {
-   "n": "Циньшуй",
-   "text": "",
-   "active": true
-  },
-  {
-   "n": "Саньябэй",
-   "text": "Городская бухта с самой длинной береговой линией, около 20 км. Купаться можно где хочешь, но вода темнее из-за цвета песка. Кухня в основном китайская, русскоязычных кафе нет.",
-   "active": true
-  },
-  {
-   "n": "Санья Сити",
-   "text": "",
-   "active": true
-  },
-  {
-   "n": "Тяньли",
-   "text": "",
-   "active": true
-  },
-  {
-   "n": "Туфу",
-   "text": "",
-   "active": true
-  },
-  {
-   "n": "Сяншуй",
-   "text": "",
-   "active": true
-  },
-  {
-   "n": "Сяодунхай",
-   "text": "",
-   "active": true
-  },
-  {
-   "n": "Ялонгбэй",
-   "text": "Бухта примерно в 30 минутах от Дадунхая: пляж больше, море спокойнее, отели с большими зелёными территориями. Кафе собраны в одном месте, от дальнего отеля придётся ехать на такси.",
-   "active": true
-  },
-  {
-   "n": "Яджоу",
-   "text": "",
-   "active": true
-  }
- ],
- "heal": {
-  "title": "Лечение на Хайнане",
-  "text": "Информация о лечении и подборе клиники скоро появится на этой странице."
- },
- "excursions": [
-  {
-   "id": "e1",
-   "n": "Романтический парк",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
+  "team": [
     {
-     "n": "VIP",
-     "price": 300,
-     "perBoat": false
+      "name": "Галимуллин Рамиль",
+      "role": "Руководитель",
+      "photo": ""
     },
     {
-     "n": "Обычные",
-     "price": 280,
-     "perBoat": false
+      "name": "Артем",
+      "role": "Гид на Хайнане",
+      "photo": ""
     }
-   ]
-  },
-  {
-   "id": "e2",
-   "n": "Центр буддизма Наньшань",
-   "active": true,
-   "pop": true,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
+  ],
+  "cities": [
     {
-     "n": "С русскоговорящим гидом",
-     "price": 300,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e3",
-   "n": "Центр буддизма Наньшань + Небесные Гроты",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Без гида",
-     "price": 300,
-     "perBoat": false
+      "n": "Астана",
+      "mode": "schedule",
+      "active": true,
+      "days": [
+        3,
+        6
+      ],
+      "nights": [
+        6,
+        9,
+        13,
+        16,
+        20
+      ],
+      "extra": [],
+      "blocked": []
     },
     {
-     "n": "С гидом",
-     "price": 350,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e4",
-   "n": "Остров Обезьян (фуникулёр + лодочки)",
-   "active": true,
-   "pop": true,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 220,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e5",
-   "n": "Термальные источники Наньтян",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 180,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e6",
-   "n": "Термальные источники Hilton",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 270,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e7",
-   "n": "Остров Обезьян + источники Наньтян",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Без обеда",
-     "price": 360,
-     "perBoat": false
+      "n": "Алматы",
+      "mode": "schedule",
+      "active": true,
+      "days": [
+        1,
+        2,
+        5
+      ],
+      "nights": [
+        3,
+        7,
+        10,
+        14,
+        17,
+        21
+      ],
+      "extra": [],
+      "blocked": []
     },
     {
-     "n": "С обедом",
-     "price": 400,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e8",
-   "n": "Янода (фуникулёр + стеклянный мост)",
-   "active": true,
-   "pop": true,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 370,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e9",
-   "n": "Парк Ялуньвань (стеклянный и подвесной мост, 4D кино)",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 320,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e10",
-   "n": "Парк Байхуа (гид, автобус, спуск на лодке)",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 400,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e11",
-   "n": "Аттракционный парк Фули",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Океанариум + мини-зоопарк",
-     "price": 330,
-     "perBoat": false
+      "n": "Шымкент",
+      "mode": "schedule",
+      "active": true,
+      "days": [
+        4,
+        6
+      ],
+      "nights": [
+        6,
+        8,
+        13,
+        15,
+        20
+      ],
+      "extra": [],
+      "blocked": []
     },
     {
-     "n": "Аквапарк",
-     "price": 170,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e12",
-   "n": "Морская рыбалка (без обеда)",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 270,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e13",
-   "n": "Рыбалка на озере (с обедом)",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 230,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e14",
-   "n": "Деревня Ли и Мяо",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "С гидом (зиплайн + шоу + обед)",
-     "price": 260,
-     "perBoat": false
+      "n": "Атырау",
+      "mode": "request",
+      "active": true,
+      "days": [],
+      "nights": [],
+      "extra": [],
+      "blocked": []
     },
     {
-     "n": "Полный пакет",
-     "price": 360,
-     "perBoat": false
+      "n": "Актау",
+      "mode": "request",
+      "active": true,
+      "days": [],
+      "nights": [],
+      "extra": [],
+      "blocked": []
     }
-   ]
-  },
-  {
-   "id": "e15",
-   "n": "Аквапарк Atlantis",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
+  ],
+  "tours": [
+    "Санья",
+    "Санья + Хайкоу",
+    "Санья + Чунцин"
+  ],
+  "bays": [
     {
-     "n": "Стандартная",
-     "price": 300,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e16",
-   "n": "Океанариум Atlantis",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 260,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e17",
-   "n": "Аквапарк + океанариум Atlantis",
-   "active": true,
-   "pop": true,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 500,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e18",
-   "n": "Зоопарк Сафари",
-   "active": true,
-   "pop": true,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 350,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e19",
-   "n": "Сафари-зоопарк + Вулкан",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 550,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e20",
-   "n": "Парк Феникс (с фуникулёром)",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 150,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e21",
-   "n": "Яхта, прогулка индивидуальная",
-   "active": true,
-   "pop": true,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Маленькая яхта",
-     "price": 1300,
-     "perBoat": true
+      "n": "Дадунхай",
+      "text": "Основная бухта для туристов из СНГ: небольшая и активная, много кафе и ресторанов, персонал говорит по-русски. Море часто с волнами, купаться можно только в огороженных местах.",
+      "active": true
     },
     {
-     "n": "Большая яхта",
-     "price": 1600,
-     "perBoat": true
-    }
-   ]
-  },
-  {
-   "id": "e22",
-   "n": "Вечерняя прогулка по морю на яхте",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 150,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e23",
-   "n": "Рафтинг на горе Пять пальцев",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 320,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e24",
-   "n": "Инстаграмная экскурсия",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Стандартная",
-     "price": 500,
-     "perBoat": false
-    }
-   ]
-  },
-  {
-   "id": "e25",
-   "n": "Обзорная экскурсия",
-   "active": true,
-   "pop": false,
-   "desc": "",
-   "photos": [],
-   "childCm": 100,
-   "childNote": "",
-   "variants": [
-    {
-     "n": "Бесплатно",
-     "price": 0,
-     "perBoat": false
+      "n": "Хайтанбэй",
+      "text": "",
+      "active": true
     },
     {
-     "n": "Платная",
-     "price": 300,
-     "perBoat": false
+      "n": "Циньшуй",
+      "text": "",
+      "active": true
+    },
+    {
+      "n": "Саньябэй",
+      "text": "Городская бухта с самой длинной береговой линией, около 20 км. Купаться можно где хочешь, но вода темнее из-за цвета песка. Кухня в основном китайская, русскоязычных кафе нет.",
+      "active": true
+    },
+    {
+      "n": "Санья Сити",
+      "text": "",
+      "active": true
+    },
+    {
+      "n": "Тяньли",
+      "text": "",
+      "active": true
+    },
+    {
+      "n": "Туфу",
+      "text": "",
+      "active": true
+    },
+    {
+      "n": "Сяншуй",
+      "text": "",
+      "active": true
+    },
+    {
+      "n": "Сяодунхай",
+      "text": "",
+      "active": true
+    },
+    {
+      "n": "Ялонгбэй",
+      "text": "Бухта примерно в 30 минутах от Дадунхая: пляж больше, море спокойнее, отели с большими зелёными территориями. Кафе собраны в одном месте, от дальнего отеля придётся ехать на такси.",
+      "active": true
+    },
+    {
+      "n": "Яджоу",
+      "text": "",
+      "active": true
     }
-   ]
-  }
- ]
+  ],
+  "heal": {
+    "title": "Лечение на Хайнане",
+    "text": "Информация о лечении и подборе клиники скоро появится на этой странице."
+  },
+  "excursions": [
+    {
+      "id": "e1",
+      "n": "Романтический парк",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "VIP",
+          "price": 300,
+          "perBoat": false
+        },
+        {
+          "n": "Обычные",
+          "price": 280,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "n": "Центр буддизма Наньшань",
+      "active": true,
+      "pop": true,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "С русскоговорящим гидом",
+          "price": 300,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "n": "Центр буддизма Наньшань + Небесные Гроты",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Без гида",
+          "price": 300,
+          "perBoat": false
+        },
+        {
+          "n": "С гидом",
+          "price": 350,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "n": "Остров Обезьян (фуникулёр + лодочки)",
+      "active": true,
+      "pop": true,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 220,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "n": "Термальные источники Наньтян",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 180,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "n": "Термальные источники Hilton",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 270,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e7",
+      "n": "Остров Обезьян + источники Наньтян",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Без обеда",
+          "price": 360,
+          "perBoat": false
+        },
+        {
+          "n": "С обедом",
+          "price": 400,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "n": "Янода (фуникулёр + стеклянный мост)",
+      "active": true,
+      "pop": true,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 370,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e9",
+      "n": "Парк Ялуньвань (стеклянный и подвесной мост, 4D кино)",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 320,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "n": "Парк Байхуа (гид, автобус, спуск на лодке)",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 400,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "n": "Аттракционный парк Фули",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Океанариум + мини-зоопарк",
+          "price": 330,
+          "perBoat": false
+        },
+        {
+          "n": "Аквапарк",
+          "price": 170,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "n": "Морская рыбалка (без обеда)",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 270,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "n": "Рыбалка на озере (с обедом)",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 230,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "n": "Деревня Ли и Мяо",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "С гидом (зиплайн + шоу + обед)",
+          "price": 260,
+          "perBoat": false
+        },
+        {
+          "n": "Полный пакет",
+          "price": 360,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "n": "Аквапарк Atlantis",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 300,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "n": "Океанариум Atlantis",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 260,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "n": "Аквапарк + океанариум Atlantis",
+      "active": true,
+      "pop": true,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 500,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e18",
+      "n": "Зоопарк Сафари",
+      "active": true,
+      "pop": true,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 350,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "n": "Сафари-зоопарк + Вулкан",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 550,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "n": "Парк Феникс (с фуникулёром)",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 150,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e21",
+      "n": "Яхта, прогулка индивидуальная",
+      "active": true,
+      "pop": true,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Маленькая яхта",
+          "price": 1300,
+          "perBoat": true
+        },
+        {
+          "n": "Большая яхта",
+          "price": 1600,
+          "perBoat": true
+        }
+      ]
+    },
+    {
+      "id": "e22",
+      "n": "Вечерняя прогулка по морю на яхте",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 150,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e23",
+      "n": "Рафтинг на горе Пять пальцев",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 320,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e24",
+      "n": "Инстаграмная экскурсия",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Стандартная",
+          "price": 500,
+          "perBoat": false
+        }
+      ]
+    },
+    {
+      "id": "e25",
+      "n": "Обзорная экскурсия",
+      "active": true,
+      "pop": false,
+      "desc": "",
+      "photos": [],
+      "childCm": 100,
+      "childNote": "",
+      "variants": [
+        {
+          "n": "Бесплатно",
+          "price": 0,
+          "perBoat": false
+        },
+        {
+          "n": "Платная",
+          "price": 300,
+          "perBoat": false
+        }
+      ]
+    }
+  ]
 }
