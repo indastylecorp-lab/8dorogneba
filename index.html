@@ -148,6 +148,9 @@ footer p{margin:0}.flogo{display:block;height:84px;width:auto;margin:0 auto 12px
 .pimg{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 10px}
 body.boot header,body.boot main,body.boot .dock{opacity:0}body header,body main,body .dock{transition:opacity .25s}
 .sl{background-size:cover;background-position:center}
+.rich{font-size:.95rem;line-height:1.6}.rich p{margin:0 0 10px}.rich h2{font:700 1.2rem/1.25 var(--f);margin:14px 0 8px}.rich h3{font:700 1.05rem/1.3 var(--f);margin:12px 0 6px}.rich h4{font:600 .95rem var(--f);margin:10px 0 4px}
+.rich ul,.rich ol{margin:0 0 10px;padding-left:22px}.rich a{color:var(--jade);text-decoration:underline}.rich img{max-width:100%;height:auto;border-radius:14px;display:block;margin:8px 0}
+.rich table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem;display:block;overflow-x:auto}.rich th,.rich td{border:1px solid #CADEC8;padding:6px 8px;text-align:left;vertical-align:top}.rich th{background:#E8F2EA}.rich blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid #A8861A;background:rgba(201,162,39,.1)}
 /* modal */
 .modal{position:fixed;inset:0;z-index:40;background:rgba(63,54,15,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}
 .modal[hidden]{display:none}
@@ -285,6 +288,18 @@ var GRADS=['linear-gradient(180deg,#9FD5EE 0%,#CFEAF3 40%,#3AA9B8 41%,#1F7F93 10
 var SIZES=['w','t','s','s','s','s'];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function paras(s){return String(s||'').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')}
+var OKT={P:1,BR:1,STRONG:1,B:1,EM:1,I:1,U:1,S:1,H2:1,H3:1,H4:1,UL:1,OL:1,LI:1,A:1,IMG:1,TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1,BLOCKQUOTE:1,HR:1,SPAN:1,DIV:1};
+function cleanStyle(v){var o=[];String(v).split(';').forEach(function(x){var i=x.indexOf(':');if(i<0)return;var k=x.slice(0,i).trim().toLowerCase(),val=x.slice(i+1).trim().toLowerCase(),m;if(k==='font-size'&&(m=/^(\d{1,2}(?:\.\d)?)px$/.exec(val))&&+m[1]>=8&&+m[1]<=72)o.push('font-size:'+m[1]+'px');if(k==='text-align'&&/^(left|center|right|justify)$/.test(val))o.push('text-align:'+val)});return o.join(';')}
+function cleanHTML(h){var d=new DOMParser().parseFromString('<body>'+h,'text/html');(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return}
+  if(!OKT[c.tagName]){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|NOSCRIPT|TEMPLATE|FORM|TEXTAREA|SELECT|BUTTON)$/.test(c.tagName)){c.remove();return}walk(c);while(c.firstChild)n.insertBefore(c.firstChild,c);c.remove();return}
+  [].slice.call(c.attributes).forEach(function(a){var nm=a.name,v=a.value,t=c.tagName,u=v.replace(/[\u0000-\u0020]/g,''),ok=false;
+    if(t==='A'&&nm==='href')ok=/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(u);else if(t==='IMG'&&nm==='src')ok=/^(https:|\/(?!\/))/i.test(u);else if(t==='IMG'&&nm==='alt')ok=true;
+    else if((t==='TD'||t==='TH')&&(nm==='colspan'||nm==='rowspan'))ok=/^\d{1,2}$/.test(v);
+    else if(nm==='style'){var st=cleanStyle(v);if(st){c.setAttribute('style',st);return}}
+    if(!ok)c.removeAttribute(nm)});
+  if(c.tagName==='A'){c.setAttribute('target','_blank');c.setAttribute('rel','noopener noreferrer')}
+  walk(c)})})(d.body);return d.body.innerHTML}
+function rich(s){s=String(s||'');if(!s.trim())return '';if(!/<[a-z!\/]/i.test(s))return paras(s);var h=cleanHTML(s);var tmp=document.createElement('div');tmp.innerHTML=h;return (tmp.textContent.trim()===''&&!tmp.querySelector('img,table,hr'))?'':h}
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function okDay(c,d){var s=iso(d);return (c.extra||[]).indexOf(s)>=0||((c.d||[]).indexOf(d.getDay())>=0&&(c.blocked||[]).indexOf(s)<0)}
 function apply(c){
@@ -454,10 +469,10 @@ function init(){
     e.preventDefault();
     if(a.dataset.modal==='heal'){
       var hm='Здравствуйте! Нужна консультация по лечению на Хайнане.';
-      open('<h3>'+esc((C.heal||{}).title||'Лечение на Хайнане')+'</h3>'+(paras((C.heal||{}).text)||'<p>Информация скоро появится.</p>')
+      open('<h3>'+esc((C.heal||{}).title||'Лечение на Хайнане')+'</h3>'+'<div class="rich">'+(rich((C.heal||{}).text)||'<p>Информация скоро появится.</p>')+'</div>'
         +'<a class="btn grad" href="'+wa(hm,CONFIG.waHeal)+'" target="_blank" rel="noopener">Получить консультацию в WhatsApp</a>'
         +'<a class="btn alt" href="'+tg(hm)+'" target="_blank" rel="noopener">Получить консультацию в Telegram</a>');
-    }else open('<h3>Бухты и отели Саньи</h3>'+BAYS.map(function(n){return '<div class="by"><b>'+esc(n)+'</b><p>'+esc(BAYTXT[n]||'Описание скоро появится.')+'</p></div>'}).join(''));
+    }else open('<h3>Бухты и отели Саньи</h3>'+BAYS.map(function(n){return '<div class="by"><b>'+esc(n)+'</b><div class="rich">'+(rich(BAYTXT[n])||'<p>Описание скоро появится.</p>')+'</div></div>'}).join(''));
   }});
 
   /* excursion tiles */
@@ -466,7 +481,7 @@ function init(){
     var x=EXC[p[0]],a=document.createElement('button');a.type='button';a.className='ph '+p[1];a.style.backgroundImage=(x.photos[0]?'url(\''+x.photos[0]+'\'),':'')+p[2];a.style.backgroundSize='cover';
     a.innerHTML='<span>'+esc(x.n)+arrow+'</span>';
     a.onclick=function(){
-      open('<h3>'+esc(x.n)+'</h3>'+car(x,p[2])+(paras(x.desc)||'<p>Описание экскурсии скоро появится.</p>')+'<p><b>Стоимость</b><br>'+x.v.map(function(v){return esc(optText(v))}).join('<br>')+'</p><button type="button" class="btn grad" id="pick">Выбрать эту экскурсию</button>');
+      open('<h3>'+esc(x.n)+'</h3>'+car(x,p[2])+'<div class="rich">'+(rich(x.desc)||'<p>Описание экскурсии скоро появится.</p>')+'</div>'+'<p><b>Стоимость</b><br>'+x.v.map(function(v){return esc(optText(v))}).join('<br>')+'</p><button type="button" class="btn grad" id="pick">Выбрать эту экскурсию</button>');
       $('#pick').onclick=function(){close();tab('exc');$('#eName').selectedIndex=p[0]+1;variants();link();$('#poisk').scrollIntoView({behavior:'smooth'})};
     };
     $('#mas').appendChild(a);
