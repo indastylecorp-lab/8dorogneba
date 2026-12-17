@@ -64,6 +64,7 @@ module.exports = async (req, res) => {
       await store.writeJSON(content.CURRENT, c);
       return res.status(200).json({ ok: true, savedAt: new Date().toISOString() });
     }
+    if (a === 'defaultapps') return res.status(200).json({ apps: content.DEFAULT.apps });
     if (a === 'versions') {
       const names = (await store.listNames('versions/')).sort().reverse();
       return res.status(200).json({ versions: names.map((n) => ({ id: n.replace(/^versions\//, '').replace(/\.json$/, ''), at: n.replace(/^versions\//, '').replace(/\.json$/, '') })) });

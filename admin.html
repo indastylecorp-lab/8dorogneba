@@ -232,7 +232,7 @@ function listPage(key,title,tk,defTitle,ph){
   var items=C[key],tkey=tk;
   var l=h('div');items.forEach(function(b,i){l.append(h('div',{class:'row'+(b.active===false?' off':''),on:{click:function(){go('pages',key+':'+i)}}},h('div',{class:'rt'},h('b',0,b.n||'(без названия)'),h('small',0,b.text?'описание есть':'нет описания'))))});
   return h('div',0,back('pages'),h('div',{class:'card'},txt('Заголовок окна',C.texts,tk),h('span',{class:'hint'},'Оставьте пустым: заголовок будет таким же, как на плитке на главной.')),h('p',{class:'muted'},ph),l,
-    h('div',{class:'tools'},toolbtn('+ Добавить пункт','sec',function(){items.push({n:'Новый пункт',text:'',active:true});touch();go('pages',key+':'+(items.length-1))})))}
+    h('div',{class:'tools'},toolbtn('+ Добавить пункт','sec',function(){items.push({n:'Новый пункт',text:'',active:true});touch();go('pages',key+':'+(items.length-1))}),key==='apps'?toolbtn('Загрузить готовые тексты','sec',function(){if(!confirm('Заменить весь список готовым набором из 6 пунктов (Связь и интернет, Такси, Оплата, Карты и навигация, Переводчики, Еда)? Ваши правки в этом списке будут заменены. После этого нажмите «Сохранить».'))return;api('defaultapps').then(function(r){C.apps=r.apps;touch();go('pages','apps')})}):null))}
 function itemPage(key,i,label){
   var items=C[key],b=items[i];if(!b){ui.sub=key;return V.pages()}
   return h('div',0,back('pages',key),h('div',{class:'card'},txt('Название пункта',b,'n'),sw('Показывать в списке',b,'active'),rte('Описание (раскрывается по нажатию на название)',b,'text')),
