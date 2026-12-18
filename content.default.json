@@ -84,7 +84,13 @@
     "cardInfo": "Информация по стране — Китай",
     "navApps": "Приложения для Китая",
     "appsTitle": "",
-    "infoTitle": ""
+    "infoTitle": "",
+    "ftUseful": "Полезное",
+    "ftTour": "Подбор тура",
+    "ftExc": "Экскурсии",
+    "ftPick": "Выбрать экскурсию",
+    "ftPopular": "Популярные экскурсии",
+    "ftSocial": "Мы в соцсетях"
   },
   "legal": {
     "ip": "8 ДОРОГ НЕБА",
@@ -266,7 +272,8 @@
           "price": 280,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e2",
@@ -283,7 +290,8 @@
           "price": 300,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e3",
@@ -305,7 +313,8 @@
           "price": 350,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e4",
@@ -322,7 +331,8 @@
           "price": 220,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e5",
@@ -339,7 +349,8 @@
           "price": 180,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e6",
@@ -356,7 +367,8 @@
           "price": 270,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e7",
@@ -378,7 +390,8 @@
           "price": 400,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e8",
@@ -395,7 +408,8 @@
           "price": 370,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e9",
@@ -412,7 +426,8 @@
           "price": 320,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e10",
@@ -429,7 +444,8 @@
           "price": 400,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e11",
@@ -451,7 +467,8 @@
           "price": 170,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e12",
@@ -468,7 +485,8 @@
           "price": 270,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e13",
@@ -485,7 +503,8 @@
           "price": 230,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e14",
@@ -507,7 +526,8 @@
           "price": 360,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e15",
@@ -524,7 +544,8 @@
           "price": 300,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e16",
@@ -541,7 +562,8 @@
           "price": 260,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e17",
@@ -558,7 +580,8 @@
           "price": 500,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e18",
@@ -575,7 +598,8 @@
           "price": 350,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e19",
@@ -592,7 +616,8 @@
           "price": 550,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e20",
@@ -609,7 +634,8 @@
           "price": 150,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e21",
@@ -631,7 +657,8 @@
           "price": 1600,
           "perBoat": true
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e22",
@@ -648,7 +675,8 @@
           "price": 150,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e23",
@@ -665,7 +693,8 @@
           "price": 320,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e24",
@@ -682,7 +711,8 @@
           "price": 500,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     },
     {
       "id": "e25",
@@ -704,7 +734,8 @@
           "price": 300,
           "perBoat": false
         }
-      ]
+      ],
+      "short": ""
     }
   ],
   "apps": [
@@ -803,6 +834,32 @@
     {
       "n": "О стране и экстренные номера",
       "text": "<ul><li>Столица: Пекин.</li><li>Часовой пояс: UTC+8.</li><li>Язык: китайский.</li><li>Религия: Китай формально светское государство. Распространены конфуцианство, даосизм и буддизм. На Хайнане живут также мусульмане, христиане и анимисты.</li></ul><p><strong>Экстренные номера:</strong></p><ul><li>Полиция и служба спасения: 110</li><li>Пожарная служба: 119</li><li>Скорая помощь: 120</li><li>Дорожная полиция: 122</li></ul><p><strong>Посольство Республики Казахстан в Китайской Народной Республике.</strong> Адрес: г. Пекин, Санлитунь, Дун 6 Цзе 9. Тел.: +86 (010) 653-26-182, 653-24-189. E-mail: pekin@mfa.kz.</p><p>По любым вопросам по поездке пишите нам: ссылки на WhatsApp и Telegram внизу страницы.</p>",
+      "active": true
+    }
+  ],
+  "social": [
+    {
+      "k": "youtube",
+      "n": "YouTube",
+      "url": "",
+      "active": true
+    },
+    {
+      "k": "vkvideo",
+      "n": "VK Видео",
+      "url": "",
+      "active": true
+    },
+    {
+      "k": "tiktok",
+      "n": "TikTok",
+      "url": "",
+      "active": true
+    },
+    {
+      "k": "instagram",
+      "n": "Instagram",
+      "url": "",
       "active": true
     }
   ]
