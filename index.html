@@ -31,7 +31,7 @@ h1,h2,h3{color:var(--ink)}
 /* background layer */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .pg{position:absolute;top:6vh;left:-4vw;width:min(50vw,380px);aspect-ratio:2/3;background:var(--pg) center/contain no-repeat;opacity:.75}
-.pg.r{left:auto;right:-4vw;transform:scaleX(-1)}
+.pg:not(.r){display:none}.pg.r{left:auto;right:-80px;top:0;height:100vh;width:auto;max-width:none;aspect-ratio:2/3;opacity:.23;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent calc(45.5vw - 70px),#000 calc(45.5vw - 10px));mask-image:linear-gradient(to right,transparent 0,transparent calc(45.5vw - 70px),#000 calc(45.5vw - 10px))}
 .orb{position:absolute;border-radius:50%;filter:blur(70px)}
 .o1{width:70vw;height:70vw;max-width:520px;max-height:520px;right:-20vw;top:-8vw;background:rgba(80,160,130,.25)}
 .o2{width:60vw;height:60vw;max-width:460px;max-height:460px;left:-15vw;bottom:-6vw;background:rgba(236,196,76,.23)}
