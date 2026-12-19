@@ -106,7 +106,8 @@
     "ip": "8 ДОРОГ НЕБА",
     "bin": "851025301023",
     "notice": "KZ12UWG00017662",
-    "address": "Республика Казахстан, город Уральск, ул. В. Даля 16/1"
+    "address": "Республика Казахстан, город Уральск, ул. В. Даля 16/1",
+    "gis": "<iframe width=\"150\" height=\"50\" src=\"https://widget.2gis.ru/api/widget?org_id=70000001113156807&amp;branch_id=70000001113156808&amp;size=medium&amp;theme=light\"></iframe>"
   },
   "team": [
     {
