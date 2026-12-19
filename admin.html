@@ -19,6 +19,7 @@ button{font:inherit;cursor:pointer}a{color:var(--jade)}
 .drawer nav{position:absolute;left:0;top:0;bottom:0;width:min(82vw,320px);background:#FFFCF2;padding:16px 12px;overflow:auto;box-shadow:6px 0 24px rgba(0,0,0,.2)}
 .drawer nav b{display:block;padding:6px 10px 14px;font-size:1.05rem}
 .drawer button.m{display:block;width:100%;text-align:left;border:0;background:none;padding:14px 12px;border-radius:12px;font-weight:600;color:var(--ink)}
+.homemenu{display:flex;flex-direction:column;gap:10px;margin-top:6px}.homemenu .hm{width:100%;text-align:left;padding:16px 18px;font-size:1rem}
 .drawer button.m.on{background:#E3F0E8;color:var(--jade)}
 .wrap{max-width:720px;margin:0 auto;padding:12px 14px}
 .muted{color:var(--mut);font-size:.88rem}
@@ -76,7 +77,7 @@ textarea{min-height:100px;resize:vertical}
 <div class="bar hide" id="bar"><div class="in"><span class="msg" id="msg"></span><a class="btn sec sm" href="/" target="_blank" rel="noopener">Сайт</a><button class="btn" id="save">Сохранить</button></div></div>
 
 <script>
-var C=null,TW=[],dirty=false,ui={sec:'exc',sub:null,q:''};
+var C=null,TW=[],dirty=false,ui={sec:'home',sub:null,q:''};
 var $=function(s){return document.querySelector(s)};
 function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k==='on'){for(var ev in a.on)e.addEventListener(ev,a.on[ev])}else if(k==='class')e.className=a[k];else if(k==='value')e.value=a[k];else if(k==='checked')e.checked=!!a[k];else e.setAttribute(k,a[k])}
   for(var i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(function(c){if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))})}return e}
@@ -205,6 +206,7 @@ Object.assign(TL,{ftAddr:'Нижнее меню: заголовок «Наш а�
 var TG=[['Главный экран',['slogan','heroTitle','cardTours','cardExc','healBanner','cardBays','cardApps','cardInfo']],['Подбор туров и экскурсий',['pickerTitle','tabTours','tabExc','helpText','helpBtn','bookBtn','excNote','payNote']],['Популярные экскурсии',['excTitle','excLead']],['Почему отдых на Хайнане лучше у нас',['whyTitle','whyHealT','whyHealP','whyHealB','whyGuideT','whyGuideP','whyChinaT','whyChinaP','whyChinaB','whySupT','whySupP']],['Безопасность, команда, низ страницы',['safeTitle','teamTitle','teamLead','dockSend']],['Отзывы',['rvTitle','rvLead','rvMore']],['Меню сайта (три полоски)',['navPick','navExc','navApps','navHeal','cardInfo']],['Подбор тура: подписи и кнопки',['fTour','fCity','fDate','fNights','fAdults','fKids','fAgeHint','fBay','btnWA','btnTG']],['Подбор экскурсии: подписи',['fExc','fVar','fExcDate','fPeople']],['Календарь и выпадающие списки',['dateEmpty','dateWait','dateReq','phSelect','phExc','phExcFirst','phCityFirst']],['Нижнее меню (тёмный блок внизу)',['ftUseful','ftTour','ftExc','ftPick','ftPopular','ftSocial','ftAddr']],['Окна: заглушки и кнопки',['healEmpty','bayEmpty','excEmpty','healWA','healTG','lblCost','excPhotoHint','btnPick']]];
 
 var V={};
+V.home=function(){var w=h('div',{class:'homemenu'},h('p',{class:'muted'},'Выберите, что изменить:'));SECS.forEach(function(x){w.append(h('button',{type:'button',class:'btn sec hm',on:{click:function(){go(x[0])}}},x[1]))});return w};
 V.exc=function(){
   if(ui.sub!=null){var e=C.excursions.filter(function(x){return x.id===ui.sub})[0];if(e)return excEdit(e);ui.sub=null}
   var box=h('div'),list=h('div'),q=h('input',{type:'search',placeholder:'Поиск по названию',value:ui.q});
@@ -335,7 +337,7 @@ V.set=function(){var vbox=h('div'),pw={};
 
 /* ---- навигация ---- */
 function go(sec,sub){ui.sec=sec;ui.sub=sub==null?null:sub;$('#drawer').classList.add('hide');render();window.scrollTo(0,0)}
-function render(){var s=SECS.filter(function(x){return x[0]===ui.sec})[0];$('#title').textContent=s?s[1]:'';var v=$('#view');v.innerHTML='';v.append(V[ui.sec]());
+function render(){var s=SECS.filter(function(x){return x[0]===ui.sec})[0];$('#title').textContent=s?s[1]:(ui.sec==='home'?'Меню':'');var v=$('#view');v.innerHTML='';v.append(V[ui.sec]());
   $('#nav').innerHTML='';$('#nav').append(h('b',0,'8 дорог неба'));SECS.forEach(function(x){$('#nav').append(h('button',{type:'button',class:'m'+(x[0]===ui.sec?' on':''),on:{click:function(){go(x[0])}}},x[1]))})}
 $('#menu').onclick=function(){$('#drawer').classList.remove('hide')};
 $('#drawer').onclick=function(e){if(e.target.id==='drawer')$('#drawer').classList.add('hide')};
