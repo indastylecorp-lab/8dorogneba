@@ -195,8 +195,14 @@ body.boot header,body.boot main,body.boot .dock{opacity:0}body header,body main,
 .mbox{width:100%;max-width:640px;max-height:92vh;overflow:auto;position:relative;border-radius:20px 20px 0 0;padding:0 18px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,rgba(255,252,242,.97),rgba(226,240,230,.95));color:var(--txt)}
 .mbox h3{margin:22px 40px 12px 0;font:700 1.15rem/1.2 var(--f)}
 .mx{position:sticky;top:8px;float:right;margin:8px -10px -38px 0;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 1px 6px rgba(0,0,0,.14);color:var(--jade);font-size:1.15rem;line-height:1;cursor:pointer;z-index:2}
-.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 14px;-webkit-overflow-scrolling:touch}
-.sl{flex:0 0 100%;scroll-snap-align:center;height:240px;border-radius:0;display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:600}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px;-webkit-overflow-scrolling:touch}
+.sl{flex:0 0 100%;scroll-snap-align:center;height:240px;border-radius:6px;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:600}
+.vw{position:fixed;inset:0;z-index:60;background:#0b120f}
+.vws{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.vwp{flex:0 0 100%;scroll-snap-align:center;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+.vwp img{display:block;width:100%;height:auto;margin:auto 0}
+.vwx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#1F6B58;font-size:1.3rem;line-height:1;cursor:pointer}
+.vwc{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:14px;color:#fff;font:600 .82rem var(--f);text-shadow:0 1px 4px rgba(0,0,0,.65)}
 .rich{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .by{clear:both;margin:0 0 10px;border:1px solid #CADEC8;border-radius:12px;background:rgba(255,255,255,.55);overflow:hidden}.by.on{border-color:#6E9A4E;background:rgba(255,255,255,.8)}
 .bh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;background:none;font:700 .92rem/1.3 var(--f);color:var(--ink);text-align:left;cursor:pointer}
@@ -373,7 +379,7 @@ function apply(c){
   var bs=(c.bays||[]).filter(function(b){return b.active!==false});
   APPS=(c.apps||[]).filter(function(b){return b.active!==false});INFO=(c.info||[]).filter(function(b){return b.active!==false});
   BAYS=bs.map(function(b){return b.n});BAYTXT={};bs.forEach(function(b){if(b.text)BAYTXT[b.n]=b.text});
-  EXC=(c.excursions||[]).filter(function(e){return e.active!==false}).map(function(e){return {n:e.n,s:e.short||'',pop:!!e.pop,desc:e.desc||'',photos:(e.photos||[]).filter(Boolean),cm:e.childCm||100,note:e.childNote||'',v:(e.variants||[]).map(function(v){return [v.n,+v.price||0,v.perBoat?1:0]})}}).filter(function(e){return e.v.length});
+  EXC=(c.excursions||[]).filter(function(e){return e.active!==false}).map(function(e){return {n:e.n,s:e.short||'',pop:!!e.pop,desc:e.desc||'',photos:(e.photos||[]).filter(Boolean),cover:e.cover||'',focus:e.focus||{},cm:e.childCm||100,note:e.childNote||'',v:(e.variants||[]).map(function(v){return [v.n,+v.price||0,v.perBoat?1:0]})}}).filter(function(e){return e.v.length});
   POP=[];EXC.forEach(function(e,i){if(e.pop)POP.push([i,SIZES[POP.length]||'s',GRADS[POP.length%GRADS.length]])});
 }
 var G={
@@ -546,9 +552,25 @@ function init(){
   var md=$('#modal'),mb=$('#mbody');
   function open(html){mb.innerHTML=html;md.hidden=false;document.body.style.overflow='hidden';$('.mbox').scrollTop=0}
   function close(){md.hidden=true;document.body.style.overflow=''}
+  var vwEl=null;
+  function viewer(list,start){
+    if(vwEl)vwEl.remove();
+    var v=document.createElement('div');v.className='vw';
+    v.innerHTML='<div class="vws">'+list.map(function(u){return '<div class="vwp"><img alt="" src="'+esc(u)+'"></div>'}).join('')+'</div><div class="vwc"></div><button type="button" class="vwx" aria-label="Закрыть">×</button>';
+    document.body.appendChild(v);vwEl=v;
+    var sc=v.querySelector('.vws'),cn=v.querySelector('.vwc');
+    function upd(){var i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));cn.textContent=list.length>1?(i+1)+' / '+list.length:''}
+    sc.addEventListener('scroll',upd);sc.style.scrollBehavior='auto';sc.scrollLeft=start*sc.clientWidth;upd();
+    function done(fromPop){v.remove();vwEl=null;window.removeEventListener('popstate',pop);if(!fromPop&&history.state&&history.state.vw)history.back()}
+    function pop(){done(true)}
+    try{history.pushState({vw:1},'')}catch(e){}
+    window.addEventListener('popstate',pop);
+    v.querySelector('.vwx').onclick=function(){done(false)};
+  }
   $('#mclose').onclick=close;md.onclick=function(e){if(e.target===md)close()};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  function car(x,g){var ph=x.photos.length?x.photos.map(function(u){return '<div class="sl" style="background-image:url(\''+esc(u)+'\')"></div>'}):[0,1,2].map(function(i){return '<div class="sl" style="background:'+g+'">Фото '+(i+1)+'</div>'});return '<div class="car">'+ph.join('')+'</div>'}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(vwEl){vwEl.querySelector('.vwx').click();return}close()}});
+  function fpos(x,u){var f=x.focus&&x.focus[u];return f?f[0]+'% '+f[1]+'%':'center'}
+  function car(x,g){var ph=x.photos.length?x.photos.map(function(u,i){return '<div class="sl" data-i="'+i+'" style="background-image:url(\''+esc(u)+'\');background-position:'+fpos(x,u)+'"></div>'}):[0,1,2].map(function(i){return '<div class="sl" style="background:'+g+'">Фото '+(i+1)+'</div>'});return '<div class="car">'+ph.join('')+'</div>'}
   function acc(title,list){
     open('<h3>'+esc(title)+'</h3>'+(list.length?list.map(function(x){return '<div class="by"><button type="button" class="bh" aria-expanded="false"><span>'+esc(x[0])+'</span><i></i></button><div class="bb" hidden><div class="rich">'+(rich(x[1])||'<p>'+esc(tx('bayEmpty','Описание скоро появится.'))+'</p>')+'</div></div></div>'}).join(''):'<p>'+esc(tx('bayEmpty','Описание скоро появится.'))+'</p>'));
     all('#mbody .bh').forEach(function(b){b.onclick=function(){var was=b.getAttribute('aria-expanded')==='true';
@@ -574,10 +596,11 @@ function init(){
   /* excursion tiles */
   var arrow='<em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>';
   POP.forEach(function(p){
-    var x=EXC[p[0]],a=document.createElement('button');a.type='button';a.className='ph '+p[1];a.style.backgroundImage=(x.photos[0]?'url(\''+x.photos[0]+'\'),':'')+p[2];a.style.backgroundSize='cover';
+    var x=EXC[p[0]],a=document.createElement('button');a.type='button';a.className='ph '+p[1];var cu=x.cover&&x.photos.indexOf(x.cover)>=0?x.cover:x.photos[0];a.style.backgroundImage=(cu?'url(\''+cu+'\'),':'')+p[2];a.style.backgroundSize='cover';if(cu)a.style.backgroundPosition=fpos(x,cu)+',center';
     a.innerHTML='<span><strong>'+esc(short(x))+'</strong>'+arrow+'</span>';
     a.onclick=function(){
       open('<h3>'+esc(short(x))+'</h3>'+car(x,p[2])+'<div class="rich">'+(rich(x.desc)||'<p>'+esc(tx('excEmpty','Описание экскурсии скоро появится.'))+'</p>')+'</div>'+'<p><b>'+esc(tx('lblCost','Стоимость'))+'</b><br>'+x.v.map(function(v){return esc(optText(v))}).join('<br>')+'</p><button type="button" class="btn grad" id="pick">'+esc(tx('btnPick','Выбрать эту экскурсию'))+'</button>');
+      Array.prototype.forEach.call(document.querySelectorAll('#mbody .sl[data-i]'),function(el){el.onclick=function(){viewer(x.photos,+el.getAttribute('data-i'))}});
       $('#pick').onclick=function(){close();tab('exc');$('#eName').selectedIndex=p[0]+1;variants();link();$('#poisk').scrollIntoView({behavior:'smooth'})};
     };
     $('#mas').appendChild(a);

@@ -47,6 +47,8 @@ textarea{min-height:100px;resize:vertical}
 .vrow{display:grid;grid-template-columns:1fr 110px;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#FBFDF9}
 .vrow .full{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ph .t{width:96px}.ph img{width:96px;height:72px;object-fit:cover;border-radius:10px;display:block}
+.ph .t{position:relative}.ph .t.sel img{outline:3px solid #2F7D68;outline-offset:1px}.ph .cv{position:absolute;left:4px;top:4px;background:#C9A227;color:#fff;border-radius:8px;font-size:.8rem;padding:1px 6px;line-height:1.3}
+.fed{margin-top:10px;padding:12px;border:1px solid #CADEC8;border-radius:12px;background:rgba(255,255,255,.6)}.fp{position:relative;display:block;width:min(100%,260px);margin:8px 0;touch-action:manipulation}.fp img{width:100%;height:auto;display:block;border-radius:8px}.fd{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:rgba(47,125,104,.55);box-shadow:0 0 0 1.5px #2F7D68,0 1px 6px rgba(0,0,0,.4);pointer-events:none}.fpv{width:min(100%,320px);aspect-ratio:390/240;border-radius:6px;background-size:cover;margin:6px 0 10px}
 .ph .t div{display:flex;justify-content:space-between;margin-top:3px}.ph .t button{border:0;background:#EEF3EA;border-radius:8px;width:30px;height:28px}
 .grp>summary{padding:14px;font-weight:700;cursor:pointer;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;margin:8px 0}.grp>summary::-webkit-details-marker{display:none}.grp[open]>summary{border-radius:14px 14px 0 0;margin-bottom:0}
 .grp>.in{padding:2px 12px 14px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px}
@@ -111,18 +113,35 @@ var WD=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'В
 function days(o,k){var w=h('div',{class:'days'});WD.forEach(function(d){var c=h('input',{type:'checkbox',checked:(o[k]||[]).indexOf(d[0])>=0});c.addEventListener('change',function(){var a=(o[k]||[]).filter(function(x){return x!==d[0]});if(c.checked)a.push(d[0]);o[k]=a;touch()});w.append(h('label',0,c,d[1]))});return h('div',0,h('span',{class:'l muted'},'Дни вылета'),w)}
 function shrink(f,max){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){var fr=new FileReader();fr.onload=function(){ok(fr.result.split(',')[1])};fr.readAsDataURL(b)},'image/jpeg',.82)};im.onerror=function(){no(new Error('Не удалось открыть фото'))};im.src=URL.createObjectURL(f)})}
 async function upload(file,max){var d=await shrink(file,max);return (await api('upload',{type:'image/jpeg',data:d})).url}
-function photos(o,k,max,size,onchange){
-  var box=h('div');
-  function draw(){box.innerHTML='';var arr=o[k]=o[k]||[];var w=h('div',{class:'ph'});
-    arr.forEach(function(u,i){w.append(h('div',{class:'t'},h('img',{src:u,alt:''}),h('div',0,
-      h('button',{type:'button',title:'Влево',on:{click:function(){if(i>0){arr.splice(i-1,0,arr.splice(i,1)[0]);touch();draw();if(onchange)onchange()}}}},'←'),
-      h('button',{type:'button',title:'Удалить',on:{click:function(){arr.splice(i,1);touch();draw();if(onchange)onchange()}}},'✕'),
-      h('button',{type:'button',title:'Вправо',on:{click:function(){if(i<arr.length-1){arr.splice(i+1,0,arr.splice(i,1)[0]);touch();draw();if(onchange)onchange()}}}},'→'))))});
+function photos(o,k,max,size,onchange,fx){
+  var box=h('div'),sel=-1;
+  function drop(u){if(fx){if(o.focus)delete o.focus[u];if(o.cover===u)o.cover=''}}
+  function draw(){box.innerHTML='';var arr=o[k]=o[k]||[];if(fx){o.focus=o.focus||{};if(o.cover&&arr.indexOf(o.cover)<0)o.cover=''}var w=h('div',{class:'ph'});
+    arr.forEach(function(u,i){
+      var cov=fx&&(o.cover?o.cover===u:i===0);
+      var im=h('img',{src:u,alt:''});
+      if(fx){im.style.cursor='pointer';im.addEventListener('click',function(){sel=(sel===i?-1:i);draw()})}
+      w.append(h('div',{class:'t'+(fx&&sel===i?' sel':'')},im,cov?h('b',{class:'cv'},'★'):null,h('div',0,
+      h('button',{type:'button',title:'Влево',on:{click:function(){if(i>0){arr.splice(i-1,0,arr.splice(i,1)[0]);if(sel===i)sel=i-1;else if(sel===i-1)sel=i;touch();draw();if(onchange)onchange()}}}},'←'),
+      h('button',{type:'button',title:'Удалить',on:{click:function(){drop(u);arr.splice(i,1);sel=-1;touch();draw();if(onchange)onchange()}}},'✕'),
+      h('button',{type:'button',title:'Вправо',on:{click:function(){if(i<arr.length-1){arr.splice(i+1,0,arr.splice(i,1)[0]);if(sel===i)sel=i+1;else if(sel===i+1)sel=i;touch();draw();if(onchange)onchange()}}}},'→'))))});
     box.append(w);
-    if(arr.length<max){var f=h('input',{type:'file',accept:'image/*',multiple:'multiple',class:'hide'});
-      var b=h('button',{type:'button',class:'btn sec sm',on:{click:function(){f.click()}}},'+ Добавить фото');
-      f.addEventListener('change',async function(){b.disabled=true;try{for(var i=0;i<f.files.length&&o[k].length<max;i++){b.textContent='Загрузка '+(i+1)+'/'+f.files.length+'…';o[k].push(await upload(f.files[i],size))}touch();if(onchange)onchange()}catch(e){say(e.message,false)}draw()});
-      box.append(h('div',{class:'tools'},b,f))}}
+    if(fx&&sel>=0&&arr[sel]){
+      var u=arr[sel],f=o.focus[u]||[50,50];
+      var dot=h('i',{class:'fd'}),pr=h('div',{class:'fpv'}),fi=h('img',{src:u,alt:''}),fw=h('div',{class:'fp'},fi,dot);
+      function show(){dot.style.left=f[0]+'%';dot.style.top=f[1]+'%';pr.style.backgroundImage="url('"+u.replace(/'/g,'%27')+"')";pr.style.backgroundPosition=f[0]+'% '+f[1]+'%'}
+      function pick(e){var r=fi.getBoundingClientRect(),t=e.touches&&e.touches[0]?e.touches[0]:e;f=[Math.max(0,Math.min(100,Math.round((t.clientX-r.left)/r.width*100))),Math.max(0,Math.min(100,Math.round((t.clientY-r.top)/r.height*100)))];o.focus[u]=f;touch();show()}
+      fw.addEventListener('click',pick);
+      var isC=o.cover?o.cover===u:sel===0;
+      box.append(h('div',{class:'fed'},h('b',0,'Фото '+(sel+1)),h('span',{class:'hint'},'Нажмите на фото там, где должен быть центр превью (по умолчанию центр).'),fw,
+        h('span',{class:'hint'},'Так фото выглядит в окне экскурсии:'),pr,
+        h('div',{class:'tools'},h('button',{type:'button',class:'btn sec sm',on:{click:function(){o.cover=u;touch();draw()}}},isC?'✓ Обложка плитки':'Сделать обложкой плитки'),
+          h('button',{type:'button',class:'btn sec sm',on:{click:function(){delete o.focus[u];touch();draw()}}},'Сбросить на центр'))));
+      show()}
+    if(arr.length<max){var f2=h('input',{type:'file',accept:'image/*',multiple:'multiple',class:'hide'});
+      var b=h('button',{type:'button',class:'btn sec sm',on:{click:function(){f2.click()}}},'+ Добавить фото');
+      f2.addEventListener('change',async function(){b.disabled=true;try{for(var i=0;i<f2.files.length&&o[k].length<max;i++){b.textContent='Загрузка '+(i+1)+'/'+f2.files.length+'…';o[k].push(await upload(f2.files[i],size))}touch();if(onchange)onchange()}catch(e){say(e.message,false)}draw()});
+      box.append(h('div',{class:'tools'},b,f2))}}
   draw();return box}
 
 /* ---- редактор текста («мини-Word») ---- */
@@ -208,7 +227,7 @@ function excEdit(e){
     h('div',{class:'card'},h('h3',0,'Описание'),rte('Текст для окна экскурсии',e,'desc','Видят туристы, когда нажимают на плитку экскурсии.')),
     h('div',{class:'card'},h('h3',0,'Варианты и цены'),h('span',{class:'hint'},'Цена 0 показывается как «бесплатно». Цена не умножается на число людей, если включено «за лодку».'),vb),
     h('div',{class:'card'},h('h3',0,'Дети'),txt('Бесплатно до, см',e,'childCm',{num:1,type:'number'}),txt('Своя памятка (необязательно)',e,'childNote',{hint:'Если пусто, берётся общая памятка из «Тексты сайта».'})),
-    h('div',{class:'card'},h('h3',0,'Фото (до 8)'),h('span',{class:'hint'},'Первое фото — на плитке. Остальные в карусели.'),photos(e,'photos',8,1600)),
+    h('div',{class:'card'},h('h3',0,'Фото (до 8)'),h('span',{class:'hint'},'Нажмите на фото, чтобы выбрать, какая часть видна в превью, и сделать его обложкой плитки (★). Если обложка не выбрана, на плитке первое фото. Вертикальные фото подходят.'),photos(e,'photos',8,1600,null,true)),
     h('div',{class:'tools'},toolbtn('↑ Выше','sec',function(){if(move(C.excursions,ix,-1))go('exc',e.id)}),toolbtn('↓ Ниже','sec',function(){if(move(C.excursions,ix,1))go('exc',e.id)}),
       toolbtn('Копия','sec',function(){var c=JSON.parse(JSON.stringify(e));c.id='e'+Date.now();c.n+=' (копия)';C.excursions.splice(ix+1,0,c);touch();go('exc',c.id)}),
       toolbtn('Удалить','red',function(){if(confirm('Удалить «'+e.n+'»? Её можно просто скрыть переключателем.')){C.excursions.splice(ix,1);touch();go('exc')}})))}
