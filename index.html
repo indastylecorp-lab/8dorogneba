@@ -192,11 +192,11 @@ body.boot header,body.boot main,body.boot .dock{opacity:0}body header,body main,
 /* modal */
 .modal{position:fixed;inset:0;z-index:40;background:rgba(63,54,15,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}
 .modal[hidden]{display:none}
-.mbox{width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,rgba(255,252,242,.97),rgba(226,240,230,.95));color:var(--txt)}
-.mbox h3{margin:0 40px 12px 0;font:700 1.15rem/1.2 var(--f)}
-.mx{position:sticky;top:0;float:right;width:40px;height:40px;border:0;border-radius:50%;background:rgba(47,125,104,.14);color:var(--jade);font-size:1.4rem;cursor:pointer;z-index:2}
-.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px;-webkit-overflow-scrolling:touch}
-.sl{flex:0 0 100%;scroll-snap-align:center;height:210px;border-radius:14px;display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:600}
+.mbox{width:100%;max-width:640px;max-height:92vh;overflow:auto;position:relative;border-radius:20px 20px 0 0;padding:0 18px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,rgba(255,252,242,.97),rgba(226,240,230,.95));color:var(--txt)}
+.mbox h3{margin:22px 40px 12px 0;font:700 1.15rem/1.2 var(--f)}
+.mx{position:sticky;top:8px;float:right;margin:8px -10px -38px 0;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 1px 6px rgba(0,0,0,.14);color:var(--jade);font-size:1.15rem;line-height:1;cursor:pointer;z-index:2}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 14px;-webkit-overflow-scrolling:touch}
+.sl{flex:0 0 100%;scroll-snap-align:center;height:240px;border-radius:0;display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:600}
 .rich{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .by{clear:both;margin:0 0 10px;border:1px solid #CADEC8;border-radius:12px;background:rgba(255,255,255,.55);overflow:hidden}.by.on{border-color:#6E9A4E;background:rgba(255,255,255,.8)}
 .bh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;background:none;font:700 .92rem/1.3 var(--f);color:var(--ink);text-align:left;cursor:pointer}
