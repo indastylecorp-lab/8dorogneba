@@ -60,7 +60,8 @@ h1,h2,h3{color:var(--ink)}
 .pill .ln{flex:none;height:1.2em;width:auto;color:#B08A1E}
 @media (max-width:360px){.pill{font-size:.74rem;padding:8px 12px;gap:6px}}
 .hero1{display:flex;align-items:center;gap:6px;padding-bottom:18px}
-.hero1 h1{flex:1;min-width:0;margin:0;font:700 clamp(1.15rem,5vw,2.2rem)/1.15 var(--f);letter-spacing:.005em}
+.hero1 h1{flex:1;min-width:0;margin:0;font:700 clamp(.95rem,min(5vw,calc((50vw - 25px)/8.9)),2.2rem)/1.15 var(--f);letter-spacing:.005em}
+.hero1 h1 .h1a{display:block;font-size:1.5em;line-height:1.1;margin-bottom:.18em}.hero1 h1 .h1b{display:block;white-space:nowrap}
 .hphoto{flex:none;width:min(50vw,400px);height:auto;margin-right:-14px}
 
 /* launcher */
@@ -443,6 +444,7 @@ function init(){
   function wa(t,n){return 'https://wa.me/'+(n||CONFIG.whatsapp)+(t?'?text='+encodeURIComponent(t):'')}
   function tg(t){return 'https://t.me/'+CONFIG.telegram+(t?'?text='+encodeURIComponent(t):'')}
   all('[data-t]').forEach(function(e){var v=T[e.dataset.t];if(v!=null&&v!=='')e.textContent=v});
+  var h1=$('[data-t="heroTitle"]');if(h1){var ht=h1.textContent.trim(),ci=ht.indexOf(':');if(ci>0&&ci<ht.length-1){var rest=ht.slice(ci+1).trim(),li=rest.lastIndexOf(',');h1.innerHTML='<span class="h1a">'+esc(ht.slice(0,ci+1))+'</span>'+(li>0?'<span class="h1b">'+esc(rest.slice(0,li+1))+'</span><span class="h1b">'+esc(rest.slice(li+1).trim())+'</span>':'<span class="h1b">'+esc(rest)+'</span>')}}
   var sg=$('[data-t="slogan"]');if(sg)sg.textContent=sg.textContent.replace(/^[\s✦✧★]+/,'');
   var hb=$('.banner b');hb.textContent=hb.textContent.replace(/^([^.]+\.)\s+/,'$1\n');
   var hl=$('#ftHeal'),ht=(C.heal||{}).title;if(hl&&ht)hl.textContent=ht;
