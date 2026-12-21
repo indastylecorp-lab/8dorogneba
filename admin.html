@@ -233,9 +233,10 @@ function importCard(){
           return (it.match||[]).some(function(g){return g.every(function(x){return n.indexOf(x)>=0})})});
         if(!hit.length){lines.push('✕ в вашем списке нет: '+it.name);return}
         hit.forEach(function(e){
+          var sh='';if(it.short&&!String(e.short||'').trim()){e.short=it.short;sh=' (короткое название: '+it.short+')';done++}
           var empty=!String(e.desc||'').replace(/<[^>]*>/g,'').trim();
-          if(!empty&&!rep.checked){lines.push('— уже заполнено, пропущено: '+e.n);return}
-          e.desc=it.desc;if(it.childCm)e.childCm=it.childCm;done++;lines.push('✓ заполнено: '+e.n)})});
+          if(!empty&&!rep.checked){lines.push('— описание уже заполнено, пропущено: '+e.n+sh);return}
+          e.desc=it.desc;if(it.childCm)e.childCm=it.childCm;done++;lines.push('✓ заполнено: '+e.n+sh)})});
       if(done)touch();
       res.textContent=lines.join('\n')+'\n\n'+(done?'Заполнено: '+done+'. Теперь нажмите «Сохранить» внизу, иначе изменения не сохранятся.':'Ничего не изменено.');
     }catch(e){res.textContent='Ошибка: '+e.message}
