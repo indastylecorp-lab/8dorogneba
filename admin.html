@@ -283,6 +283,7 @@ function listPage(key,title,tk,defTitle,ph){
 function itemPage(key,i,label){
   var items=C[key],b=items[i];if(!b){ui.sub=key;return V.pages()}
   return h('div',0,back('pages',key),h('div',{class:'card'},txt('Название пункта',b,'n'),sw('Показывать в списке',b,'active'),rte('Описание (раскрывается по нажатию на название)',b,'text')),
+    key==='combo'?h('div',{class:'card'},h('h3',0,'Фото (до 8)'),h('span',{class:'hint'},'Карусель встаёт в раздел перед абзацем «День 1» (если такого абзаца нет, в начало раздела). Под фото сама появляется подсказка нажать на фото. Пока фото не загружены, карусели нет.'),photos(b,'photos',8,1600,null,false)):null,
     h('div',{class:'tools'},toolbtn('↑ Выше','sec',function(){if(move(items,i,-1))go('pages',key+':'+(i-1))}),toolbtn('↓ Ниже','sec',function(){if(move(items,i,1))go('pages',key+':'+(i+1))}),toolbtn('Удалить','red',function(){if(confirm('Удалить пункт «'+b.n+'»?')){items.splice(i,1);touch();go('pages',key)}})))}
 V.pages=function(){
   if(ui.sub==='apps')return listPage('apps','Приложения для Китая','appsTitle','','Пункты окна «Приложения для Китая». Нажмите на пункт, чтобы изменить название и описание.');
