@@ -8,7 +8,7 @@ const MAGIC = { 'image/jpeg': [0xff, 0xd8], 'image/png': [0x89, 0x50, 0x4e, 0x47
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 
 async function snapshot() {
-  const cur = await store.readJSON(content.CURRENT);
+  const cur = await store.readJSON(content.CURRENT, { fresh: true });
   if (!cur) return;
   await store.writeJSON('versions/' + stamp() + '.json', cur);
   const names = (await store.listNames('versions/')).sort();
@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
     const me = await auth.session(req);
     if (!me) throw fail(401, 'Нужно войти');
 
-    if (a === 'content') return res.status(200).json({ content: await content.load() });
+    if (a === 'content') return res.status(200).json({ content: await content.load({ fresh: true }) });
     if (a === 'save' && post) {
       const c = content.clean(body.content);
       await snapshot();
@@ -72,7 +72,7 @@ module.exports = async (req, res) => {
     if (a === 'restore' && post) {
       const id = String(body.id || '');
       if (!/^[\w-]+$/.test(id)) throw fail(400, 'Неверная версия');
-      const v = await store.readJSON('versions/' + id + '.json');
+      const v = await store.readJSON('versions/' + id + '.json', { fresh: true });
       if (!v) throw fail(404, 'Версия не найдена');
       await snapshot();
       await store.writeJSON(content.CURRENT, content.clean(v));
