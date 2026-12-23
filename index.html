@@ -110,13 +110,13 @@ h1,h2,h3{color:var(--ink)}
 /* excursions */
 .sec{padding:22px 0 6px}
 .sec h2{margin:0 0 6px;font:700 clamp(1.2rem,5.2vw,2rem)/1.15 var(--f)}
-.sec .lead{margin:0 0 16px;color:var(--mut);font-weight:500}
+.sec .lead{margin:0 0 16px;color:#8A8A6E;font-weight:400;font-size:.92rem}
 .mas{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:120px;gap:8px}
 .ph{position:relative;overflow:hidden;border-radius:16px;background-size:cover;background-position:center;cursor:pointer;display:block;color:#fff;border:0;padding:0;font-family:var(--f);text-align:left;box-shadow:0 10px 26px rgba(47,125,104,.22)}
 .ph.w{grid-column:1/-1;grid-row:span 2}.ph.t{grid-row:span 4}.ph.s{grid-row:span 2}
-.ph span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 8px 7px 11px;font-weight:600;font-size:.81rem;line-height:1.2;background:linear-gradient(0deg,rgba(8,40,32,.5),rgba(8,40,32,.1));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ph span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:30px 12px 11px;font-weight:600;font-size:.81rem;line-height:1.2;background:linear-gradient(0deg,rgba(8,40,32,.74) 0%,rgba(8,40,32,.42) 50%,rgba(8,40,32,0) 100%);text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .ph strong{font-weight:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ph em{flex:none;width:28px;height:28px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center}
+.ph em{flex:none;display:grid;place-items:center;opacity:.9}.ph em svg{width:17px;height:17px}.ph em svg path{stroke-width:2}
 
 /* why + safe + team */
 .why{padding:26px 0 6px;text-align:center}
@@ -162,14 +162,14 @@ h1,h2,h3{color:var(--ink)}
 .dots button.on{width:22px;border-radius:6px;background:var(--grad)}
 
 /* dock */
-.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;background:rgba(255,253,246,.86);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.9);padding:9px 14px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px rgba(47,125,104,.14)}
+.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;background:rgba(255,253,246,.97);border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.9);padding:9px 14px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px rgba(47,125,104,.14)}
 .dr{display:flex;gap:9px;align-items:center}
 .send{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 20px;height:50px;border-radius:999px;font:600 .95rem/1.15 var(--f);color:#fff;background:linear-gradient(100deg,#1F6B58 0%,#4E8A4A 55%,#A8861A 100%);box-shadow:0 5px 14px rgba(47,125,104,.28)}
 .send i{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .send::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
 @keyframes shine{0%,55%{left:-40%}100%{left:130%}}
-.ms{flex:none;width:50px;height:50px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
-.ms.wa{background:#4FBF66}.ms.tg{background:#3E8FD0}.ms.mx{background:#3F3FD6}.ms[hidden]{display:none}
+.ms{flex:none;width:46px;height:46px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
+.ms svg{width:25px;height:25px}.ms.wa{background:#58A674}.ms.tg{background:#5C8DB8}.ms.mx{background:#3F3FD6}.ms[hidden]{display:none}
 .legal{display:block;margin-top:5px;text-align:center;color:var(--mut);font-size:.66rem;line-height:1.3}
 @media (max-width:360px){.send{font-size:.85rem;padding-left:14px}}
 @media (prefers-reduced-motion:reduce){.send::after{animation:none;display:none}}
