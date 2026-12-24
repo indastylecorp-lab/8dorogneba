@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "redirects": [{ "source": "/new", "destination": "/", "permanent": false }],
   "rewrites": [{ "source": "/robots.txt", "destination": "/api/robots" }],
   "headers": [
     { "source": "/(.*)", "headers": [
@@ -9,7 +10,7 @@
     { "source": "/admin", "headers": [
       { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
       { "key": "Cache-Control", "value": "no-store" } ] },
-    { "source": "/new", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/old", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
     { "source": "/assets/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400" } ] }
   ]
 }

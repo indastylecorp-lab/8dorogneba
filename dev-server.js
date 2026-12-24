@@ -23,7 +23,7 @@ http.createServer(async (req, res) => {
     if (p === '/api/content') return H.content(req, res);
     if (p === '/api/admin') return H.admin(req, res);
     if (p === '/robots.txt' || p === '/api/robots') return H.robots(req, res);
-    let f = p === '/' ? '/index.html' : p === '/admin' ? '/admin.html' : p === '/new' ? '/new.html' : p;
+    let f = p === '/' ? '/index.html' : p === '/admin' ? '/admin.html' : p === '/old' ? '/old.html' : p;
     let file = path.join(__dirname, f);
     if (p.startsWith('/__img/')) file = path.join(store.DIR, 'img', path.basename(p));
     if (!file.startsWith(__dirname) && !file.startsWith(store.DIR)) { res.statusCode = 403; return res.end(); }

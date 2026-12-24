@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>8 дорог неба: туры, лечение и экскурсии на Хайнане</title>
+<meta name="claude:search" content="Сайт турагентства «8 дорог неба»: отдых, лечение и экскурсии на острове Хайнань (Санья). Подборщик туров и экскурсий с отправкой заявки в WhatsApp, популярные экскурсии, бухты, блок доверия. Кремовый фон с контурными пагодами и полупрозрачные карточки в стиле нефрита.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFDF7;--ink:#3F360F;--txt:#5B4E1B;--mut:#7A6D3F;--jade:#2F7D68;--gold:#C9A227;--g1:#14604A;
+  --grad:linear-gradient(100deg,#2F7D68 0%,#6E9A4E 55%,#A8861A 100%);
+  --f:'Montserrat','Segoe UI',Roboto,Arial,sans-serif;--fh:var(--f);
+  --pg:url(assets/pagoda.webp);
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 1rem/1.55 var(--f);padding-bottom:0;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+a{color:inherit;text-decoration:none}svg{display:block}
+:focus-visible{outline:3px solid var(--jade);outline-offset:3px;border-radius:8px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.todo{background:rgba(244,182,63,.3);border-radius:4px;padding:0 4px}
+.grad{background:var(--grad);color:#fff}
+h1,h2,h3{color:var(--ink)}
+
+/* background layer */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pg{position:absolute;top:6vh;left:-4vw;width:min(50vw,380px);aspect-ratio:2/3;background:var(--pg) center/contain no-repeat;opacity:.75}
+.pg:not(.r){display:none}.pg.r{left:auto;right:-80px;top:0;height:100vh;width:auto;max-width:none;aspect-ratio:2/3;opacity:.23;transform:scaleX(-1);-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(54.5vw + 90px),transparent calc(54.5vw + 150px));mask-image:linear-gradient(to right,#000 0,#000 calc(54.5vw + 90px),transparent calc(54.5vw + 150px))}
+.orb{position:absolute;border-radius:50%;filter:blur(70px)}
+.o1{width:70vw;height:70vw;max-width:520px;max-height:520px;right:-20vw;top:-8vw;background:rgba(80,160,130,.25)}
+.o2{width:60vw;height:60vw;max-width:460px;max-height:460px;left:-15vw;bottom:-6vw;background:rgba(236,196,76,.23)}
+
+/* glass */
+.glass{position:relative;overflow:hidden;background:linear-gradient(140deg,rgba(255,255,255,.68),rgba(176,216,196,.21));border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 12px 32px rgba(47,125,104,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -10px 24px rgba(120,185,160,.16)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.glass>*{position:relative}
+
+/* burger + menu */
+.burger{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;width:56px;height:56px;border:1px solid rgba(255,255,255,.8);border-radius:16px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 6px 18px rgba(47,125,104,.2);display:grid;place-items:center;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:25;background:rgba(63,54,15,.35)}
+.menu[hidden]{display:none}
+.menu>div{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 80px);width:max-content;min-width:230px;max-width:calc(100% - 28px);border-radius:16px;padding:12px 8px 8px;background:rgba(255,252,242,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);text-align:right}
+.menu .mh{margin:0;padding:0 14px 2px;text-align:left}.menu .mh img{display:block;width:117px;height:auto;filter:grayscale(1);opacity:.6}
+.menu .mhr{display:block;height:1.5px;margin:9px 14px;border-radius:2px;background:linear-gradient(270deg,#1F6B58,#4E8A4A 55%,rgba(168,134,26,0))}
+.menu a{display:block;padding:9px 14px;border-radius:10px;font-weight:600;font-size:.86rem;line-height:1.25;color:var(--ink)}
+.menu .msoc{display:block}.menu .msoc[hidden]{display:none}.menu .msoc>span{display:flex;justify-content:flex-end;gap:12px;padding:2px 14px 6px}
+.menu .msoc a{display:block;padding:0;width:26px;height:26px;color:#2F7D68;border-radius:0}.menu .msoc a svg{width:26px;height:26px;stroke-width:1.6}
+.menu a:active{background:rgba(47,125,104,.12)}
+
+/* header + hero */
+.bar{display:flex;align-items:center;padding-top:14px;min-height:84px}
+.logo img{display:block;height:64px;width:auto}
+.hsep{display:block;height:1.5px;margin:20px 6px 22px;border-radius:2px;background:linear-gradient(90deg,rgba(168,134,26,0),#4E8A4A 25%,#1F6B58 50%,#4E8A4A 75%,rgba(168,134,26,0))}
+.hero1{display:flex;align-items:center;gap:6px;padding-bottom:18px}
+.hero1 h1{flex:1;min-width:0;margin:0;font:700 clamp(.95rem,min(5vw,calc((50vw - 25px)/8.9)),2.2rem)/1.15 var(--f);letter-spacing:.005em}
+.hero1 h1 .h1a{display:block;font-size:1.5em;line-height:1.1;margin-bottom:.18em}.hero1 h1 .h1b{display:block;white-space:nowrap}
+.hphoto{flex:none;width:min(50vw,400px);height:auto;margin-right:-14px}
+
+/* launcher */
+.panel{padding:4px 0 14px}
+.g{display:grid;gap:8px;margin-bottom:8px}.g2{grid-template-columns:1fr 1fr}
+.lc{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:100px;padding:12px;border-radius:16px}
+.lc b{font-weight:600;font-size:.84rem;line-height:1.2;color:var(--ink)}
+.lc.wide{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:84px}
+.ico{display:block;width:48px;height:48px;flex:none}
+.banner{display:flex;align-items:center;gap:14px;min-height:92px;padding:12px 18px;margin-bottom:8px;border-radius:16px;color:#fff;border:1px solid rgba(255,255,255,.45);background:linear-gradient(110deg,rgba(14,77,65,.92) 20%,rgba(47,125,104,.85) 65%,rgba(201,162,39,.85) 130%);box-shadow:0 14px 32px rgba(14,77,65,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.banner b{display:block;font-size:.9rem;line-height:1.25;color:#fff;white-space:pre-line}
+.banner.prem{position:relative;overflow:hidden;text-align:left}
+.banner.prem .bt{padding-top:13px}
+.banner.prem .bt small{display:block;margin-top:3px;font-size:.7rem;white-space:nowrap;font-weight:500;line-height:1.3;color:rgba(255,255,255,.88)}
+.banner.prem .pb{position:absolute;top:8px;right:11px;font-size:7px;font-weight:700;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#F1D68A;padding:3px 5px;border:.5px solid rgba(241,214,138,.55);border-radius:999px;background:rgba(14,60,50,.35)}
+.banner.prem .pb span{display:block;margin-right:-.16em}
+.banner.prem::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+
+/* picker */
+.hero2{padding:22px 0 10px}
+.hero2 h2{margin:0 0 16px;font:700 clamp(1.2rem,5.2vw,2rem)/1.15 var(--f)}
+.card{border-radius:16px;padding:14px;overflow:visible;background:linear-gradient(140deg,rgba(255,255,255,.74),rgba(190,226,208,.27))}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:rgba(47,125,104,.14);margin-bottom:10px}
+.seg button{border:0;border-radius:8px;padding:11px;font:600 .92rem var(--f);background:transparent;color:var(--jade);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(47,125,104,.18)}
+.grp[hidden]{display:none}
+.f{display:block;margin-bottom:8px}
+.f>small,.cap{display:block;margin:0 0 3px 4px;font-size:.74rem;font-weight:600;color:var(--mut)}
+.fld{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);border:1px solid rgba(47,125,104,.25);border-radius:10px;padding:0 12px;min-height:46px;position:relative}
+.fld>span{flex:none;display:grid}.fld svg{stroke:#2F7D68}
+.fld select,.fld input,.fld .val{flex:1;min-width:0;width:100%;border:0;background:transparent;font:500 .92rem var(--f);color:var(--ink);padding:11px 0;outline:0;text-align:left}
+.fld select{-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232F7D68' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right 2px center no-repeat;padding-right:22px}
+.fld .val{cursor:pointer}.fld .val.emp{color:var(--mut)}
+.fld:focus-within{box-shadow:0 0 0 3px rgba(47,125,104,.35)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ages{display:grid;gap:8px;margin-bottom:6px}.hint{margin:0 4px 8px;font-size:.78rem;color:var(--mut)}
+.note{margin:2px 4px 10px;font-size:.84rem;font-weight:500;color:var(--jade)}
+.btn{display:block;width:100%;padding:14px;border-radius:999px;text-align:center;font:600 .95rem var(--f);border:0;cursor:pointer;box-shadow:0 8px 20px rgba(47,125,104,.28)}
+.hr{height:1px;background:rgba(47,125,104,.25);margin:14px 4px 12px}
+.cal .pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:12;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(63,54,15,.25);padding:12px}
+.pop[hidden]{display:none}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ch b{color:var(--ink);font-size:.95rem}
+.ch button{border:0;background:#EEF3EA;border-radius:10px;width:36px;height:36px;font-size:1.2rem;color:var(--jade);cursor:pointer}
+.ch button:disabled{opacity:.3}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cg i{font-size:.7rem;color:var(--mut);font-style:normal;padding:4px 0}
+.cg button{border:0;background:none;border-radius:10px;padding:9px 0;font:500 .9rem var(--f);color:var(--ink);cursor:pointer}
+.cg button.on{background:#2F7D68;color:#fff}.cg button.ok{background:#E3F0E8;color:#2F7D68;font-weight:700}.cg button:disabled{opacity:.3;cursor:default}
+.fld .val:disabled{cursor:default;opacity:.75}
+
+/* excursions */
+.sec{padding:22px 0 6px}
+.sec h2{margin:0 0 6px;font:700 clamp(1.2rem,5.2vw,2rem)/1.15 var(--f)}
+.sec .lead{margin:0 0 16px;color:#8A8A6E;font-weight:400;font-size:.92rem}
+.mas{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:120px;gap:8px}
+.ph{position:relative;overflow:hidden;border-radius:16px;background-size:cover;background-position:center;cursor:pointer;display:block;color:#fff;border:0;padding:0;font-family:var(--f);text-align:left;box-shadow:0 10px 26px rgba(47,125,104,.22)}
+.ph.w{grid-column:1/-1;grid-row:span 2}.ph.t{grid-row:span 4}.ph.s{grid-row:span 2}
+.ph span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:30px 12px 11px;font-weight:600;font-size:.81rem;line-height:1.2;background:linear-gradient(0deg,rgba(8,40,32,.74) 0%,rgba(8,40,32,.42) 50%,rgba(8,40,32,0) 100%);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.ph strong{font-weight:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph em{flex:none;display:grid;place-items:center;opacity:.9}.ph em svg{width:17px;height:17px}.ph em svg path{stroke-width:2}
+
+/* why + safe + team */
+.why{padding:26px 0 6px;text-align:center}
+.why h2{margin:0 0 20px;font:700 clamp(1.1rem,4.8vw,1.6rem)/1.22 var(--f)}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wc{border-radius:16px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.wc .ico{width:60px;height:60px}
+.wc h3{margin:0;font:700 .9rem/1.25 var(--f)}
+.wc p{margin:0;font-size:.85rem}
+.wc .bt{margin-top:auto;display:block;width:100%;padding:13px 8px;border-radius:999px;font:700 .8rem var(--f);text-transform:uppercase;letter-spacing:.02em}
+.safe{margin-top:16px;border-radius:16px;padding:22px 20px;text-align:left}
+.safe h2{margin:0 0 12px;font:700 1.2rem/1.25 var(--f)}
+.safe ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.safe li{padding-left:26px;position:relative;font-size:.88rem}
+.safe li::before{content:"";position:absolute;left:0;top:.4em;width:14px;height:14px;border-radius:50%;background:var(--grad)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.person{border-radius:16px;padding:18px 12px;text-align:center}
+.person i{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font:700 1.4rem var(--f);font-style:normal}
+.person b{display:block;color:var(--ink)}.person span{font-size:.9rem;color:var(--mut)}
+/* reviews */
+.rv{padding:22px 0 6px}
+.rv[hidden]{display:none}
+.rv h2{margin:0 0 6px;font:700 clamp(1.2rem,5.2vw,2rem)/1.15 var(--f)}
+.rv .lead{margin:0 0 14px;color:var(--mut);font-weight:500}
+.rvt{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 18px;margin:0 -2px}
+.rvt::-webkit-scrollbar{display:none}
+.rc{flex:0 0 100%;scroll-snap-align:start;border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.rc{box-shadow:0 4px 12px rgba(47,125,104,.14),inset 0 1px 0 rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(140deg,rgba(255,255,255,.84),rgba(200,228,212,.5))}
+.rc .q{position:absolute;right:16px;top:4px;font:700 4.2rem/1 Georgia,serif;color:rgba(201,162,39,.35);pointer-events:none}
+.rc .who{display:flex;align-items:center;gap:12px;padding-right:40px}
+.rc .av{flex:none;width:52px;height:52px;border-radius:50%;padding:2px;background:var(--grad)}
+.rc .av i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;background:#E3F0E8;color:#2F7D68;font:700 1.2rem var(--f);font-style:normal}
+.rc .av img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.rc b{display:block;color:var(--ink);font-size:.95rem;line-height:1.2;overflow-wrap:anywhere}
+.rc small{display:flex;align-items:center;gap:5px;margin-top:3px;color:var(--mut);font-size:.78rem;line-height:1.2}
+.rc small svg{flex:none}
+.rc .st{color:#C9A227;letter-spacing:.12em;font-size:.95rem;line-height:1}
+.rc p{margin:0;font-size:.8125rem;line-height:1.55;color:var(--txt);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.rc .more{margin-top:auto;align-self:flex-start;border:0;background:none;padding:2px 0;font:600 .8rem var(--f);color:var(--jade);text-decoration:underline;cursor:pointer}
+.rc .more[hidden]{display:none}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:2px}
+.dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(47,125,104,.25);cursor:pointer;transition:width .25s}
+.dots button.on{width:22px;border-radius:6px;background:var(--grad)}
+
+/* dock */
+.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;background:rgba(255,253,246,.97);border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.9);padding:9px 14px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px rgba(47,125,104,.14)}
+.dr{display:flex;gap:9px;align-items:center}
+.send{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 20px;height:50px;border-radius:999px;font:600 .95rem/1.15 var(--f);color:#fff;background:linear-gradient(100deg,#1F6B58 0%,#4E8A4A 55%,#A8861A 100%);box-shadow:0 5px 14px rgba(47,125,104,.28)}
+.send i{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.send::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+.ms{flex:none;width:46px;height:46px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
+.ms svg{width:25px;height:25px}.ms.wa{background:#58A674}.ms.tg{background:#5C8DB8}.ms.mx{background:#3F3FD6}.ms[hidden]{display:none}
+.legal{display:block;margin-top:5px;text-align:center;color:var(--mut);font-size:.66rem;line-height:1.3}
+@media (max-width:360px){.send{font-size:.85rem;padding-left:14px}}
+@media (prefers-reduced-motion:reduce){.send::after,.banner.prem::after{animation:none;display:none}}
+/* footer menu */
+.ft{margin-top:26px;padding:30px 0 calc(112px + env(safe-area-inset-bottom,0px));background:linear-gradient(170deg,#24574A 0%,#1D473D 60%,#1A3F36 100%);color:#F3EBD2;border-radius:20px 20px 0 0;position:relative;z-index:3}
+.ft h4{margin:18px 0 6px;padding-bottom:7px;border-bottom:1px solid rgba(214,185,100,.4);font:700 .72rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:#D9BC62}
+.ft h4:first-child{margin-top:0}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft li a{display:block;padding:5px 0;font:500 .9rem var(--f);color:#F3EBD2}
+.ft li a:active{color:#E8CD7C}
+.ft .sub{margin:8px 0 0;font:600 .8rem var(--f);color:rgba(243,235,210,.55)}
+.ft .soc{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ft .soc a{width:38px;height:38px;display:grid;place-items:center;color:#E8CD7C}.ft .soc a svg{width:38px;height:38px;stroke-width:1.5}
+.ft .hs{text-align:center}
+#ftSoc,#ftAd{margin-top:18px}
+.adw.w{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.ft .adw.w .addr{flex:1;min-width:0;margin:0;text-align:left;font-size:.8rem;line-height:1.45}.gis{flex:none}.gis iframe{display:block;border:0;border-radius:8px;max-width:100%}
+.ft .addr{margin:12px 0 0;text-align:center;font:500 .9rem/1.5 var(--f);color:#F3EBD2}
+.bts{display:grid;gap:8px}
+.allx{margin-top:12px}
+.xmore{display:flex;align-items:center;gap:6px;margin:-4px 0 12px 2px;padding:4px 0;background:none;border:0;color:var(--jade);font:600 .84rem var(--f);cursor:pointer}
+.xmore:before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--jade);font:700 .68rem Georgia,serif;font-style:italic}
+.xmore span{text-decoration:underline;text-underline-offset:3px}
+.bk{display:inline-flex;align-items:center;gap:4px;margin:14px 0 -10px;padding:4px 0;background:none;border:0;color:var(--jade);font:600 .84rem var(--f);cursor:pointer}
+.xl{margin:2px 0 6px}
+.xr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 2px;background:none;border:0;border-bottom:1px solid rgba(47,125,104,.16);text-align:left;font:500 .9rem/1.3 var(--f);color:var(--ink,#1d2b26);cursor:pointer}
+.xr:last-child{border-bottom:0}
+.xr svg{flex:none;opacity:.55}
+.xr b{font-weight:700;color:#B08A1E;font-size:.7rem;margin-left:6px}
+.btn.alt{background:rgba(255,255,255,.85);color:var(--jade);box-shadow:inset 0 0 0 2px var(--jade)}
+.total{margin:2px 0 8px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid rgba(47,125,104,.25);color:var(--ink);font-weight:500}
+.total b{font-size:1.2rem;color:var(--jade)}.total small{display:block;margin-top:4px;color:var(--mut);font-size:.8rem;font-weight:500}
+.pimg{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 10px}
+body.boot header,body.boot main,body.boot .dock{opacity:0}body header,body main,body .dock{transition:opacity .25s}
+.sl{background-size:cover;background-position:center}
+.rich{font-size:.9rem;line-height:1.6}.rich p{margin:0 0 10px}.rich h2{font:700 1.05rem/1.25 var(--f);margin:14px 0 8px}.rich h3{font:700 .97rem/1.3 var(--f);margin:12px 0 6px}.rich h4{font:600 .95rem var(--f);margin:10px 0 4px}
+.rich ul,.rich ol{margin:0 0 10px;padding-left:22px}.rich a{color:var(--jade);text-decoration:underline}.rich img{max-width:100%;height:auto;border-radius:14px;display:block;margin:8px 0}
+.rich table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem;display:block;overflow-x:auto}.rich th,.rich td{border:1px solid #CADEC8;padding:6px 8px;text-align:left;vertical-align:top}.rich th{background:#E8F2EA}.rich blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid #A8861A;background:rgba(201,162,39,.1)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(63,54,15,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal[hidden]{display:none}
+.mbox{width:100%;max-width:640px;max-height:92vh;overflow:auto;position:relative;border-radius:20px 20px 0 0;padding:0 18px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,rgba(255,252,242,.97),rgba(226,240,230,.95));color:var(--txt)}
+.mbox h3{margin:22px 40px 12px 0;font:700 1.15rem/1.2 var(--f)}
+.mx{position:sticky;top:8px;float:right;margin:8px -10px -38px 0;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 1px 6px rgba(0,0,0,.14);color:var(--jade);font-size:1.15rem;line-height:1;cursor:pointer;z-index:2}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 14px;-webkit-overflow-scrolling:touch}
+.sl{flex:0 0 100%;scroll-snap-align:center;height:240px;border-radius:6px;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center;color:rgba(255,255,255,.85);font-weight:600}
+.vw{position:fixed;inset:0;z-index:60;background:#0b120f}
+.vws{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.vwp{flex:0 0 100%;scroll-snap-align:center;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+.vwp img{display:block;width:100%;height:auto;margin:auto 0}
+.vwx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#1F6B58;font-size:1.3rem;line-height:1;cursor:pointer}
+.vwc{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:14px;color:#fff;font:600 .82rem var(--f);text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.phint{margin:-6px 0 14px;font-size:.74rem;line-height:1.3;color:#7A7A60;text-align:center}
+.rich{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.by{clear:both;margin:0 0 10px;border:1px solid #CADEC8;border-radius:12px;background:rgba(255,255,255,.55);overflow:hidden}.by.on{border-color:#6E9A4E;background:rgba(255,255,255,.8)}
+.bh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;background:none;font:700 .92rem/1.3 var(--f);color:var(--ink);text-align:left;cursor:pointer}
+.bh i{flex:none;width:10px;height:10px;border-right:3px solid #2F7D68;border-bottom:3px solid #2F7D68;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.by.on .bh i{transform:rotate(-135deg);margin-top:4px}.by.on .bh{color:#2F7D68}.bb{padding:0 16px 8px}
+.mbox .btn{margin-top:10px}
+@media (min-width:700px){.modal{align-items:center}.mbox{border-radius:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script id="defaults" type="application/json">{"v":1,"settings":{"noindex":true,"reviewDelay":3},"contacts":{"whatsapp":"77078711702","waHeal":"8618889909524","waExc":"8618389266650","telegram":"iamgalimullin","channel":"dorog8travel","max":""},"texts":{"heroTitle":"ХАЙНАНЬ: отдых, лечение, экскурсии","cardTours":"Туры на Хайнань","cardExc":"Экскурсии","healBanner":"Лечение на Хайнане. Помощь в подборе клиники","cardBays":"Какую бухту выбрать?","cardWhy":"Почему нужно выбрать нас","cardSupport":"Поддержка туристов","pickerTitle":"Подбор туров и экскурсий","tabTours":"Туры","tabExc":"Экскурсии","bookBtn":"Забронировать","excTitle":"Популярные экскурсии","excLead":"Наши рекомендации вам","whyTitle":"Почему отдых на Хайнане лучше забронировать у нас","whyHealT":"Лечение с результатом","whyHealP":"Прямые контакты с клиниками и подбор врача, который специализируется именно на вашей проблеме.","whyHealB":"Узнать больше","whyGuideT":"Свой гид на острове","whyGuideP":"Экскурсии проводит гид нашего агентства, а не случайный подрядчик.","whyChinaT":"Только Китай","whyChinaP":"Наша специализация — Китай. Подписывайтесь на наш Telegram-канал.","whyChinaB":"Подписаться","whySupT":"Поддержка 24/7","whySupP":"Мы на связи в любое время дня и ночи, без выходных и праздников.","safeTitle":"«8 дорог неба» — это безопасно","teamTitle":"Мы и наша команда онлайн","teamLead":"Поможем выбрать и забронировать тур, ответим на вопросы и поддержим на острове.","payNote":"Оплата на месте в юанях, предоплата не нужна.","excNote":"Условия для детей зависят от экскурсии. Уточняйте у гида заранее.","navPick":"Подбор туров и экскурсий","navExc":"Популярные экскурсии","navWhy":"Почему мы","navSafe":"Безопасность","navTeam":"Команда","fTour":"Выбрать тур","fCity":"Город вылета","fDate":"Планируемая дата вылета","fNights":"Количество ночей","fAdults":"Взрослые","fKids":"Дети","fAgeHint":"Впишите полное количество лет ребенка на момент окончания поездки","fBay":"Бухта","btnWA":"Отправить в WhatsApp","btnTG":"Отправить в Telegram","fExc":"Экскурсия","fVar":"Вариант","fExcDate":"Дата экскурсии","fPeople":"Количество человек (дети до {cm} см не считаются)","dateEmpty":"Выберите дату","dateWait":"Сначала выберите город","dateReq":"По запросу","phSelect":"Выберите","phExc":"Выберите экскурсию","phExcFirst":"Сначала выберите экскурсию","phCityFirst":"Сначала выберите город","baysTitle":"","healEmpty":"Информация скоро появится.","bayEmpty":"Описание скоро появится.","excEmpty":"Описание экскурсии скоро появится.","healWA":"Получить консультацию в WhatsApp","healTG":"Получить консультацию в Telegram","lblCost":"Стоимость","btnPick":"Выбрать эту экскурсию","dockSend":"Отправьте заявку","cardApps":"Приложения для Китая","cardInfo":"Информация по стране — Китай","navApps":"Приложения для Китая","appsTitle":"","infoTitle":"","ftUseful":"Полезное","ftTour":"Подбор тура","ftExc":"Экскурсии","ftPick":"Выбрать экскурсию","ftPopular":"Популярные экскурсии","ftSocial":"Мы в соцсетях","rvTitle":"Ваши отзывы","rvLead":"Что говорят наши туристы","rvMore":"Читать полностью","ftAddr":"Наш адрес","navHeal":"Лечение на Хайнане","excPhotoHint":"Нажмите на фото, чтобы открыть его на весь экран","allExcBtn":"Описание всех экскурсий","allExcTitle":"Описание всех экскурсий","allExcBack":"К списку экскурсий","excMore":"Подробнее об экскурсии","comboBanner":"Комбинированные туры","comboSub":"Несколько маршрутов в одной поездке","comboBadge":"Premium","comboTitle":"","comboMsg":"Здравствуйте! Интересуют комбинированные туры на Хайнане. Хочу подобрать маршрут с проживанием в нескольких отелях.","comboWA":"Получить консультацию в WhatsApp","comboTG":"Получить консультацию в Telegram"},"legal":{"ip":"8 ДОРОГ НЕБА","bin":"851025301023","notice":"KZ12UWG00017662","address":"Республика Казахстан, город Уральск, ул. В. Даля 16/1","gis":"<iframe width=\"150\" height=\"50\" src=\"https://widget.2gis.ru/api/widget?org_id=70000001113156807&amp;branch_id=70000001113156808&amp;size=medium&amp;theme=light\"></iframe>"},"team":[{"name":"Галимуллин Рамиль","role":"Руководитель","photo":""},{"name":"Артем","role":"Гид на Хайнане","photo":""}],"cities":[{"n":"Астана","mode":"schedule","active":true,"days":[3,6],"nights":[6,9,13,16,20],"extra":[],"blocked":[]},{"n":"Алматы","mode":"schedule","active":true,"days":[1,2,5],"nights":[3,7,10,14,17,21],"extra":[],"blocked":[]},{"n":"Шымкент","mode":"schedule","active":true,"days":[4,6],"nights":[6,8,13,15,20],"extra":[],"blocked":[]},{"n":"Атырау","mode":"request","active":true,"days":[],"nights":[],"extra":[],"blocked":[]},{"n":"Актау","mode":"request","active":true,"days":[],"nights":[],"extra":[],"blocked":[]}],"tours":["Санья","Санья + Хайкоу","Санья + Чунцин"],"bays":[{"n":"Тяньли","text":"<p><strong>Камерная бухта западнее аэропорта, с минимальной инфраструктурой</strong></p><p>Район Санья, западнее аэропорта. Бухта очень камерная: концентрация отелей низкая, фактически основной объект — Hyatt Regency Tianli Bay 5*. Застройка разреженная, городской инфраструктуры почти нет; магазины, кафе и другие объекты вне отеля немногочисленны и разбросаны. Расстояния большие, поэтому без такси или аренды авто передвигаться неудобно. Круглосуточных магазинов практически нет.</p><p><strong>Кухня:</strong> вне отеля преобладает китайская кухня. Европейскую и адаптированную кухню проще найти в самом отеле; отдельных кафе с русским меню почти нет. За разнообразием еды придётся ехать в город.</p><p><strong>Пляж:</strong> пляжная зона компактная и фактически привязана к отелю; развитой общественной пляжной инфраструктуры нет. Лежаки и зонты — в основном на территории отеля. За купанием и отдыхом у моря удобнее оставаться в пределах отеля.</p><p><strong>Коммуникация:</strong> в отеле персонал говорит по-английски, вне отеля — в основном китайский. Русский встречается редко; возможны трудности, поэтому подойдёт тем, кто готов пользоваться переводчиком или жить в режиме отеля.</p><p><strong>Особенности:</strong> вариант для уединённого отдыха и тех, кому важна близость к аэропорту. Не лучший выбор для первой поездки, если нужны инфраструктура в шаговой доступности, большой выбор кафе и русскоязычная среда. Не тусовочная бухта.</p>","active":true},{"n":"Саньябэй","text":"<p><strong>Городской курорт с развитой инфраструктурой</strong></p><p>Самая протяжённая бухта Санья с высокой плотностью застройки: вдоль набережной — непрерывная линия отелей, апартаментов и торговых центров. Инфраструктура полная: супермаркеты (включая сетевые), круглосуточные магазины, ТЦ с бутиками, аптеки — всё в шаговой доступности.</p><p><strong>Кухня:</strong> основа — китайская (морепродукты, димсамы, сычуаньские блюда), заведений много, но разбросаны по улицам, иногда нужно прогуляться. Европейскую кухню найти можно, если походить и поискать, но обойдётся заметно дороже.</p><p><strong>Пляж:</strong> общественный, многолюдный. Лежаков и зонтов нет — они доступны только у пары пятизвёздочных отелей.</p><p><strong>Коммуникация:</strong> почти всё на китайском — вывески, меню, объявления; английский понимают не везде. Возможны трудности, поэтому бухта подойдёт тем, кто не видит в этом проблемы и готов пользоваться переводчиком.</p>","active":true},{"n":"Дадунхай","text":"<p><strong>Компактный активный курорт, основная бухта для туристов из СНГ</strong></p><p>Небольшая, но очень оживлённая бухта с высокой плотностью застройки: отели, апартаменты, кафе, магазины и развлечения сосредоточены на ограниченной территории. Инфраструктура развитая — супермаркеты, магазины, ТЦ, аптеки; всё в шаговой доступности. Вся береговая линия состоит из бич-клубов, поэтому бухта идеально подходит для тех, кто любит вечерние развлечения и тусовки.</p><p><strong>Кухня:</strong> кафе и ресторанов много. В основном это адаптированная китайская кухня из понятных ингредиентов, а также большое количество кафе с русским меню. Персонал во многих заведениях говорит по-русски.</p><p><strong>Пляж:</strong> общественный, море гораздо чище и красивее, чем в Саньябэе. Но купаться можно только в огороженных зонах — из-за опасных возвратных течений. Даже в небольшую непогоду пляж могут закрыть, поэтому бухту не стоит рассматривать как вариант только для пляжного отдыха.</p><p><strong>Коммуникация:</strong> почти все вывески на русском, персонал в туристических местах часто говорит по-русски — языковой барьер минимален.</p><p>Идеальный вариант для первой поездки: привычная языковая среда, понятная кухня и вся инфраструктура в шаговой доступности помогают освоиться без стресса.</p>","active":true},{"n":"Сяодунхай","text":"<p><strong>Тихая камерная бухта рядом с Дадунхаем</strong></p><p>Небольшая бухта с низкой плотностью застройки: вдоль берега — отдельные отели и апартаменты, много зелени и скалистых участков, массовой городской застройки нет. Инфраструктура минимальная: крупных супермаркетов и ТЦ нет, магазины и кафе немногочисленны и разбросаны; за покупками и разнообразием еды удобнее ехать в Дадунхай — примерно 10–15 минут на такси. Круглосуточных магазинов почти нет.</p><p><strong>Кухня:</strong> выбор небольшой — рестораны при отелях и отдельные местные кафе. Основа — китайская и адаптированная кухня; европейская встречается редко и дороже. Кафе с русским меню практически нет.</p><p><strong>Пляж:</strong> нормальный пляж с каменистыми участками и кораллами; вход в море местами каменистый. Лежаки можно арендовать за символическую сумму. Пляж закрывают редко, поэтому он идеально подходит как запасной вариант, если в Дадунхае закрыт пляж из-за волн или течений.</p><p><strong>Коммуникация:</strong> вне отелей — в основном китайский; английский понимают в отелях, русский встречается редко. Возможны трудности, поэтому подойдёт тем, кто готов пользоваться переводчиком.</p><p><strong>Особенности:</strong> вариант для тех, кто хочет тишину, природу и близость к Дадунхаю, но не готов жить в режиме «всё в шаговой доступности». Хороший запасной пляж, если в Дадунхае купание закрыто. Не лучший выбор для первой поездки и для тех, кому важны русскоязычная среда и большой выбор кафе.</p>","active":true},{"n":"Ялонгбэй","text":"<p><strong>Престижный пляжный курорт с размеренной атмосферой</strong></p><p>Бухта с ухоженной пляжной линией, но она в 5 раз короче Саньябэя. Плотность застройки ниже, чем в Саньябэе и Дадунхае: вдоль побережья — преимущественно отели 4–5*, между ними зелёные территории. Инфраструктура сосредоточена внутри отелей и торгово-развлекательных комплексов: супермаркеты и магазины есть, но их немного и они разбросаны; круглосуточных магазинов почти нет.</p><p><strong>Кухня:</strong> основной выбор кафе и ресторанов сосредоточен в одном месте — так называемой «площади еды»; также есть заведения при отелях. Если выбрать отель, удалённый от этой площади, придётся либо много ходить, либо вызывать такси. Сейчас преобладает адаптированная понятная кухня (паста, стейки, бургеры, салаты), но есть и китайские кафе. Цены заметно выше, чем в Дадунхае и Саньябэе.</p><p><strong>Пляж:</strong> общественный, но у отелей свои зоны с лежаками и зонтами (часто бесплатно для гостей). Море спокойнее, чем в Дадунхае, волны меньше, купаться комфортно. Пляж подходит для полноценного пляжного отдыха.</p><p><strong>Коммуникация:</strong> в отелях персонал говорит по-английски, вне отелей — в основном китайский. Русский встречается редко. Возможны трудности с коммуникацией, поэтому бухта подойдёт тем, кто готов пользоваться переводчиком или жить в режиме отеля.</p><p><strong>Особенности:</strong> идеальный вариант для спокойного пляжного отдыха, семей с детьми и тех, кто хочет жить в отеле высокого класса. Не подходит для любителей активной городской жизни и тусовок — вечерние развлечения ограничены территорией отелей.</p>","active":true},{"n":"Хайтанбэй","text":"<p><strong>Протяжённая премиальная зона отелей и развлечений, не пляжный курорт</strong></p><p>Протяжённая бухта с разреженной застройкой: вдоль первой линии — премиальные отели 5* с огромными территориями и развитой внутренней инфраструктурой, между ними много зелени и пространства. Изначально бухта создавалась как место отдыха для состоятельных китайцев, которым не обременительно платить за ужины в отелях, — этим объясняются премиальный уровень и цены.</p><p>Купание в море официально запрещено, поэтому вся курортная инфраструктура сосредоточена на территориях отелей: бассейны, рестораны, развлечения, спа и сервис. Вне отелей инфраструктуры мало. Есть парки, аквапарк, океанариум и CDF Mall — крупнейший центр беспошлинной торговли. Вокруг CDF Mall расположены фуд-корты, есть даже мишленовский ресторан, но это не единственная зона, где есть еда: кафе и рестораны также есть при отелях и в других комплексах. Магазины и кафе разбросаны; если отель удалён от основных объектов, придётся ходить или вызывать такси. Круглосуточных магазинов почти нет.</p><p><strong>Кухня:</strong> основной выбор — рестораны при отелях, в крупных комплексах и вокруг CDF Mall, включая мишленовский ресторан. Преобладает адаптированная понятная кухня, есть китайские рестораны и европейская кухня. Цены высокие — это премиальный сегмент.</p><p><strong>Пляж и море:</strong> купание запрещено. Бухта не подходит для классического пляжного отдыха; отдых строится на бассейнах отелей, парках, аквапарке и развлечениях.</p><p><strong>Коммуникация:</strong> в отелях персонал говорит по-английски, вне отелей — в основном китайский. Русский встречается редко; возможны трудности, поэтому подойдёт тем, кто готов пользоваться переводчиком или жить в режиме отеля.</p><p><strong>Особенности:</strong> вариант для премиального отельного отдыха, шопинга, парков, аквапарка, океанариума и спокойного времяпрепровождения на территории комплексов. Не подходит тем, кто едет ради моря и купания, а также любителям активной городской жизни и большого выбора уличных кафе.</p>","active":true},{"n":"Туфу","text":"<p><strong>Премиальное продолжение Хайтанбэя, где в отличие от него можно купаться</strong></p><p>Бухта на границе Санья и Линшуя, по сути продолжение Хайтанбэя. Плотность застройки низкая: вдоль побережья — новые отели и апартаментные комплексы, между ними много зелени и свободных участков. Инфраструктура сосредоточена в основном внутри отелей; за магазинами, кафе и развлечениями лучше ехать в Хайтанбэй, включая CDF Mall, — примерно 10–20 минут на такси. Круглосуточных магазинов почти нет.</p><p><strong>Отели:</strong> сегмент премиальный, как и в Хайтанбэе. Основной известный объект — Capella Tufu Bay, Sanya 5*: приватность, просторные номера и виллы, высокий сервис, большая ухоженная территория. Остальные объекты — в основном апартаментные и курортные комплексы разного уровня; точный список лучше сверять по туроператору.</p><p><strong>Кухня:</strong> вне отелей кафе мало, кухня в основном китайская. Адаптированная понятная и европейская кухня представлена в отелях. Цены высокие — премиальный сегмент. Если отель удалён от основных объектов, за едой придётся ходить или вызывать такси; надёжнее питаться в отеле или ехать в Хайтанбэй.</p><p><strong>Пляж:</strong> общественный, просторный и менее многолюдный, чем в Дадунхае. В отличие от Хайтанбэя, здесь купаться можно: полуостров немного сбивает волны, море спокойнее. Но купание всё равно зависит от погоды и волн; оборудованных зон и спасателей меньше, чем в Дадунхае. Лежаки и зонты в основном у отелей. Бухта подходит для спокойного пляжного отдыха, но не для активной тусовочной жизни.</p><p><strong>Коммуникация:</strong> в отелях персонал говорит по-английски, вне отелей — в основном китайский. Русский встречается редко; возможны трудности, поэтому подойдёт тем, кто готов пользоваться переводчиком или жить в режиме отеля.</p><p><strong>Особенности:</strong> вариант для спокойного отдыха, семей и тех, кто хочет жить в премиальном отеле и при этом иметь возможность купаться, а за инфраструктурой и развлечениями ездить в Хайтанбэй. Не лучший выбор для первой поездки, если важны инфраструктура в шаговой доступности, большой выбор кафе и русскоязычная среда. Не тусовочная бухта.</p>","active":true},{"n":"Циньшуй","text":"<p><strong>«бухта чистой воды», удалённый спокойный курорт в Линшуе</strong></p><p>Название переводится как «бухта чистой воды». Бухта длинная, с умеренной плотностью застройки: апартаментные комплексы и отели вдоль побережья, между ними зелень и свободные участки.</p><p><strong>Инфраструктура:</strong> несмотря на отсутствие крупных ТЦ, городская инфраструктура хорошо развита — много магазинчиков, супермаркетов, аптек и кафе; локально есть фуд-корты, площади со стритфудом и фруктами, а также ночная улица стритфуда. Круглосуточных магазинов почти нет. За большим шопингом — в CDF Mall в Хайтанбэе (примерно 20–30 минут на такси) или в город Линшуй.</p><p><strong>Кухня:</strong> вне отелей преобладает китайская кухня, много стритфуда и небольших кафе. Адаптированная понятная и европейская кухня — в основном в отелях. Цены выше, чем в Дадунхае и Саньябэе; кафе с русским меню практически нет.</p><p><strong>Пляж и купание:</strong> пляж длинный и менее многолюдный, чем в Дадунхае, но официально бухта не купальная: оборудованных купальных зон и спасателей нет, купание не организовано. Лежаки и зонты — в основном у отелей; отдых у моря строится на территории отелей и бассейнах. Бухта подходит для спокойных прогулок и отдыха, но не как классический купальный курорт.</p><p><strong>Коммуникация:</strong> в отелях персонал говорит по-английски, вне отелей — в основном китайский. Русский встречается редко; возможны трудности, поэтому подойдёт тем, кто готов пользоваться переводчиком или жить в режиме отеля.</p><p><strong>Особенности:</strong> вариант для спокойного отдыха, семей и тех, кто хочет жить в апартаментах или премиальном отеле у менее многолюдного моря, с развитой локальной инфраструктурой и ночной улицей стритфуда. Не лучший выбор для первой поездки, если важны русскоязычная среда и классический пляжный отдых с купанием. Транспорт — такси или аренда авто.</p>","active":true},{"n":"Сяншуй","text":"<p><strong>Самая удалённая и тихая бухта с минимальной инфраструктурой</strong></p><p>Название переводится как «бухта ароматной воды» (или «бухта духов»). Находится дальше всех от аэропорта — на границе Линшуя и Ваньнина. Плотность застройки низкая: вдоль побережья — отдельные отели и апартаментные комплексы, между ними много зелени и диких участков; массовой городской застройки нет.</p><p><strong>Инфраструктура:</strong> минимальная. Крупных ТЦ нет, магазины и кафе немногочисленны и разбросаны, в основном локальные магазинчики и заведения при отелях. Круглосуточных магазинов почти нет. За покупками и разнообразием еды удобнее ехать в Линшуй или Хайтанбэй — это заметное расстояние на такси.</p><p><strong>Кухня:</strong> вне отелей преобладает китайская кухня, кафе мало. Адаптированная понятная и европейская кухня — в основном в отелях. Цены выше, чем в Дадунхае и Саньябэе; кафе с русским меню практически нет.</p><p><strong>Пляж и купание:</strong> пляж длинный, широкий и малолюдный, но развитой пляжной инфраструктуры нет: оборудованных купальных зон и спасателей мало или нет, лежаки и зонты — в основном у отелей. Купание зависит от погоды и волн; бухта не подходит как классический организованный купальный курорт. Отдых у моря строится на территории отелей и бассейнах.</p><p><strong>Коммуникация:</strong> в отелях персонал говорит по-английски, вне отелей — в основном китайский. Русский встречается редко; возможны трудности, поэтому подойдёт тем, кто готов пользоваться переводчиком или жить в режиме отеля.</p><p><strong>Особенности:</strong> вариант для уединённого отдыха, тишины и природы, для тех, кто хочет жить в отеле у малолюдного моря и не зависит от городской инфраструктуры. Не лучший выбор для первой поездки, для тусовок и для тех, кому важны большой выбор кафе, магазины в шаговой доступности и русскоязычная среда. Транспорт — такси или аренда авто.</p>","active":true}],"heal":{"title":"Лечение на Хайнане","text":"<p><strong>Обходим стороной</strong></p><p><strong>1. Дешёвые клиники с русскими именами.</strong><br>Названия вроде «Клиника у Ивана», «У Марии» на русском — красный флаг. В большинстве нет медицинской лицензии. Максимум — массаж, и то не лечебный.</p><p><strong>2. Клиники с уличных листовок или от китайских гидов.</strong><br>Клиники, куда тащат с улицы или через китайских гидов. Расчёт на поток, гид на проценте. Чаще всего это те же конторы из пункта 1.</p><p><strong>3. Клиники при отелях.</strong><br>Работают напрямую с туроператорами. Задача — заработать. Даже если врач хороший, всё равно пропишет лишние процедуры.</p><p><strong>4. Навязывает отельный гид.</strong><br>Та же схема с процентами. Почти всегда это клиники из пункта 3.</p><p><strong>На что обращать внимание</strong></p><p><strong>1. Лицензия клиники.</strong><br>Медицинская лицензия должна быть на видном месте: оригинал в рамке, а не ксерокопия. Нет лицензии — можно только массаж, не лечение.</p><p><strong>2. Лицензия врача.</strong><br>У лечащего врача должен быть документ, бумажный или электронный, с фото и QR-кодом. Проверяйте QR. Нет документа — перед вами не врач.</p><p><strong>Важно:</strong> мы не рекомендуем какую-то отдельную клинику и не сотрудничаем ни с одной из них. Подбор клиники и врача, а также полное сопровождение отдыха и лечения осуществляется только туристам агентства «8 дорог неба».</p>"},"excursions":[{"id":"e1","n":"Романтический парк","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"VIP","price":300,"perBoat":false},{"n":"Обычные","price":280,"perBoat":false}],"short":""},{"id":"e2","n":"Центр буддизма Наньшань","active":true,"pop":true,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"С русскоговорящим гидом","price":300,"perBoat":false}],"short":""},{"id":"e3","n":"Центр буддизма Наньшань + Небесные Гроты","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"Без гида","price":300,"perBoat":false},{"n":"С гидом","price":350,"perBoat":false}],"short":""},{"id":"e4","n":"Остров Обезьян (фуникулёр + лодочки)","active":true,"pop":true,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":220,"perBoat":false}],"short":""},{"id":"e5","n":"Термальные источники Наньтянь","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Стандартная","price":180,"perBoat":false}],"short":""},{"id":"e6","n":"Термальные источники Hilton","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Стандартная","price":270,"perBoat":false}],"short":""},{"id":"e7","n":"Остров Обезьян + источники Наньтянь","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"Без обеда","price":360,"perBoat":false},{"n":"С обедом","price":400,"perBoat":false}],"short":""},{"id":"e8","n":"Янода (фуникулёр + стеклянный мост)","active":true,"pop":true,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, выше полный билет.","variants":[{"n":"Стандартная","price":370,"perBoat":false}],"short":""},{"id":"e9","n":"Парк Ялунвань (стеклянный и подвесной мост, 4D кино)","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":320,"perBoat":false}],"short":""},{"id":"e10","n":"Парк Байхуа (гид, автобус, спуск на лодке)","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Стандартная","price":400,"perBoat":false}],"short":""},{"id":"e11","n":"Аттракционный парк Фули","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, выше полный билет.","variants":[{"n":"Океанариум + мини-зоопарк","price":330,"perBoat":false},{"n":"Аквапарк","price":170,"perBoat":false}],"short":""},{"id":"e12","n":"Морская рыбалка (без обеда)","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Стандартная","price":270,"perBoat":false}],"short":""},{"id":"e13","n":"Рыбалка на озере (с обедом)","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Стандартная","price":230,"perBoat":false}],"short":""},{"id":"e14","n":"Деревня Ли и Мяо","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, выше полный билет.","variants":[{"n":"С гидом (зиплайн + шоу + обед)","price":260,"perBoat":false},{"n":"Полный пакет","price":360,"perBoat":false}],"short":""},{"id":"e15","n":"Аквапарк Atlantis","active":true,"pop":false,"desc":"","photos":[],"childCm":90,"childNote":"Дети до 90 см бесплатно, 90–120 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":300,"perBoat":false}],"short":""},{"id":"e16","n":"Океанариум Atlantis","active":true,"pop":false,"desc":"","photos":[],"childCm":90,"childNote":"Дети до 90 см бесплатно, 90–120 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":260,"perBoat":false}],"short":""},{"id":"e17","n":"Аквапарк + океанариум Atlantis","active":true,"pop":true,"desc":"","photos":[],"childCm":90,"childNote":"Дети до 90 см бесплатно, 90–120 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":500,"perBoat":false}],"short":""},{"id":"e18","n":"Зоопарк Сафари","active":true,"pop":true,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":350,"perBoat":false}],"short":""},{"id":"e19","n":"Сафари-зоопарк + Вулкан","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":550,"perBoat":false}],"short":""},{"id":"e20","n":"Парк Феникс (с фуникулёром)","active":true,"pop":false,"desc":"","photos":[],"childCm":120,"childNote":"Дети до 120 см бесплатно, 120–140 см детский билет, цену уточняйте у гида.","variants":[{"n":"Стандартная","price":150,"perBoat":false}],"short":""},{"id":"e21","n":"Яхта, прогулка индивидуальная","active":true,"pop":true,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Маленькая яхта","price":1300,"perBoat":true},{"n":"Большая яхта","price":1600,"perBoat":true}],"short":""},{"id":"e22","n":"Вечерняя прогулка по морю на яхте","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Стандартная","price":150,"perBoat":false}],"short":""},{"id":"e23","n":"Рафтинг на горе Пять пальцев","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"Возраст участников старше 13 лет.","variants":[{"n":"Стандартная","price":320,"perBoat":false}],"short":""},{"id":"e25","n":"Обзорная экскурсия","active":true,"pop":false,"desc":"","photos":[],"childCm":100,"childNote":"","variants":[{"n":"Бесплатно","price":0,"perBoat":false},{"n":"Платная","price":300,"perBoat":false}],"short":""}],"apps":[{"n":"Связь и интернет","text":"<p>В Китае заблокированы привычные нам сервисы Google и Meta (Google, Instagram, Facebook), не работают мессенджеры WhatsApp и Telegram. Но на связи оставаться можно. Ниже пять способов, от самого удобного к самому неудобному.</p><p><strong>1. eSIM (самый простой и удобный)</strong><br>Подходит, если ваш телефон поддерживает eSIM (это настройка телефона). Все привычные сервисы работают без VPN, в том числе звонки в WhatsApp и Telegram.</p><p><strong>2. Физическая сим-карта M8</strong><br>Если телефон не поддерживает eSIM, возьмите физическую карту M8. Её продают на маркетплейсах Wildberries и Ozon. Возможности такие же, как у eSIM. Тарифы и способ подключения описаны в инструкции к карте.</p><p><strong>3. Роуминг от вашего оператора</strong><br>Это дорого. Можно подключить на сутки в день прилёта, если дальше вы собираетесь пользоваться другим способом из списка. При роуминге VPN не нужен.</p><p><strong>4. VPN и китайская сим-карта (самый неудобный)</strong><br>Бесплатные VPN в Китае блокируют очень быстро, поэтому придётся скачать несколько разных, и нет гарантии, что хоть один заработает. Скачивать VPN нужно заранее, до вылета, в своей стране.<br>Китайскую сим-карту продают только в специализированных салонах связи и только по паспорту. До салона нужно ещё добраться, и придётся преодолеть языковой барьер.</p><p><strong>5. Гонконгская сим-карта с интернетом (аналог M8)</strong><br>Её продают прямо в аэропорту или у гидов в городе. В тарифе фиксированное количество гигабайт. Настройка в телефоне сложная, поэтому попросите продавца или гида установить её за вас.</p>","active":true},{"n":"Такси","text":"<p>Самый удобный и выгодный способ передвигаться по городу и между бухтами — такси. Заказывайте его через приложение <strong>DiDi</strong>. Это аналог Яндекс Такси.</p><p><strong>Как начать</strong></p><ul><li>Скачайте приложение DiDi на телефон заранее.</li><li>Приложение удобное и интуитивно понятное.</li><li>Регистрация по номеру телефона.</li><li>Можно привязать свою банковскую карту.</li><li>Потребуется небольшая верификация по паспорту.</li></ul><p><strong>Не ловите такси с руки</strong><br>Водители на улице могут завысить цену или повезти по более длинному маршруту. Добавляются сложности в общении и риск конфликта. Заказ через приложение избавляет от этих проблем.</p><p>Для заказа нужен интернет на телефоне. Как остаться на связи, читайте в пункте «Связь и интернет».</p>","active":true},{"n":"Оплата","text":"<p>Основной способ оплаты в Китае — по QR-коду в приложениях <strong>Alipay</strong> и <strong>WeChat</strong>. Сами китайцы наличными почти не пользуются. Вот три способа, от самого удобного.</p><p><strong>1. Оплата по QR через Alipay и WeChat</strong></p><ul><li><strong>Для граждан Казахстана.</strong> В приложении банка Kaspi есть встроенная оплата по QR-коду Alipay. Нужен только интернет на телефоне. Деньги списываются с вашей банковской карты по внутреннему курсу банка.</li><li><strong>WeChat.</strong> В приложении можно привязать иностранную банковскую карту и платить по QR-кодам системы WeChat.</li><li><strong>Туристам не из Казахстана.</strong> Можно скачать приложение Alipay. Инструкции по регистрации и верификации есть в нашем Telegram-канале.</li><li><strong>Пополнение кошельков.</strong> Деньги на кошелёк можно положить через гидов (отельных и уличных). Не рекомендуем пользоваться онлайн-пополнением через банки, например Сбер и ВТБ: велика вероятность, что кошелёк заблокируют.</li></ul><p><strong>2. Международные банковские карты</strong><br>Принимают только в крупных магазинах, торговых центрах и ресторанах.</p><p><strong>3. Наличные</strong><br>Принимают везде, но возможны сложности со сдачей.</p>","active":true},{"n":"Карты и навигация","text":"<p>Приложения для карт, от лучшего к худшему.</p><p><strong>1. AMAP Global</strong><br>Отличные карты с русским языком и удобной навигацией. Лучший выбор для большинства туристов.</p><p><strong>2. Baidu Maps</strong><br>Возможности те же, что у AMAP, но интерфейс только на китайском языке. Подойдёт тем, кто любит аутентичность.</p><p><strong>3. Офлайн-карты, например Maps.me</strong><br>Много информации о кафе и магазинах, есть комментарии обычных людей вроде «здесь вкусные морепродукты». Удобно, если нет интернета. Приложение нужно установить заранее и загрузить на телефон карту местности.</p><p><strong>4. Google Карты и подобные</strong><br>Информации о магазинах и кафе минимум, но заблудиться с ними сложно.</p>","active":true},{"n":"Переводчики и коммуникация","text":"<p>Идём от простого к более продвинутому.</p><p><strong>1. Базовые переводчики: Google Переводчик и Яндекс Переводчик</strong><br>Для простых задач хватит их: перевести вывеску, меню или сообщение на ресепшене. Идеального перевода ждать не стоит, но смысл будет понятен. Заранее загрузите в приложении китайский язык (упрощённый).</p><p><strong>2. Нейросеть DeepSeek: когда нужен более грамотный перевод</strong><br>Это лучший вариант. С правильным промтом (он есть в нашем Telegram-канале) нейросеть:</p><ul><li>переводит названия блюд в меню и может расписать блюдо по ингредиентам. Это особенно полезно людям с аллергией и пищевой непереносимостью;</li><li>легко переводит этикетки продуктов в супермаркетах, чеки и другие тексты;</li><li>в диалоге может предложить несколько вариантов перевода: дружелюбный, официальный или более живой разговорный.</li></ul>","active":true},{"n":"Еда: кафе, рынки, рестораны","text":"<p>Китайская кухня очень разнообразная и отличается от провинции к провинции, а в разных бухтах Санья еда тоже немного разная. Если вы чувствительны к перцу, уточняйте, острое ли блюдо.</p><p>В кафе дешевле, в ресторанах дороже (как и везде), но риск нарваться на некачественную еду там минимален. Если китайская кухня вам не подходит, на курорте можно найти рестораны с русской или европейской кухней, по крайней мере приближенной к ней.</p><p>Тем, кто не хочет экспериментировать, подойдут самые надёжные блюда: <strong>пельмени, лапша, рис и морепродукты</strong>. Они есть в любом заведении.</p><p><strong>Важно знать</strong></p><ul><li><strong>Морепродукты на улице не берите.</strong> Никто не знает, как давно они лежат на солнце, а риск отравления велик.</li><li><strong>Фрукты</strong> покупайте в крытых лавках или магазинах, чтобы не взять испорченные или прокисшие.</li><li><strong>Ночные рынки.</strong> Там нужно быть особенно внимательным.</li></ul><p><strong>Возьмите с собой лекарства</strong><br>Если у вас бывают проблемы с желудком и кишечником, захватите в поездку привычные препараты, например Мезим и Но-шпу.</p>","active":true}],"info":[{"n":"Въезд в Китай: карта, виза, документы","text":"<p><strong>Электронная въездная карта.</strong> Заполните её в день вылета по ссылке <a href=\"https://s.nia.gov.cn/ArrivalCardFillingPC/\">s.nia.gov.cn/ArrivalCardFillingPC</a> или на стойке регистрации в аэропорту, отсканировав QR-код «Entry Card» камерой смартфона. После заполнения система выдаст QR-код. Сохраните его в телефоне или распечатайте. Код действует 24 часа, его нужно показать на паспортном контроле.</p><p><strong>Виза.</strong> Для граждан Казахстана виза не требуется.</p><p><strong>Документы в дорогу.</strong> Скачайте или распечатайте:</p><ul><li>заграничный паспорт</li><li>электронный авиабилет в обе стороны</li><li>ваучер</li><li>страховой полис</li></ul>","active":true},{"n":"Путешествие с детьми","text":"<ul><li>Ребёнок едет с одним из родителей: нужны загранпаспорт ребёнка, свидетельство о рождении и нотариально заверенное согласие второго родителя на выезд, переведённое на английский язык.</li><li>У ребёнка и родителя разные фамилии: возьмите нотариально заверенную копию свидетельства о рождении с переводом на английский, чтобы подтвердить родство.</li><li>Ребёнок едет с родственниками или знакомыми: нужны загранпаспорт, свидетельство о рождении и нотариальная доверенность от обоих родителей на вывоз ребёнка за границу, переведённая на английский язык.</li></ul><p><strong>Важно!</strong> На рейсах SCAT Airlines и Sunday Airlines обязательно иметь при себе оригинал свидетельства о рождении ребёнка. Без него могут задержать на таможне и отказать во въезде.</p>","active":true},{"n":"Багаж и ручная кладь","text":"<p><strong>Норма.</strong> Обычно включён багаж 1 × 23 кг и ручная кладь 5 кг на каждого туриста от 2 лет. Точные условия смотрите в вашем ваучере.</p><p><strong>В ручной клади нельзя:</strong></p><ul><li>жидкости объёмом более 100 мл</li><li>духи и спреи</li></ul><p><strong>В ручной клади можно:</strong></p><ul><li>внешний аккумулятор ёмкостью до 10 000 мАч</li><li>2 блока сигарет и электронные сигареты</li><li>ноутбук, лекарства, украшения</li><li>детское питание, сухой перекус, еду в контейнере, специальные диабетические продукты</li><li>жидкости, купленные в Duty Free или на борту самолёта</li></ul><p><strong>Запрещён ввоз в страну:</strong> дронов и беспилотных аппаратов, любых консервов, мяса и рыбы.</p><p><strong>Фрукты.</strong> Они не входят в норму багажа, перевозятся только в багажном отделении, оформляются и оплачиваются на стойке регистрации. Используйте жёсткую коробку или корзину и подпишите, что внутри фрукты. Дуриан и кокос к перевозке запрещены.</p>","active":true},{"n":"Регистрация и посадка","text":"<ul><li>Приезжайте в аэропорт за 3 часа до вылета.</li><li>Для посадочного талона и сдачи багажа пройдите на стойку регистрации. Условия онлайн-регистрации зависят от авиакомпании, уточняйте в ваучере.</li><li>Когда объявят посадку (по громкой связи или на табло boarding), подойдите к выходу. Номер выхода указан в посадочном талоне.</li></ul><p><strong>Важно!</strong> Не опаздывайте на рейс. Авиакомпания вправе не принять вас на борт. В этом случае билет аннулируется, возврату и перебронированию не подлежит.</p>","active":true},{"n":"Прилёт, встреча и трансфер","text":"<ul><li>После паспортного и таможенного контроля пройдите в зал выдачи багажа. На табло найдите номер своего рейса.</li><li>Потеряли багаж: обратитесь в Lost and Found. Потеряли паспорт: обращайтесь в консульство. Потеряли авиабилет: сразу напишите нам или вашему гиду.</li><li>На выходе из аэропорта найдите представителя встречающей стороны, предъявите ваучер и назовите фамилию. Вас направят к транспорту до отеля.</li><li>Нужно дождаться сбора всей группы. Ожидание группового трансфера может занять около 1,5 часа после посадки. Опоздавшие на трансфер добираются до отеля самостоятельно.</li><li>По дороге в отель послушайте гида: он расскажет о времени информационной встречи и оставит свои контакты. Запишите их, к гиду можно обращаться по любым вопросам проживания и экскурсий.</li></ul>","active":true},{"n":"Отель: заселение, депозит, сейф","text":"<ul><li>На ресепшен предъявите паспорт и ваучер.</li><li>Заселение обычно с 15:00, выселение до 12:00. После выселения можно оставаться на территории отеля и пользоваться его услугами за дополнительную плату.</li><li>Питание начинает действовать после заселения. Что входит в тур (например, завтрак), смотрите в ваучере.</li><li>Во многих отелях при заселении берут депозит наличными или картой. Он возвращается при выселении после проверки номера и неоплаченных услуг. Сумму смотрите в ваучере.</li><li>Деньги, документы и ценные вещи храните в сейфе номера или на ресепшен. За вещи вне сейфа отель ответственности не несёт. Заграничный паспорт тоже лучше держать в сейфе.</li><li>За потерю или порчу ключей, браслета, карточки для полотенец выставляют штраф по правилам отеля.</li><li>Отель вправе менять набор платных и бесплатных услуг без предупреждения. Фото и описания на сайтах могут отличаться от фактической ситуации.</li><li>Туристического налога в Китае нет.</li></ul><p><strong>Выезд из отеля.</strong> Время трансфера в аэропорт указано в уведомлении, которое приносят в номер, его можно узнать на ресепшен или у гида. В день отъезда ждите в холле в назначенное время. При групповом трансфере транспорт может задержаться на 10–15 минут. Если задержка больше, свяжитесь с нами или с гидом.</p>","active":true},{"n":"Деньги, валюта, чаевые","text":"<ul><li>Валюта: юань (CNY). В обращении банкноты 100, 50, 20, 10, 5 и 1 юань, а также монеты. В речи вместо «юань» часто говорят «куай», вместо «цзяо» — «мао».</li><li>В Китае запрещено хождение иностранной валюты и расчёт в ней. Обменивайте деньги в отделениях банка (Bank of China) в аэропортах, отелях и крупных магазинах. На рынках и улицах обменивать не рекомендуется: можно получить подменённые купюры.</li><li>Долларовые купюры выпуска до 2013 года не принимаются к оплате и обмену.</li><li>Чаевые в Китае официально запрещено оставлять.</li></ul><p><strong>Декларация.</strong> При вывозе иностранной валюты или тенге на сумму более 5 000 долларов США в эквиваленте деньги нужно задекларировать в пассажирской таможенной декларации. Ограничений на средства на банковской карте нет. Правила ввоза и вывоза юаней уточняйте перед поездкой на официальном сайте таможни.</p>","active":true},{"n":"Таможня: что можно и нельзя","text":"<p><strong>Беспошлинный ввоз:</strong></p><ul><li>400 сигарет</li><li>алкоголь не более 1,5 литра</li><li>ювелирные украшения в пределах личного пользования</li></ul><p><strong>Запрещён ввоз:</strong></p><ul><li>оружие и предметы, имитирующие оружие</li><li>взрывчатые вещества</li><li>наркотики и психотропные препараты</li><li>порнография</li><li>экстремистская религиозная литература, политические материалы, аудио- и видеоматериалы о расовой дискриминации, терроризме, военной тематике</li><li>материалы, которые могут нанести ущерб политике, экономике и культуре Китая</li><li>дроны и беспилотники</li><li>животные, растения и продукты с опасными микробами и вредителями</li><li>продукты, лекарства и другие предметы, опасные для здоровья людей и животных</li><li>категорически: любые консервы, любое мясо, любая рыба</li></ul><p><strong>Запрещён вывоз:</strong> всего из списка выше, а также исторических документов; ценных предметов и произведений искусства без чека магазина или разрешения на вывоз; рукописей, печатной продукции, фильмов, фото и носителей информации, хранящих государственную тайну; исчезающих видов животных и растений, их семян и образцов; внешних зарядных устройств ёмкостью более 10 000 мАч (лучше не привозить их с собой).</p>","active":true},{"n":"Транспорт","text":"<ul><li>Автобус самый экономичный вид транспорта. Маршруты есть по всей Санья и в пригородах.</li><li>Автомобиль в аренду дают только по китайским правам. По международным правам можно арендовать только мопед.</li></ul>","active":true},{"n":"Здоровье и страховка","text":"<ul><li>Внимательно прочитайте условия страхования в вашем полисе.</li><li>Если вы заболели или получили травму, первым делом позвоните в центр неотложной помощи по телефонам из полиса. Бесплатную помощь (или с компенсацией расходов) оказывают, только если вы сообщили в страховую компанию.</li><li>Большинство полисов покрывают несчастные случаи и внезапные заболевания, но не обострение хронических болезней. Такое лечение за рубежом оплачивается самостоятельно.</li><li>Визит в частную клинику или вызов врача платные.</li><li>Если вы постоянно принимаете лекарства, обязательно возьмите их с собой.</li><li>Не рекомендуется пить воду из-под крана. Овощи и фрукты тщательно мойте.</li></ul>","active":true},{"n":"Магазины, рынки, электричество","text":"<ul><li>Государственные магазины работают без выходных с 9:30 до 20:30, частные с 9:00 до 21:00, часто дольше.</li><li>Рынки открываются обычно в 7:00 (некоторые в 4:00) и работают до 10:00–12:00.</li><li>Напряжение в электросети 220 В.</li></ul>","active":true},{"n":"Правила поведения и безопасность","text":"<ul><li>Нельзя фотографировать военные и стратегические объекты, государственные здания, а также людей без их разрешения. Внутри храмов тоже нельзя фотографировать.</li><li>Не спорьте на политические темы: о Мао Цзэдуне, студенческих волнениях, Тайване, разделении территории, Японии и подобном.</li><li>За курение и распитие алкоголя в общественных местах, а также за мусор могут оштрафовать.</li><li>Остерегайтесь мошенников. На улице могут пригласить в «ресторан только для местных» и выставить огромный счёт. В храмах предлагают платные «услуги», хотя все пожертвования добровольны. Не покупайте у «монахов» предметы древнего искусства: это подделка.</li><li>Всегда носите с собой визитку отеля или карточку с вашими данными на китайском языке.</li><li>Указывать на что-то лучше вытянутой рукой. Звать человека пальцем не принято: так подзывают только животных.</li><li>Уступать место и открывать дверь женщине в Китае не принято.</li><li>В гостях помните правило полупустой чашки: если вы уже напились чаю, оставьте половину, и вам перестанут доливать.</li><li>По любым вопросам и проблемам обращайтесь только к вашему гиду и представителям принимающей стороны.</li></ul>","active":true},{"n":"О стране и экстренные номера","text":"<ul><li>Столица: Пекин.</li><li>Часовой пояс: UTC+8.</li><li>Язык: китайский.</li><li>Религия: Китай формально светское государство. Распространены конфуцианство, даосизм и буддизм. На Хайнане живут также мусульмане, христиане и анимисты.</li></ul><p><strong>Экстренные номера:</strong></p><ul><li>Полиция и служба спасения: 110</li><li>Пожарная служба: 119</li><li>Скорая помощь: 120</li><li>Дорожная полиция: 122</li></ul><p><strong>Посольство Республики Казахстан в Китайской Народной Республике.</strong> Адрес: г. Пекин, Санлитунь, Дун 6 Цзе 9. Тел.: +86 (010) 653-26-182, 653-24-189. E-mail: pekin@mfa.kz.</p><p>По любым вопросам по поездке пишите нам: ссылки на WhatsApp и Telegram внизу страницы.</p>","active":true}],"social":[{"k":"youtube","n":"YouTube","url":"","active":true},{"k":"vkvideo","n":"VK Видео","url":"","active":true},{"k":"tiktok","n":"TikTok","url":"","active":true},{"k":"instagram","n":"Instagram","url":"","active":true}],"reviews":[],"combo":[{"n":"Комби-тур Санья","text":"<p>Одна поездка, несколько совершенно разных впечатлений. Несколько ночей у моря, затем переезд в отель совсем другого характера.</p><p>Представьте индивидуальную виллу в джунглях, на холме, на высоте 450 метров над уровнем моря. С террасы каждый день открывается панорама бухты Ялонгбэй, а рассветы и закаты здесь особенные. А если выбрать виллу с бассейном, всё это можно встречать, плавая или опершись на бортик.</p><p>В комби-туре вы соединяете такие отели с отелями у самого моря и сами чувствуете разницу между бухтами и между отелями 4 и 5 звёзд.</p><p>Например: 3 ночи в Дадунхае и 4 ночи в Ялонгбэе.</p><p>Сочетание бухт, категории отелей и число ночей подберём под ваши пожелания.</p><p><strong>Важно знать:</strong> комби-тур доступен от 3 ночей в каждом отеле. Этого времени достаточно, чтобы не просто сменить адрес, а по-настоящему прочувствовать место.</p>","active":true,"photos":[]},{"n":"Санья + Хайкоу","text":"<p><strong>Санья + Хайкоу: 2 дня, 1 ночь</strong></p><p>Основная база остаётся в Санья, а на одну ночь вы переезжаете в Хайкоу, столицу острова Хайнань. Трансферы на вокзалы и все экскурсии организуем.</p><p><strong>День 1</strong></p><ul><li>Трансфер на вокзал Санья и поездка в Хайкоу на поезде.</li><li>Экскурсия в Хайкоуский дикий зоопарк. Здесь живёт множество редких животных, но главные звёзды — очаровательные панды. Спокойные и величественные, они не оставят вас равнодушными.</li><li>Заселение в Renaissance Haikou Hotel. Природные термальные источники помогут снять усталость и полностью расслабиться.</li></ul><p><strong>День 2</strong></p><ul><li>Завтрак в отеле.</li><li>Старая улица Цилоу (Haikou Qilou Old Street). Это сердце города, его историческая душа и одна из главных культурных визитных карточек Хайнаня. Крупнейший и лучше всего сохранившийся в Китае комплекс в стиле цилоу. В 2009 году улица получила статус одной из первых «Китайских историко-культурных улиц».</li><li>Аутлет «Гуанланьху»: множество известных брендов и приятные скидки.</li><li>Трансфер на вокзал и возвращение в Санья.</li></ul><p><strong>Что входит в стоимость</strong><br>Всё перечисленное в программе: билеты на поезд, трансферы, проживание, завтрак, экскурсии и входные билеты. Ужины и прочие личные расходы не входят.</p><p><strong>Важно знать</strong></p><ul><li>Время в программе ориентировочное и может меняться из-за погоды, дорожной обстановки и других условий. Точное время выезда сообщим перед поездкой.</li><li>Если расписание поездов изменится или нужных билетов не будет, мы купим билеты на ближайший поезд с тем же классом и по той же цене.</li><li>Для покупки билетов нужен скан загранпаспорта каждого пассажира.</li><li>В номере могут разместиться трое взрослых (для третьего ставят дополнительную кровать) или двое взрослых и двое детей (дополнительная кровать для ребёнка по желанию, за доплату, не больше одной на номер).</li></ul>","active":true,"photos":[]},{"n":"Санья + Чунцин","text":"<p><strong>Санья + Чунцин: 3 дня, 2 ночи</strong></p><p>Основная база остаётся в Санья, а на три дня вы летите в Чунцин, один из самых необычных городов Китая, построенный на холмах у слияния двух рек. Перелёты, трансферы и русскоговорящий гид уже в программе.</p><p><strong>День 1</strong></p><ul><li>Завтрак, трансфер в аэропорт Санья и перелёт в Чунцин.</li><li>Переулок Шаньчэн, историческая улица на склоне над рекой с традиционными домами и зданиями эпохи Республики.</li><li>Квартал Шибати: старый город времён Мин и Цин с каменными лестницами, домами на сваях и двориками.</li><li>Башня Куйсин: смотровая площадка на 22 этаже с панорамой исторического центра.</li><li>Пешеходная улица Цзефанбэй, главная торговая улица города.</li><li>Вечером ночной круиз по двум рекам (около 45–60 минут): подсвеченный город, Хунъядун, Raffles City, мост Цяньшимэнь.</li></ul><p><strong>День 2</strong></p><ul><li>Поездка в район Дацзу к наскальным скульптурам Баодиншань. Это объект ЮНЕСКО категории 5A: более 10 000 скульптур эпохи Южная Сун, среди них Тысячерукая Гуаньинь и лежащий Будда длиной 31 метр. Входные билеты, электрокар и гид включены.</li><li>Возвращение в Чунцин, старая улица Даньцзыши с традиционной архитектурой, кафе и видом на слияние рек.</li><li>Смотровая площадка Чанцзяхуэй с панорамой слияния Янцзы и Цзялин.</li></ul><p><strong>День 3</strong></p><ul><li>Станция лёгкого метро Лицзыба, где поезд проезжает прямо сквозь жилой дом.</li><li>Древний город Цыцикоу на реке Цзялин: больше 1000 лет истории, архитектура Мин и Цин, мастерские ремёсел и сувенирные лавки.</li><li>Обед и ужин по программе, затем трансфер в аэропорт и перелёт в Санья по времени вашего рейса.</li></ul><p><strong>Что входит в стоимость</strong><br>Перелёт Санья — Чунцин — Санья, проживание в отеле 4 звезды с завтраками (конкретный отель назначается по факту), все экскурсии и входные билеты по программе, трансферы, автобус с кондиционером, обеды и ужины по программе, бутылка воды в день на человека, русскоговорящий профессиональный гид.</p><p><strong>Не входит</strong><br>Напитки, кроме воды, и доплата за одноместное размещение.</p><p><strong>Важно знать</strong></p><ul><li>Минимальная группа: 2 человека.</li><li>Порядок экскурсий может меняться из-за погоды, транспорта и часов работы объектов.</li><li>Условия изменения и отмены после выписки авиабилетов определяются правилами авиакомпании.</li></ul>","active":true,"photos":[]}]}</script>
+</head>
+<body class="boot">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gi" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#14604A" style="stop-color:var(--g1)"/><stop offset=".55" stop-color="#7A9A32"/><stop offset="1" stop-color="#F2C230"/></linearGradient></defs></svg>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="pg"></i><i class="pg r"></i></div>
+
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h18"/></svg></button>
+<nav class="menu" id="menu" hidden><div>
+  <p class="mh"><img src="assets/logo-full.webp" alt="8 дорог неба — туристическое агентство" width="489" height="168"></p><i class="mhr"></i>
+  <a href="#poisk" data-t="navPick">Подбор туров и экскурсий</a><a href="#" data-modal="combo" data-t="comboBanner">Комбинированные туры</a><a href="#ekskursii" data-t="navExc">Популярные экскурсии</a><a href="#" data-modal="apps" data-t="navApps">Приложения для Китая</a><a href="#" data-modal="heal" data-t="navHeal">Лечение на Хайнане</a><a href="#" data-modal="info" data-t="cardInfo">Информация по стране — Китай</a>
+  <span class="msoc" id="menuSoc" hidden><i class="mhr"></i><span id="menuSocRow"></span></span>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="bar"><a class="logo" href="#top"><img src="assets/logo-full.webp" alt="8 дорог неба — туристическое агентство" width="186" height="64"></a></div>
+  <i class="hsep" aria-hidden="true"></i>
+  <div class="hero1"><h1 data-t="heroTitle">ХАЙНАНЬ: отдых, лечение, экскурсии</h1><img class="hphoto" src="assets/hero.webp" alt="" width="400" height="209"></div>
+</div></header>
+
+<main id="top">
+  <section class="panel"><div class="wrap">
+    <div class="g g2">
+      <a class="lc glass" href="#poisk" data-tab="tour"><i class="ico" data-ic="palm"></i><b data-t="cardTours">Туры на Хайнань</b></a>
+      <a class="lc glass" href="#poisk" data-tab="exc"><i class="ico" data-ic="pagoda"></i><b data-t="cardExc">Экскурсии</b></a>
+    </div>
+    <a class="banner" href="#" data-modal="heal"><i class="ico" data-ic="heal" data-m="#fff" data-f="rgba(255,255,255,.12)" data-r="rgba(255,255,255,.9)"></i><div><b data-t="healBanner">Лечение на Хайнане. Помощь в подборе клиники</b></div></a>
+    <div class="g g2">
+      <a class="lc glass" href="#" data-modal="bays"><i class="ico" data-ic="bay"></i><b data-t="cardBays">Какую бухту выбрать?</b></a>
+      <a class="lc glass" href="#" data-modal="apps"><i class="ico" data-ic="phone"></i><b data-t="cardApps">Приложения для Китая</b></a>
+    </div>
+    <a class="banner prem" href="#" data-modal="combo"><i class="ico" data-ic="diamond" data-m="#fff" data-f="rgba(255,255,255,.12)" data-r="rgba(255,255,255,.9)"></i><div class="bt"><b data-t="comboBanner">Комбинированные туры</b><small data-t="comboSub">Несколько маршрутов в одной поездке</small></div><span class="pb"><span data-t="comboBadge">Premium</span></span></a>
+    <a class="lc glass wide" href="#" data-modal="info"><i class="ico" data-ic="globe"></i><b data-t="cardInfo">Информация по стране — Китай</b></a>
+  </div></section>
+
+  <section class="hero2" id="poisk"><div class="wrap">
+    <h2 data-t="pickerTitle">Подбор туров и экскурсий</h2>
+    <form class="card glass" id="f" onsubmit="return false">
+      <div class="seg" role="tablist"><button type="button" class="on" data-k="tour" data-t="tabTours">Туры</button><button type="button" data-k="exc" data-t="tabExc">Экскурсии</button></div>
+
+      <div class="grp" id="gT">
+        <label class="f"><small data-t="fTour">Выбрать тур</small><div class="fld"><span data-ic="pin"></span><select id="tTour"></select></div></label>
+        <label class="f"><small data-t="fCity">Город вылета</small><div class="fld"><span data-ic="plane"></span><select id="tCity"></select></div></label>
+        <div class="f"><small data-t="fDate">Планируемая дата вылета</small><div class="fld cal" id="cT"><span data-ic="cal"></span><button type="button" class="val emp">Выберите дату</button><div class="pop" hidden></div></div></div>
+        <label class="f"><small data-t="fNights">Количество ночей</small><div class="fld"><span data-ic="clock"></span><select id="tNights"></select></div></label>
+        <div class="two">
+          <label class="f"><small data-t="fAdults">Взрослые</small><div class="fld"><span data-ic="user"></span><select id="tAd"></select></div></label>
+          <label class="f"><small data-t="fKids">Дети</small><div class="fld"><span data-ic="user"></span><select id="tCh"></select></div></label>
+        </div>
+        <div class="ages" id="ages"></div>
+        <p class="hint" id="ageHint" data-t="fAgeHint" hidden>Впишите полное количество лет ребенка на момент окончания поездки</p>
+        <label class="f"><small data-t="fBay">Бухта</small><div class="fld"><span data-ic="sliders"></span><select id="tBay"></select></div></label>
+        <div class="bts"><a class="btn grad" id="waT" data-t="btnWA" target="_blank" rel="noopener" href="#">Отправить в WhatsApp</a><a class="btn alt" id="tgT" data-t="btnTG" target="_blank" rel="noopener" href="#">Отправить в Telegram</a></div>
+      </div>
+
+      <div class="grp" id="gE" hidden>
+        <label class="f"><small data-t="fExc">Экскурсия</small><div class="fld"><span data-ic="pin"></span><select id="eName"></select></div></label>
+        <button type="button" class="xmore" id="eMore" hidden data-t="excMore">Подробнее об экскурсии</button>
+        <label class="f"><small data-t="fVar">Вариант</small><div class="fld"><span data-ic="sliders"></span><select id="eOpt"></select></div></label>
+        <div class="f"><small data-t="fExcDate">Дата экскурсии</small><div class="fld cal" id="cE"><span data-ic="cal"></span><button type="button" class="val emp">Выберите дату</button><div class="pop" hidden></div></div></div>
+        <label class="f"><small id="eNLabel">Количество человек</small><div class="fld"><span data-ic="user"></span><select id="eN"></select></div></label>
+        <div class="total" id="eTot" aria-live="polite"></div>
+        <p class="note" id="eNote">Условия для детей зависят от экскурсии. Уточняйте у гида заранее.</p>
+        <a class="btn grad" id="waE" data-t="bookBtn" target="_blank" rel="noopener" href="#">Забронировать</a>
+      </div>
+
+    </form>
+  </div></section>
+
+  <section class="sec" id="ekskursii"><div class="wrap">
+    <h2 data-t="excTitle">Популярные экскурсии</h2>
+    <p class="lead" data-t="excLead">Наши рекомендации вам</p>
+    <div class="mas" id="mas"></div>
+    <button type="button" class="btn alt allx" id="allExc" data-t="allExcBtn">Описание всех экскурсий</button>
+  </div></section>
+
+  <section class="why" id="pochemu"><div class="wrap">
+    <h2 data-t="whyTitle">Почему отдых на Хайнане лучше забронировать у нас</h2>
+    <div class="wg">
+      <div class="wc glass"><i class="ico" data-ic="heal"></i><h3 data-t="whyHealT">Лечение с результатом</h3><p data-t="whyHealP">Прямые контакты с клиниками и подбор врача, который специализируется именно на вашей проблеме.</p><a class="bt grad" href="#" data-modal="heal" data-t="whyHealB">Узнать больше</a></div>
+      <div class="wc glass"><i class="ico" data-ic="guide"></i><h3 data-t="whyGuideT">Свой гид на острове</h3><p data-t="whyGuideP">Экскурсии проводит гид нашего агентства, а не случайный подрядчик.</p></div>
+      <div class="wc glass"><i class="ico" data-ic="lantern"></i><h3 data-t="whyChinaT">Только Китай</h3><p data-t="whyChinaP">Наша специализация — Китай. Подписывайтесь на наш Telegram-канал.</p><a class="bt grad" data-ch data-t="whyChinaB" href="#" target="_blank" rel="noopener">Подписаться</a></div>
+      <div class="wc glass"><i class="ico" data-ic="buoy"></i><h3 data-t="whySupT">Поддержка 24/7</h3><p data-t="whySupP">Мы на связи в любое время дня и ночи, без выходных и праздников.</p></div>
+    </div>
+    <div class="safe glass" id="bezopasno">
+      <h2 data-t="safeTitle">«8 дорог неба» — это безопасно</h2>
+      <ul>
+        <li>ИП «8 ДОРОГ НЕБА»</li>
+        <li>БИН: 851025301023</li>
+        <li>Уведомление о начале осуществления турагентской деятельности № KZ12UWG00017662</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec" id="komanda"><div class="wrap">
+    <h2 data-t="teamTitle">Мы и наша команда онлайн</h2>
+    <p class="lead" data-t="teamLead">Поможем выбрать и забронировать тур, ответим на вопросы и поддержим на острове.</p>
+    <div class="people">
+      <div class="person glass"><i class="grad">Р</i><b>Галимуллин Рамиль</b><span>Руководитель</span></div>
+      <div class="person glass"><i class="grad">А</i><b>Артем</b><span>Гид на Хайнане</span></div>
+    </div>
+  </div></section>
+
+  <section class="rv" id="otzyvy" hidden><div class="wrap">
+    <h2 data-t="rvTitle">Ваши отзывы</h2>
+    <p class="lead" data-t="rvLead">Что говорят наши туристы</p>
+    <div class="rvt" id="rvT"></div>
+    <div class="dots" id="rvD"></div>
+  </div></section>
+</main>
+<div class="ft" id="ftbar"><div class="wrap">
+  <h4 data-t="ftUseful">Полезное</h4>
+  <ul>
+    <li><a href="#poisk" data-tab="tour" data-t="ftTour">Подбор тура</a></li>
+    <li><a href="#" data-modal="combo" data-t="comboBanner">Комбинированные туры</a></li>
+    <li><a href="#" data-modal="heal" id="ftHeal">Лечение на Хайнане</a></li>
+    <li><a href="#" data-modal="bays" data-t="cardBays">Какую бухту выбрать?</a></li>
+    <li><a href="#" data-modal="apps" data-t="cardApps">Приложения для Китая</a></li>
+    <li><a href="#" data-modal="info" data-t="cardInfo">Информация по стране — Китай</a></li>
+  </ul>
+  <h4 data-t="ftExc">Экскурсии</h4>
+  <ul>
+    <li><a href="#poisk" data-tab="exc" data-t="ftPick">Выбрать экскурсию</a></li>
+  </ul>
+  <p class="sub" id="ftSub" data-t="ftPopular">Популярные экскурсии</p>
+  <ul id="ftPop"></ul>
+  <div id="ftSoc" hidden><h4 class="hs" data-t="ftSocial">Мы в соцсетях</h4><div class="soc" id="ftSocRow"></div></div>
+  <div id="ftAd" hidden><h4 class="hs" data-t="ftAddr">Наш адрес</h4><div class="adw" id="ftAdw"><p class="addr" id="ftAdr"></p><div class="gis" id="ftGis" hidden></div></div></div>
+</div></div>
+
+<div class="dock">
+  <div class="dr">
+    <a class="send" href="#poisk"><span data-t="dockSend">Отправьте заявку</span><i data-bare="suit" data-w="26" data-m="#2F7D68"></i></a>
+    <a class="ms wa" aria-label="WhatsApp" data-wa href="#" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Z"/><path d="M16.600 14.300c-.2-.1-1.400-.7-1.600-.8s-.4-.1-.5.100l-.7.900c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.7-1.700c-.2-.4-.4-.4-.5-.4h-.4a.8.800 0 0 0-.6.300 2.500 2.500 0 0 0-.8 1.900c0 1.100.8 2.200.9 2.300s1.600 2.500 4 3.500c1.500.6 2.100.7 2.800.6.4-.1 1.400-.6 1.600-1.100s.2-1 .1-1.100-.2-.2-.4-.3Z"/></svg></a>
+    <a class="ms tg" aria-label="Telegram" data-tg href="#" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M21.500 3.500 2.800 10.700c-.9.400-.9 1.200-.2 1.400l4.700 1.500 1.800 5.600c.2.600.4.800.9.800.4 0 .6-.2.900-.5l2.200-2.100 4.600 3.400c.8.500 1.500.2 1.700-.8L22.700 5c.3-1.200-.5-1.800-1.200-1.500ZM8.700 13.200l9.500-6c.4-.3.8-.1.5.2l-7.800 7.100-.3 3.300-1.900-4.600Z"/></svg></a>
+    <a class="ms mx" aria-label="Max" data-max href="#" target="_blank" rel="noopener" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.800 13.500L3 21l4.700-1.200A9 9 0 1 0 12 3Z"/></svg></a>
+  </div>
+  <span class="legal">ИП «8 ДОРОГ НЕБА», БИН 851025301023</span>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mbox glass" role="dialog" aria-modal="true"><button class="mx" id="mclose" aria-label="Закрыть">×</button><div id="mbody"></div></div></div>
+
+<script>
+var CONFIG,TOURS,CITY,BAYS,BAYTXT,EXC,POP,C,T,APPS,INFO,COMBO;
+var GRADS=['linear-gradient(180deg,#9FD5EE 0%,#CFEAF3 40%,#3AA9B8 41%,#1F7F93 100%)','linear-gradient(180deg,#BFE6F2 0%,#53BFD0 45%,#E9D8A8 46%,#D9BF7E 100%)','linear-gradient(160deg,#9DCF8A,#3F8A57 60%,#24593F)','linear-gradient(180deg,#F6C07A 0%,#E98F6A 40%,#5B7FA3 41%,#2F4F77 100%)','linear-gradient(180deg,#8FD3E8,#2A9DB5 55%,#1B6F86)','linear-gradient(170deg,#7FC59B,#2F8B64 55%,#1C5A47)'];
+var SIZES=['w','t','s','s','s','s'];
+function tx(k,d){var v=T&&T[k];return (v!=null&&v!=='')?v:d}
+function short(x){var v=String(x.s||'').trim();return v||String(x.n||'').replace(/\s*[(（].*$/,'').trim()||x.n}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function paras(s){return String(s||'').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')}
+var OKT={P:1,BR:1,STRONG:1,B:1,EM:1,I:1,U:1,S:1,H2:1,H3:1,H4:1,UL:1,OL:1,LI:1,A:1,IMG:1,TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1,BLOCKQUOTE:1,HR:1,SPAN:1,DIV:1};
+function cleanStyle(v){var o=[];String(v).split(';').forEach(function(x){var i=x.indexOf(':');if(i<0)return;var k=x.slice(0,i).trim().toLowerCase(),val=x.slice(i+1).trim().toLowerCase(),m;if(k==='font-size'&&(m=/^(\d{1,2}(?:\.\d)?)px$/.exec(val))&&+m[1]>=8&&+m[1]<=72)o.push('font-size:'+m[1]+'px');if(k==='text-align'&&/^(left|center|right|justify)$/.test(val))o.push('text-align:'+val)});return o.join(';')}
+function cleanHTML(h){var d=new DOMParser().parseFromString('<body>'+h,'text/html');(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return}
+  if(!OKT[c.tagName]){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|NOSCRIPT|TEMPLATE|FORM|TEXTAREA|SELECT|BUTTON)$/.test(c.tagName)){c.remove();return}walk(c);while(c.firstChild)n.insertBefore(c.firstChild,c);c.remove();return}
+  [].slice.call(c.attributes).forEach(function(a){var nm=a.name,v=a.value,t=c.tagName,u=v.replace(/[\u0000-\u0020]/g,''),ok=false;
+    if(t==='A'&&nm==='href')ok=/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(u);else if(t==='IMG'&&nm==='src')ok=/^(https:|\/(?!\/))/i.test(u);else if(t==='IMG'&&nm==='alt')ok=true;
+    else if((t==='TD'||t==='TH')&&(nm==='colspan'||nm==='rowspan'))ok=/^\d{1,2}$/.test(v);
+    else if(nm==='style'){var st=cleanStyle(v);if(st){c.setAttribute('style',st);return}}
+    if(!ok)c.removeAttribute(nm)});
+  if(c.tagName==='A'){c.setAttribute('target','_blank');c.setAttribute('rel','noopener noreferrer')}
+  walk(c)})})(d.body);return d.body.innerHTML}
+function rich(s){s=String(s||'');if(!s.trim())return '';if(!/<[a-z!\/]/i.test(s))return paras(s);var h=cleanHTML(s);var tmp=document.createElement('div');tmp.innerHTML=h;return (tmp.textContent.trim()===''&&!tmp.querySelector('img,table,hr'))?'':h}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function okDay(c,d){var s=iso(d);return (c.extra||[]).indexOf(s)>=0||((c.d||[]).indexOf(d.getDay())>=0&&(c.blocked||[]).indexOf(s)<0)}
+function apply(c){
+  C=c;T=c.texts||{};CONFIG=c.contacts||{};
+  TOURS=(c.tours||[]).filter(Boolean);
+  CITY=(c.cities||[]).filter(function(x){return x.active!==false}).map(function(x){return {n:x.n,req:x.mode==='request',d:x.days||[],nt:x.nights||[],extra:x.extra||[],blocked:x.blocked||[]}});
+  var bs=(c.bays||[]).filter(function(b){return b.active!==false});
+  APPS=(c.apps||[]).filter(function(b){return b.active!==false});INFO=(c.info||[]).filter(function(b){return b.active!==false});COMBO=(c.combo||[]).filter(function(b){return b.active!==false});
+  BAYS=bs.map(function(b){return b.n});BAYTXT={};bs.forEach(function(b){if(b.text)BAYTXT[b.n]=b.text});
+  EXC=(c.excursions||[]).filter(function(e){return e.active!==false}).map(function(e){return {n:e.n,s:e.short||'',pop:!!e.pop,desc:e.desc||'',photos:(e.photos||[]).filter(Boolean),cover:e.cover||'',focus:e.focus||{},cm:e.childCm||100,note:e.childNote||'',v:(e.variants||[]).map(function(v){return [v.n,+v.price||0,/обзорная/i.test(e.n)&&+v.price?2:v.perBoat?1:0]})}}).filter(function(e){return e.v.length});
+  POP=[];EXC.forEach(function(e,i){if(e.pop)POP.push([i,SIZES[POP.length]||'s',GRADS[POP.length%GRADS.length]])});
+}
+var G={
+  diamond:'<path d="M16.5 16.5h15l5 6.5L24 36 11.5 23z" fill="none" stroke="{m}" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 23h25M20 16.5 17.5 23 24 36l6.5-13-2.5-6.5M24 16.5V23" fill="none" stroke="{m}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  heal:'<path d="M20 13h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="{m}"/><circle cx="35" cy="14" r="4" fill="{g}"/>',
+  palm:'<circle cx="31" cy="30" r="6" fill="{g}"/><path d="M22 37C22 31 23 25 26 19" stroke="{m}" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M26 19C21 14 15 15 12 19 17 17.5 21 17.5 26 19Z" fill="{m}"/><path d="M26 19C31 14 37 15 40 19 35 17.5 31 17.5 26 19Z" fill="{m}"/><path d="M26 19C24 14 27 10 32 9 30 13 29 16 26 19Z" fill="{m}"/><path d="M26 19C21 15 19 12 14 11 19 15 22 16 26 19Z" fill="{m}" opacity=".85"/><path d="M11 38Q16 34.5 21 38T31 38T37 38" stroke="{m}" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+  pagoda:'<path d="M24 9v5" stroke="{g}" stroke-width="2" stroke-linecap="round"/><path d="M14 23Q22 22 24 14Q26 22 34 23Q29 24.5 24 24.5Q19 24.5 14 23Z" fill="{m}"/><rect x="19" y="24.5" width="10" height="4" fill="{g}"/><path d="M10 34Q20 33 24 26Q28 33 38 34Q31 36 24 36Q17 36 10 34Z" fill="{m}"/><path d="M15 39h18" stroke="{m}" stroke-width="2.4" stroke-linecap="round"/>',
+  guide:'<circle cx="21" cy="17" r="4" fill="{m}"/><path d="M13 38V32q0-6 8-6t8 6v6Z" fill="{m}"/><path d="M28 29L33 19" stroke="{m}" stroke-width="2.6" stroke-linecap="round"/><path d="M33 19V10" stroke="{m}" stroke-width="2.2" stroke-linecap="round"/><path d="M33 10l6 2.5-6 2.5Z" fill="{g}"/>',
+  bay:'<path d="M13 28a11 11 0 0 1 22 0Z" fill="{g}"/><path d="M9 31Q14 27.5 19 31T29 31T39 31" stroke="{m}" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M11 36Q16 32.5 21 36T31 36T37 36" stroke="{m}" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>',
+  lantern:'<rect x="18" y="9" width="12" height="3.5" rx="1.5" fill="{g}"/><ellipse cx="24" cy="23.5" rx="10.5" ry="10" fill="{m}"/><ellipse cx="24" cy="23.5" rx="4.5" ry="10" fill="none" stroke="{g}" stroke-width="1.8"/><rect x="19" y="33" width="10" height="3" rx="1.5" fill="{g}"/><path d="M24 36V40" stroke="{g}" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="41" r="1.6" fill="{g}"/>',
+  buoy:'<circle cx="24" cy="24" r="9" fill="none" stroke="{m}" stroke-width="6"/><circle cx="24" cy="24" r="9" fill="none" stroke="{g}" stroke-width="6" stroke-dasharray="7.07 7.07" transform="rotate(-22.5 24 24)"/>',
+  team:'<path d="M8 37q0-8 7-8 3 0 5 2v6Z" fill="{g}"/><path d="M40 37q0-8-7-8-3 0-5 2v6Z" fill="{g}"/><circle cx="15" cy="23" r="3.5" fill="{g}"/><circle cx="33" cy="23" r="3.5" fill="{g}"/><path d="M15 38q0-12 9-12t9 12Z" fill="{m}"/><circle cx="24" cy="18" r="4.5" fill="{m}"/>',
+  stamp:'<rect x="21" y="9" width="6" height="8" rx="2" fill="{m}"/><rect x="15" y="17" width="18" height="4.5" rx="1.5" fill="{g}"/><rect x="13" y="25" width="22" height="13" rx="2" fill="none" stroke="{m}" stroke-width="2.6"/><path d="M19 31.5l3.5 3.5 6.5-7" stroke="{g}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  chat:'<path d="M12 12h24a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H23l-7 6v-6h-4a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z" fill="{m}"/><circle cx="17.5" cy="22" r="2" fill="{g}"/><circle cx="24" cy="22" r="2" fill="{g}"/><circle cx="30.5" cy="22" r="2" fill="{g}"/>',
+  pay:'<path d="M12 11h24a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H23l-7 6v-6h-4a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" fill="{m}"/><path d="M20 28V15.5h6a4.2 4.2 0 0 1 0 8.4H20M17.5 26h8.5" stroke="{g}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  call:'<path d="M15 16C15 27 20 32 31 32" stroke="{m}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="15" cy="16" r="4.5" fill="{g}"/><circle cx="32" cy="32" r="4.5" fill="{g}"/><path d="M27 12.5a10 10 0 0 1 8.5 8.5M27 18a5 5 0 0 1 3 3" stroke="{g}" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+  coin:'<circle cx="24" cy="24" r="12" fill="{g}"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="{m}" stroke-width="2"/><path d="M21.5 29.5V18.5h4.3a3 3 0 0 1 0 6h-4.3M19.5 27h6.5" stroke="{m}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  phone:'<rect x="14" y="6" width="20" height="36" rx="5" fill="{m}"/><rect x="17.5" y="11" width="13" height="22" rx="2" fill="{g}" opacity=".3"/><circle cx="21.5" cy="17" r="2.3" fill="{g}"/><circle cx="27" cy="17" r="2.3" fill="{g}"/><circle cx="21.5" cy="23.5" r="2.3" fill="{g}"/><circle cx="27" cy="23.5" r="2.3" fill="{g}"/><rect x="21" y="36" width="6" height="2" rx="1" fill="{g}"/>',
+  globe:'<circle cx="24" cy="25" r="13" fill="none" stroke="{m}" stroke-width="2.8"/><ellipse cx="24" cy="25" rx="5.5" ry="13" fill="none" stroke="{m}" stroke-width="2.3"/><path d="M11 25h26M13 18h22M13 32h22" stroke="{m}" stroke-width="2.1" stroke-linecap="round"/><circle cx="36" cy="12" r="4" fill="{g}"/>',
+  suit:'<path d="M19 16V10.5A1.5 1.5 0 0 1 20.5 9h7a1.5 1.5 0 0 1 1.5 1.5V16" fill="none" stroke="{m}" stroke-width="2.6" stroke-linecap="round"/><rect x="11" y="16" width="26" height="21" rx="4.5" fill="{m}"/><path d="M18.500 21v11M29.500 21v11" stroke="{g}" stroke-width="2.8" stroke-linecap="round"/><circle cx="17" cy="41" r="2.4" fill="{m}"/><circle cx="31" cy="41" r="2.4" fill="{m}"/>',
+  send:'<path d="M6 22L42 7 32 41 22 29Z" fill="{m}"/><path d="M22 29L42 7" stroke="{g}" stroke-width="2.6" stroke-linecap="round"/><path d="M22 29v11l6-7Z" fill="{g}"/>'
+};
+function ic(k,o){
+  o=o||{};
+  var inner=(G[k]||'').split('{m}').join('currentColor').split('{g}').join('#E3AE22');
+  var ring=o.bare?'':'<circle cx="24" cy="24" r="21.5" fill="'+(o.f||'none')+'" stroke="'+(o.r||'url(#gi)')+'" stroke-width="2.4"/>';
+  var z=o.w||'100%';
+  return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 48 48" style="color:'+(o.m||'var(--ic)')+'" aria-hidden="true">'+ring+inner+'</svg>';
+}
+var S={
+  plane:'<path d="M3 13l18-7-5 14-4-5-4 3z"/><path d="M12 15l9-9" stroke="#E3AE22"/>',
+  pin:'<path d="M12 21.5C7.5 16 5.5 12.8 5.5 9.5a6.5 6.5 0 0 1 13 0c0 3.3-2 6.5-6.5 12Z"/><circle cx="12" cy="9.5" r="2.3" fill="#E3AE22" stroke="none"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="4.5"/><path d="M8.5 3v4M15.5 3v4M3.5 10.5h17"/><circle cx="12" cy="15.5" r="1.9" fill="#E3AE22" stroke="none"/>',
+  clock:'<circle cx="12" cy="12" r="8.8"/><path d="M12 7.5V12l3.2 2" stroke="#E3AE22" stroke-width="2.4"/>',
+  user:'<circle cx="12" cy="8.5" r="3.8" fill="#E3AE22"/><path d="M4.5 20.5c.8-4.3 4-6 7.5-6s6.7 1.7 7.500 6"/>',
+  sliders:'<path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2.3" fill="#E3AE22"/><circle cx="12" cy="15" r="2.3" fill="#E3AE22"/><circle cx="19" cy="8" r="2.3" fill="#E3AE22"/>'
+};
+var SI={
+  youtube:'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.200 9.400v5.200l4.400-2.600z" fill="currentColor"/>',
+  vkvideo:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M10 8.600v6.800l5.400-3.400z" fill="currentColor"/>',
+  vk:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M7.500 9l2.800 6.200L12 11.600l1.700 3.600L16.500 9"/>',
+  tiktok:'<path d="M13.500 4v10.200a3.200 3.200 0 1 1-3.200-3.200"/><path d="M13.500 4c.4 2.300 1.900 3.800 4.300 4"/>',
+  instagram:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/>',
+  dzen:'<path d="M12 3.500c0 4.700 3.800 8.500 8.500 8.500-4.700 0-8.500 3.800-8.500 8.500 0-4.700-3.800-8.500-8.500-8.500C8.200 12 12 8.200 12 3.500z"/>',
+  rutube:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M9 16.500V8h4a2.500 2.500 0 0 1 0 5H9m4 0l2.500 3.500"/>',
+  telegram:'<path d="M20.500 4L3.500 10.800l5.200 1.800 1.800 5.400 3-3.400 4.200 3.400z"/><path d="M8.700 12.600L20.500 4"/>',
+  whatsapp:'<path d="M4 20l1.200-4.100A8 8 0 1 1 8.200 18.900z"/><path d="M9.300 9.300c.3 2.600 2.600 4.700 5.300 5.300l1-1.200-1.800-.9-.8.800c-1-.4-1.800-1.200-2.200-2.200l.8-.8-.9-1.800z" fill="currentColor" stroke="none"/>',
+  pin:'<path d="M12 21c-4.500-5-6.500-8-6.500-11a6.500 6.500 0 0 1 13 0c0 3-2 6-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>'
+};
+function init(){
+  var $=function(s){return document.querySelector(s)},all=function(s){return document.querySelectorAll(s)};
+  function wa(t,n){return 'https://wa.me/'+(n||CONFIG.whatsapp)+(t?'?text='+encodeURIComponent(t):'')}
+  function tg(t){return 'https://t.me/'+CONFIG.telegram+(t?'?text='+encodeURIComponent(t):'')}
+  all('[data-t]').forEach(function(e){var v=T[e.dataset.t];if(v!=null&&v!=='')e.textContent=v});
+  var h1=$('[data-t="heroTitle"]');if(h1){var ht=h1.textContent.trim(),ci=ht.indexOf(':');if(ci>0&&ci<ht.length-1){var rest=ht.slice(ci+1).trim(),li=rest.lastIndexOf(',');h1.innerHTML='<span class="h1a">'+esc(ht.slice(0,ci+1))+'</span>'+(li>0?'<span class="h1b">'+esc(rest.slice(0,li+1))+'</span><span class="h1b">'+esc(rest.slice(li+1).trim())+'</span>':'<span class="h1b">'+esc(rest)+'</span>')}}
+  var hb=$('.banner b');hb.textContent=hb.textContent.replace(/^([^.]+\.)\s+/,'$1\n');
+  var hl=$('#ftHeal'),ht=(C.heal||{}).title;if(hl&&ht)hl.textContent=ht;
+  var L=C.legal||{};
+  var li=[];if(L.ip)li.push('ИП «'+esc(L.ip)+'»');if(L.bin)li.push('БИН: '+esc(L.bin));if(L.notice)li.push('Уведомление о начале осуществления турагентской деятельности № '+esc(L.notice));
+  $('.safe ul').innerHTML=li.map(function(x){return '<li>'+x+'</li>'}).join('');
+  $('.legal').textContent=[L.ip?'ИП «'+L.ip+'»':'',L.bin?'БИН '+L.bin:''].filter(Boolean).join(', ');
+  $('.people').innerHTML=(C.team||[]).map(function(m){return '<div class="person glass">'+(m.photo?'<img class="pimg" src="'+esc(m.photo)+'" alt="">':'<i class="grad">'+esc((m.name||'?').trim().charAt(0))+'</i>')+'<b>'+esc(m.name)+'</b><span>'+esc(m.role)+'</span></div>'}).join('');
+  all('.ico[data-ic]').forEach(function(e){var d=e.dataset;e.innerHTML=ic(d.ic,{m:d.m,f:d.f,r:d.r})});
+  all('[data-bare]').forEach(function(e){var d=e.dataset;e.innerHTML=ic(d.bare,{bare:1,w:+d.w||36,m:d.m})});
+  all('span[data-ic]').forEach(function(e){e.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(S[e.dataset.ic]||'')+'</svg>'});
+  all('[data-wa]').forEach(function(e){e.href=wa()});
+  all('[data-tg]').forEach(function(e){e.href=tg()});
+  all('[data-ch]').forEach(function(e){e.href='https://t.me/'+CONFIG.channel});
+  if(CONFIG.max){var m=$('[data-max]');m.href=CONFIG.max;m.hidden=false}
+
+  /* menu */
+  var b=$('#burger'),mn=$('#menu');
+  function tog(o){mn.hidden=!o;b.setAttribute('aria-expanded',o)}
+  b.onclick=function(){tog(mn.hidden)};
+  mn.onclick=function(e){if(e.target===mn||e.target.tagName==='A')tog(false)};
+
+  /* helpers */
+  function fill(sel,arr,ph){sel.innerHTML=(ph?'<option value="" disabled selected>'+ph+'</option>':'')+arr.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+  function seq(a,z){var r=[];for(var i=a;i<=z;i++)r.push(i);return r}
+  function val(sel){return sel.value||'не выбрано'}
+
+  /* calendar */
+  var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  function cal(root){
+    var t=new Date();t.setHours(0,0,0,0);var y=t.getFullYear(),m=t.getMonth(),sel=null,allow=null;
+    var btn=root.querySelector('.val'),pop=root.querySelector('.pop');
+    root.api={set:function(days,req,wait){
+      allow=days||null;sel=null;pop.hidden=true;
+      if(req)root.dataset.v='по запросу';else delete root.dataset.v;
+      btn.disabled=!!(req||wait);
+      btn.textContent=req?tx('dateReq','По запросу'):(wait?tx('dateWait','Сначала выберите город'):tx('dateEmpty','Выберите дату'));
+      btn.classList.toggle('emp',!req);link();
+    }};
+    function draw(){
+      var off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+      var past=(y===t.getFullYear()&&m<=t.getMonth());
+      var h='<div class="ch"><button type="button" data-s="-1"'+(past?' disabled':'')+'>‹</button><b>'+MN[m]+' '+y+'</b><button type="button" data-s="1">›</button></div><div class="cg">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(function(d){return '<i>'+d+'</i>'}).join('');
+      for(var i=0;i<off;i++)h+='<span></span>';
+      for(var d=1;d<=n;d++){var dt=new Date(y,m,d),bad=dt<t||(allow&&!okDay(allow,dt)),cl=(sel&&+sel===+dt)?'on':(allow&&!bad?'ok':'');h+='<button type="button" data-d="'+d+'"'+(bad?' disabled':'')+(cl?' class="'+cl+'"':'')+'>'+d+'</button>'}
+      pop.innerHTML=h+'</div>';
+    }
+    btn.onclick=function(e){e.stopPropagation();var o=pop.hidden;all('.pop').forEach(function(p){p.hidden=true});pop.hidden=!o;if(o)draw()};
+    pop.onclick=function(e){
+      e.stopPropagation();var x=e.target.closest('button');if(!x)return;
+      if(x.dataset.s){m+=+x.dataset.s;if(m>11){m=0;y++}if(m<0){m=11;y--}draw();return}
+      sel=new Date(y,m,+x.dataset.d);
+      root.dataset.v=('0'+sel.getDate()).slice(-2)+'.'+('0'+(sel.getMonth()+1)).slice(-2)+'.'+sel.getFullYear();
+      btn.textContent=root.dataset.v;btn.classList.remove('emp');pop.hidden=true;link();
+    };
+  }
+  document.addEventListener('click',function(){all('.pop').forEach(function(p){p.hidden=true})});
+  cal($('#cT'));cal($('#cE'));$('#cT').api.set(null,0,1);
+
+  /* tours */
+  fill($('#tTour'),TOURS,tx('phSelect','Выберите'));fill($('#tCity'),CITY.map(function(c){return c.n}),tx('phSelect','Выберите'));
+  fill($('#tNights'),[],tx('phCityFirst','Сначала выберите город'));$('#tNights').disabled=true;
+  fill($('#tAd'),seq(1,9));$('#tAd').value=2;fill($('#tCh'),seq(0,6));
+  fill($('#tBay'),BAYS.concat(['Нужен совет']),tx('phSelect','Выберите'));
+  $('#tCity').onchange=function(){
+    var c=CITY[this.selectedIndex-1],s=$('#tNights');s.disabled=false;
+    if(c.req){fill(s,['по запросу']);s.value='по запросу'}else fill(s,c.nt,tx('phSelect','Выберите'));
+    $('#cT').api.set(c.req?null:c,c.req);
+  };
+  $('#tCh').onchange=function(){
+    var k=+this.value,h='';for(var i=1;i<=k;i++)h+='<div class="fld"><span data-ic="user"></span><input placeholder="Возраст ребёнка '+(k>1?i:'')+'" inputmode="numeric" data-age></div>';
+    $('#ages').innerHTML=h;$('#ageHint').hidden=!k;
+    all('#ages span[data-ic]').forEach(function(e){e.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+S.user+'</svg>'});link();
+  };
+
+  /* excursions picker with live total */
+  var PER=['',' за лодку',' за машину'];
+  function price(v){return v[1]===0?'бесплатно':v[1]+' ¥'+(v[2]?PER[v[2]]:'')}
+  function optText(v){return v[1]===0?v[0]:v[0]+' — '+price(v)}
+  fill($('#eName'),EXC.map(function(x){return x.n}),tx('phExc','Выберите экскурсию'));
+  fill($('#eOpt'),[],tx('phExcFirst','Сначала выберите экскурсию'));$('#eOpt').disabled=true;
+  fill($('#eN'),seq(1,15));
+  function variants(){
+    var i=$('#eName').selectedIndex-1,s=$('#eOpt');if(i<0)return;
+    s.disabled=false;s.innerHTML=EXC[i].v.map(function(v){return '<option>'+esc(optText(v))+'</option>'}).join('');
+  }
+  function sum(){
+    var i=$('#eName').selectedIndex-1;
+    if(i<0)return {html:'Выберите экскурсию, и мы посчитаем стоимость',text:'не рассчитано',name:'не выбрана',opt:'не выбран'};
+    var v=EXC[i].v[$('#eOpt').selectedIndex],n=+$('#eN').value,t;
+    if(v[1]===0)t='бесплатно';else if(v[2])t=v[1]+' ¥'+PER[v[2]];else t=n+' × '+v[1]+' ¥ = '+(n*v[1])+' ¥';
+    return {html:'Итого: <b>'+t+'</b><small>'+esc(T.payNote)+'</small>',text:t,name:EXC[i].n,opt:optText(v)};
+  }
+  $('#eName').onchange=function(){variants();link()};
+
+  /* tabs */
+  function tab(k){
+    all('.seg button').forEach(function(x){x.classList.toggle('on',x.dataset.k===k)});
+    $('#gT').hidden=k!=='tour';$('#gE').hidden=k!=='exc';
+  }
+  all('.seg button').forEach(function(x){x.onclick=function(){tab(x.dataset.k)}});
+  all('[data-tab]').forEach(function(x){x.addEventListener('click',function(){tab(x.dataset.tab)})});
+
+  /* messages */
+  function link(){$('#eMore').hidden=$('#eName').selectedIndex<1;
+    var ages=[].map.call(all('[data-age]'),function(e){return e.value.trim()||'?'}).join(', ');
+    var t='Здравствуйте! Хочу подобрать тур.\nТур: '+val($('#tTour'))+'\nГород вылета: '+val($('#tCity'))+'\nДата вылета: '+($('#cT').dataset.v||'не выбрано')
+      +'\nНочей: '+val($('#tNights'))+'\nВзрослых: '+$('#tAd').value+'\nДетей: '+$('#tCh').value+($('#tCh').value>0?' (возраст: '+ages+')':'')+'\nБухта: '+val($('#tBay'));
+    $('#waT').href=wa(t);$('#tgT').href=tg(t);
+    var s=sum();$('#eTot').innerHTML=s.html;var xe=EXC[$('#eName').selectedIndex-1];$('#eNLabel').textContent=tx('fPeople','Количество человек (дети до {cm} см не считаются)').replace(/\s*\([^()]*\{cm\}[^()]*\)/,function(m){return xe&&!/рафтинг/i.test(xe.n)?m.replace('{cm}',xe.cm):''});$('#eNote').textContent=(xe&&xe.note)?xe.note:(T.excNote||'');
+    var e='Здравствуйте! Хочу забронировать экскурсию.\nЭкскурсия: '+s.name+'\nВариант: '+s.opt+'\nДата: '+($('#cE').dataset.v||'не выбрано')+'\nКоличество человек: '+$('#eN').value+'\nИтого: '+s.text;
+    $('#waE').href=wa(e,CONFIG.waExc);
+  }
+  $('#f').addEventListener('input',link);$('#f').addEventListener('change',link);link();
+
+  /* modal */
+  var md=$('#modal'),mb=$('#mbody');
+  function open(html){mb.innerHTML=html;md.hidden=false;document.body.style.overflow='hidden';$('.mbox').scrollTop=0}
+  function close(){md.hidden=true;document.body.style.overflow=''}
+  var vwEl=null;
+  function viewer(list,start){
+    if(vwEl)vwEl.remove();
+    var v=document.createElement('div');v.className='vw';
+    v.innerHTML='<div class="vws">'+list.map(function(u){return '<div class="vwp"><img alt="" src="'+esc(u)+'"></div>'}).join('')+'</div><div class="vwc"></div><button type="button" class="vwx" aria-label="Закрыть">×</button>';
+    document.body.appendChild(v);vwEl=v;
+    var sc=v.querySelector('.vws'),cn=v.querySelector('.vwc');
+    function upd(){var i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));cn.textContent=list.length>1?(i+1)+' / '+list.length:''}
+    sc.addEventListener('scroll',upd);sc.style.scrollBehavior='auto';sc.scrollLeft=start*sc.clientWidth;upd();
+    function done(fromPop){v.remove();vwEl=null;window.removeEventListener('popstate',pop);if(!fromPop&&history.state&&history.state.vw)history.back()}
+    function pop(){done(true)}
+    try{history.pushState({vw:1},'')}catch(e){}
+    window.addEventListener('popstate',pop);
+    v.querySelector('.vwx').onclick=function(){done(false)};
+  }
+  $('#mclose').onclick=close;md.onclick=function(e){if(e.target===md)close()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(vwEl){vwEl.querySelector('.vwx').click();return}close()}});
+  function fpos(x,u){var f=x.focus&&x.focus[u];return f?f[0]+'% '+f[1]+'%':'center'}
+  function car(x,g){if(!x.photos.length)return '';var ph=x.photos.length?x.photos.map(function(u,i){return '<div class="sl" data-i="'+i+'" style="background-image:url(\''+esc(u)+'\');background-position:'+fpos(x,u)+'"></div>'}):[0,1,2].map(function(i){return '<div class="sl" style="background:'+g+'">Фото '+(i+1)+'</div>'});return '<div class="car">'+ph.join('')+'</div>'}
+  function acc(title,list){
+    open('<h3>'+esc(title)+'</h3>'+(list.length?list.map(function(x){return '<div class="by"><button type="button" class="bh" aria-expanded="false"><span>'+esc(x[0])+'</span><i></i></button><div class="bb" hidden><div class="rich">'+(rich(x[1])||'<p>'+esc(tx('bayEmpty','Описание скоро появится.'))+'</p>')+'</div></div></div>'}).join(''):'<p>'+esc(tx('bayEmpty','Описание скоро появится.'))+'</p>'));
+    all('#mbody .bh').forEach(function(b){b.onclick=function(){var was=b.getAttribute('aria-expanded')==='true';
+      all('#mbody .bh').forEach(function(x){x.setAttribute('aria-expanded','false');x.nextSibling.hidden=true;x.parentNode.classList.remove('on')});
+      if(!was){b.setAttribute('aria-expanded','true');b.nextSibling.hidden=false;b.parentNode.classList.add('on');setTimeout(function(){try{b.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},30)}}});
+  }
+  all('[data-modal]').forEach(function(a){a.onclick=function(e){
+    e.preventDefault();
+    if(a.dataset.modal==='heal'){
+      var hm='Здравствуйте! Нужна консультация по лечению на Хайнане.';
+      open('<h3>'+esc((C.heal||{}).title||'Лечение на Хайнане')+'</h3>'+'<div class="rich">'+(rich((C.heal||{}).text)||'<p>'+esc(tx('healEmpty','Информация скоро появится.'))+'</p>')+'</div>'
+        +'<a class="btn grad" href="'+wa(hm,CONFIG.waHeal)+'" target="_blank" rel="noopener">'+esc(tx('healWA','Получить консультацию в WhatsApp'))+'</a>'
+        +'<a class="btn alt" href="'+tg(hm)+'" target="_blank" rel="noopener">'+esc(tx('healTG','Получить консультацию в Telegram'))+'</a>');
+    }else if(a.dataset.modal==='combo'){
+      var cm=tx('comboMsg','Здравствуйте! Интересуют комбинированные туры на Хайнане. Хочу подобрать маршрут.');
+      acc(tx('comboTitle',tx('comboBanner','Комбинированные туры')),COMBO.map(function(x){return [x.n,x.text]}));
+      var secs=all('#mbody .bb .rich');
+      COMBO.forEach(function(x,i){var ph=(x.photos||[]).filter(Boolean),sc=secs[i];if(!ph.length||!sc)return;
+        var w=document.createElement('div');
+        w.innerHTML='<div class="car">'+ph.map(function(u,k){return '<div class="sl" data-i="'+k+'" style="background-image:url(\''+esc(u)+'\');background-position:center"></div>'}).join('')+'</div><p class="phint">'+esc(tx('excPhotoHint','Нажмите на фото, чтобы открыть его на весь экран'))+'</p>';
+        var d1=[].slice.call(sc.children).filter(function(n){return /^\s*День\s*1/i.test(n.textContent)})[0],ref=d1||sc.firstChild;
+        while(w.firstChild)sc.insertBefore(w.firstChild,ref);
+        [].forEach.call(sc.querySelectorAll('.sl[data-i]'),function(el){el.onclick=function(){viewer(ph,+el.getAttribute('data-i'))}});
+      });
+      mb.insertAdjacentHTML('beforeend','<a class="btn grad" href="'+wa(cm)+'" target="_blank" rel="noopener">'+esc(tx('comboWA','Получить консультацию в WhatsApp'))+'</a><a class="btn alt" href="'+tg(cm)+'" target="_blank" rel="noopener">'+esc(tx('comboTG','Получить консультацию в Telegram'))+'</a>');
+    }else if(a.dataset.modal==='apps'){
+      acc(tx('appsTitle',tx('cardApps','Приложения для Китая')),APPS.map(function(x){return [x.n,x.text]}));
+    }else if(a.dataset.modal==='info'){
+      acc(tx('infoTitle',tx('cardInfo','Информация по стране — Китай')),INFO.map(function(x){return [x.n,x.text]}));
+    }else{
+      acc(tx('baysTitle',tx('cardBays','Какую бухту выбрать?')),BAYS.map(function(n){return [n,BAYTXT[n]]}));
+    }
+  }});
+
+  /* excursion tiles */
+  var arrow='<em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>';
+  function showExc(i,g,back){
+    var x=EXC[i];
+    open((back?'<button type="button" class="bk" id="bk">\u2039 '+esc(tx('allExcBack','К списку экскурсий'))+'</button>':'')+'<h3>'+esc(short(x))+'</h3>'+car(x,g)+(x.photos.length?'<p class="phint">'+esc(tx('excPhotoHint','Нажмите на фото, чтобы открыть его на весь экран'))+'</p>':'')+'<div class="rich">'+(rich(x.desc)||'<p>'+esc(tx('excEmpty','Описание экскурсии скоро появится.'))+'</p>')+'</div>'+'<p><b>'+esc(tx('lblCost','Стоимость'))+'</b><br>'+x.v.map(function(v){return esc(optText(v))}).join('<br>')+'</p><button type="button" class="btn grad" id="pick">'+esc(tx('btnPick','Выбрать эту экскурсию'))+'</button>');
+    Array.prototype.forEach.call(document.querySelectorAll('#mbody .sl[data-i]'),function(el){el.onclick=function(){viewer(x.photos,+el.getAttribute('data-i'))}});
+    if(back)$('#bk').onclick=showList;
+    $('#pick').onclick=function(){close();tab('exc');$('#eName').selectedIndex=i+1;variants();link();$('#poisk').scrollIntoView({behavior:'smooth'})};
+  }
+  function gradOf(i){return GRADS[i%GRADS.length]}
+  function showList(){
+    var chev='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+    open('<h3>'+esc(tx('allExcTitle','Все экскурсии'))+'</h3><div class="xl">'+EXC.map(function(x,i){return '<button type="button" class="xr" data-i="'+i+'"><span>'+esc(short(x))+'</span>'+chev+'</button>'}).join('')+'</div>');
+    Array.prototype.forEach.call(document.querySelectorAll('#mbody .xr'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');showExc(i,gradOf(i),true)}});
+  }
+  $('#allExc').onclick=showList;
+  $('#eMore').onclick=function(){var i=$('#eName').selectedIndex-1;if(i>=0)showExc(i,gradOf(i),false)};
+  POP.forEach(function(p){
+    var x=EXC[p[0]],a=document.createElement('button');a.type='button';a.className='ph '+p[1];var cu=x.cover&&x.photos.indexOf(x.cover)>=0?x.cover:x.photos[0];a.style.backgroundImage=(cu?'url(\''+cu+'\'),':'')+p[2];a.style.backgroundSize='cover';if(cu)a.style.backgroundPosition=fpos(x,cu)+',center';
+    a.innerHTML='<span><strong>'+esc(short(x))+'</strong>'+arrow+'</span>';
+    a.onclick=function(){showExc(p[0],p[2],false)};
+    $('#mas').appendChild(a);
+  });
+  /* reviews */
+  var RSRC={whatsapp:['WhatsApp','whatsapp'],instagram:['Instagram','instagram'],telegram:['Telegram','telegram'],gis:['2ГИС','pin'],google:['Google Карты','pin'],yandex:['Яндекс Карты','pin'],vk:['ВКонтакте','vk'],tiktok:['TikTok','tiktok'],youtube:['YouTube','youtube'],other:['','link']};
+  var RV=(C.reviews||[]).filter(function(r){return r.active!==false&&String(r.text||'').trim()});
+  if(RV.length){
+    var sc=$('#rvT'),dt=$('#rvD'),sec=$('#otzyvy');
+    function srcLine(r){var s=RSRC[r.src];if(!s)return '';var nm=r.src==='other'?String(r.srcName||'').trim():s[0];if(!nm)return '';return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(SI[s[1]]||SI.link)+'</svg>'+esc(nm)}
+    sc.innerHTML=RV.map(function(r){var nm=String(r.n||'').trim(),sl=srcLine(r);
+      return '<div class="rc glass"><span class="q">\u201D</span><div class="who"><div class="av">'+(r.avatar?'<img src="'+esc(r.avatar)+'" alt="">':'<i>'+esc((nm||'?').charAt(0).toUpperCase())+'</i>')+'</div><div><b>'+esc(nm)+'</b>'+(sl?'<small>'+sl+'</small>':'')+'</div></div><div class="st" aria-hidden="true">\u2605\u2605\u2605\u2605\u2605</div><p>'+esc(r.text).replace(/\n/g,'<br>')+'</p><button type="button" class="more" hidden>'+esc(tx('rvMore','Читать полностью'))+'</button></div>'}).join('');
+    sec.hidden=false;
+    var cards=sc.children;
+    function chk(){[].forEach.call(cards,function(c){var p=c.querySelector('p'),m=c.querySelector('.more');m.hidden=!(p.scrollHeight>p.clientHeight+1)})}
+    [].forEach.call(cards,function(c,i){c.querySelector('.more').onclick=function(){var r=RV[i],sl=srcLine(r);open('<h3>'+esc(r.n||'')+'</h3>'+(sl?'<p style="display:flex;align-items:center;gap:5px;margin:-6px 0 12px;color:var(--mut);font-size:.85rem">'+sl+'</p>':'')+'<div class="rich">'+paras(r.text)+'</div>')}});
+    chk();window.addEventListener('load',chk);window.addEventListener('resize',chk);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(chk);
+    var idx=0,pauseTo=0,seen=true,n=RV.length,delay=Math.max(1,Math.min(30,+((C.settings||{}).reviewDelay)||3))*1000;
+    function mark(){[].forEach.call(dt.children,function(b,i){b.classList.toggle('on',i===idx)})}
+    function show(i){idx=i;sc.scrollTo({left:cards[i].offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});mark()}
+    if(n>1){
+      dt.innerHTML=RV.map(function(r,i){return '<button type="button" aria-label="'+(i+1)+'"></button>'}).join('');
+      [].forEach.call(dt.children,function(b,i){b.onclick=function(){pauseTo=Date.now()+8000;show(i)}});mark();
+      sc.addEventListener('scroll',function(){var i=Math.round(sc.scrollLeft/(cards[0].offsetWidth+12));if(i!==idx&&i>=0&&i<n){idx=i;mark()}},{passive:true});
+      ['touchstart','pointerdown','wheel'].forEach(function(ev){sc.addEventListener(ev,function(){pauseTo=Date.now()+8000},{passive:true})});
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(sec);
+      setInterval(function(){if(!seen||document.hidden||!md.hidden||Date.now()<pauseTo)return;show((idx+1)%n)},delay);
+    }
+  }
+
+  var adr=String((C.legal||{}).address||'').trim();if(adr){$('#ftAdr').textContent=adr.replace(/(ул\.|пр\.|В\.|[А-ЯA-Z]\.)\s+/g,'$1\u00A0').replace(/\s+(?=\d)/g,'\u00A0');$('#ftAd').hidden=false;
+    var gm=/src="([^"]+)"/.exec(String((C.legal||{}).gis||'')),gw=/width="(\d+)"/.exec(String((C.legal||{}).gis||'')),gh=/height="(\d+)"/.exec(String((C.legal||{}).gis||''));
+    if(gm){try{var gu=new URL(gm[1].replace(/&amp;/g,'&'));if(gu.protocol==='https:'&&/^widget\.2gis\.[a-z]{2,3}$/.test(gu.hostname)){var fr=document.createElement('iframe');fr.src=gu.href;fr.width=gw?gw[1]:150;fr.height=gh?gh[1]:50;fr.setAttribute('frameborder','0');fr.setAttribute('loading','lazy');fr.title='Рейтинг в 2ГИС';$('#ftGis').appendChild(fr);$('#ftGis').hidden=false;$('#ftAdw').classList.add('w')}}catch(e){}}}
+  /* footer menu */
+  var fp=$('#ftPop');
+  POP.forEach(function(p){var x=EXC[p[0]],li=document.createElement('li'),a=document.createElement('a');a.href='#';a.textContent=short(x);a.onclick=function(e){e.preventDefault();var t=document.querySelectorAll('#mas .ph')[POP.indexOf(p)];if(t)t.click()};li.appendChild(a);fp.appendChild(li)});
+  if(!POP.length){fp.hidden=true;$('#ftSub').hidden=true}
+  var so=(C.social||[]).filter(function(x){return x.active!==false&&/^https:\/\//.test(x.url||'')});
+  if(so.length){var soH=so.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc(x.n||x.k)+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(SI[x.k]||SI.link)+'</svg></a>'}).join('');$('#ftSocRow').innerHTML=soH;$('#menuSocRow').innerHTML=soH;$('#menuSoc').hidden=false;$('#ftSoc').hidden=false}
+}
+
+var DEF=JSON.parse(document.getElementById('defaults').textContent),started=false;
+function go(c){if(started)return;started=true;try{apply(c);init()}catch(e){if(c!==DEF){apply(DEF);init()}else throw e}document.body.classList.remove('boot')}
+setTimeout(function(){go(DEF)},2500);
+fetch('/api/content',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(go).catch(function(){go(DEF)});
+</script>
+</body>
+</html>
