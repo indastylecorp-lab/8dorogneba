@@ -1518,5 +1518,14 @@
       ],
       "c": 0
     }
+  },
+  "btn": {
+    "tourWa": "Отправить в WhatsApp",
+    "tourTg": "Отправить в Telegram",
+    "exc": "Забронировать",
+    "healWa": "Написать в WhatsApp",
+    "healTg": "Написать в Telegram",
+    "comboWa": "Написать в WhatsApp",
+    "comboTg": "Написать в Telegram"
   }
 }

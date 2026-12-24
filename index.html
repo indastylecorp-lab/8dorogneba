@@ -25,7 +25,7 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:roun
 .scr::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}
 .glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2)}
 .sub{color:var(--sub);font-size:14px}
-.btn{font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:27px;background:#fff;color:var(--bg);font-weight:600;width:100%}
+.btn{font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:27px;background:#fff;color:var(--bg);font-weight:600;width:100%;text-align:center;line-height:1.25}
 .btn.g{background:var(--glass);color:#fff;border:1px solid rgba(255,255,255,.24)}
 .hd .rnd.glass{background:rgba(24,36,48,.84)}
 .rnd{flex:none;width:46px;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center}
@@ -158,7 +158,7 @@ function norm(c,imp){
     team:(c.team||[]).map(m=>[m.name||'?',m.role||'',m.photo||'']),reviews:on(c.reviews).filter(x=>has(x.text)),
     tours:(c.tours||[]).filter(Boolean),cities:on(c.cities).map(x=>({...x,days:x.days||[],nights:x.nights||[]})),
     bays:on(c.bays).filter(b=>!/^(санья сити|яджоу)$/i.test(b.n.trim())).map(b=>({n:b.n,t:b.text||'',cap:b.cap||'',img:b.img})),
-    combo:on(c.combo).map(b=>({n:b.n,t:b.text||'',cap:b.cap||'',img:b.img})),apps:on(c.apps).map(b=>({n:b.n,t:b.text||''})),info:on(c.info).map(b=>({n:b.n,t:b.text||''})),heal:(c.heal&&c.heal.text)||'',healImg:c.heal&&c.heal.img,home:c.home||{},filters:(c.filters||[]).filter(f=>f&&f.n),
+    combo:on(c.combo).map(b=>({n:b.n,t:b.text||'',cap:b.cap||'',img:b.img})),apps:on(c.apps).map(b=>({n:b.n,t:b.text||''})),info:on(c.info).map(b=>({n:b.n,t:b.text||''})),heal:(c.heal&&c.heal.text)||'',healImg:c.heal&&c.heal.img,home:c.home||{},btn:c.btn||{},filters:(c.filters||[]).filter(f=>f&&f.n),
     exc:on(c.excursions).map(e=>({id:String(e.id).replace(/[^\w]/g,''),n:e.n,s:e.short||e.n.replace(/\s*\([^)]*\)/g,'').trim(),d:has(e.desc)?e.desc:(from(e.n)||{}).desc||'',img:e.img,kid:e.kid||{},v:(e.variants||[]).map(v=>[v.n,+v.price||0,v.unit||0])})).filter(e=>e.v.length)};
 }
 async function boot(){
@@ -259,7 +259,7 @@ function tour(){
    +cnt('ad','Взрослые',F.ad)+cnt('ch','Дети',F.ch)
    +(F.ch?[...Array(F.ch)].map((_,i)=>sel('age'+i,F.ch>1?`Возраст ребёнка ${i+1}`:'Возраст ребёнка',[...Array(18).keys()],F.ages[i]??'','Полных лет')).join('')+'<p class="sub" style="padding:0 6px">Полных лет на момент окончания поездки</p>':'')
    +sel('fBay','Бухта',[...D.bays.map(b=>b.n),'Нужен совет'],F.bay,'Выберите')
-   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn','Отправить в WhatsApp','min-height:50px')}${out(tg(msg),'btn g','Отправить в Telegram','min-height:50px')}</div></div>`);
+   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn',esc(D.btn.tourWa||'Отправить в WhatsApp'),'min-height:50px')}${out(tg(msg),'btn g',esc(D.btn.tourTg||'Отправить в Telegram'),'min-height:50px')}</div></div>`);
 }
 const total=(v,n)=>v[1]?(v[2]?v[1]+' ¥':n*v[1]+' ¥'):'0 ¥';
 function trip(id){
@@ -271,7 +271,7 @@ function trip(id){
   const book=`<section class="box frm" style="padding:16px 14px 12px"><h2 class="pr"><b>${v[1]} ¥</b><span>${v[1]?v[2]?PER[v[2]].trim():kid?"за 1 взрослого":"за 1 человека":"бесплатно"}</span><small>${v[1]?"оплата на месте":""}</small></h2>`
    +(e.v.length>1?sel('xVar','Вариант',[...e.v.keys()],x.v,''):'')
    +dt('xDate','Дата экскурсии',x.d,'Выберите дату')+`<div class="rows">${kid?cnt('xn','Взрослые',x.n,R?`и дети выше ${R[2]}`:'')+(!R||R[0]?cnt('xk',R?'Детский билет':'Дети',bk,R?`рост ${R[0]}, цена у гида`:'цена у гида'):'')+(R?cnt('xf','Дети бесплатно',bf,`рост ${R[1]}`):''):cnt('xn','Количество человек',x.n,esc(age||''))}</div>`
-   +`<div style="display:flex;align-items:center;gap:10px;padding:4px 0 0 4px"><div style="line-height:1.12;flex:0 0 122px"><div style="white-space:nowrap;margin-bottom:2px"><small class="sub" style="font-size:13px">Итого </small><b style="font-size:16px">${t}</b></div>${bk?`<small class="sub" style="font-size:12px;white-space:nowrap">+ ${bw}</small>`:""}</div>${out(wa(msg,C.waExc),'btn','Забронировать','min-height:50px')}</div></section>`;
+   +`<div style="display:flex;align-items:center;gap:10px;padding:4px 0 0 4px"><div style="line-height:1.12;flex:0 0 122px"><div style="white-space:nowrap;margin-bottom:2px"><small class="sub" style="font-size:13px">Итого </small><b style="font-size:16px">${t}</b></div>${bk?`<small class="sub" style="font-size:12px;white-space:nowrap">+ ${bw}</small>`:""}</div>${out(wa(msg,C.waExc),'btn',esc(D.btn.exc||'Забронировать'),'min-height:50px;padding:0 12px;text-wrap:balance')}</div></section>`;
   pg.innerHTML=art(e.img||null,e.v.length>1?(id==='e1'?'calc(38vh - 76px)':id==='e21'?'calc(38vh - 26px)':p?'calc(38vh - 112px)':id==='e3'?'184px':id==='e11'?'228px':id==='e7'?'197px':id==='e14'||id==='e25'?'250px':'176px'):p?'calc(38vh - 42px)':id==='e8'||id==='e12'||id==='e13'?'calc(38vh + 4px)':id==='e10'?'38vh':id==='e19'||id==='e17'?'242px':id==='e18'?'274px':id==='e16'||id==='e15'?'min(274px,70vw)':'216px','trips',e.s,fold(fmt(e.d))+book);
 }
 const FL=D.filters.filter(f=>D.exc.some(e=>(f.ids||[]).includes(e.id)));
@@ -290,9 +290,9 @@ function bay(i){
   pg.innerHTML=art(b.img||null,/Хайтанбэй|Сяншуй/.test(b.n)?'54vh':'48vh','bays',b.n,`<p class="ld">${esc(l.replace(/[а-яёa-z]/i,c=>c.toUpperCase()))}</p>${fmt(d.innerHTML)}<div class="two"><a class="btn" href="#tour" data-bay="${esc(b.n)}">Подобрать тур сюда</a></div>`);pg.querySelector('.art').classList.add('lt');
 }
 const combo=()=>pg.innerHTML=flat(hd('Комбинированные туры','Несколько маршрутов в одной поездке'),`<div id="res">${D.combo.map((x,i)=>card('combo-'+i,x.n,x.cap,x.img,'big')).join('')}</div>`);
-const two=(m,n)=>`<div class="frm">${out(wa(m,n),'btn','Написать в WhatsApp','min-height:50px')}${out(tg(m),'btn g','Написать в Telegram','min-height:50px')}</div>`;
+const two=(m,n,k='combo')=>`<div class="frm">${out(wa(m,n),'btn',esc(D.btn[k+'Wa']||'Написать в WhatsApp'),'min-height:50px')}${out(tg(m),'btn g',esc(D.btn[k+'Tg']||'Написать в Telegram'),'min-height:50px')}</div>`;
 const comboP=i=>{const x=D.combo[i];if(!x)return combo();pg.innerHTML=art(x.img||null,/чунцин/i.test(x.n)?'54vh':'48vh','combo',x.n,(/\d/.test(x.cap)?`<p class="ld">${esc(x.cap)}</p>`:'')+fmt(x.t,x.n)+two(`Здравствуйте! Интересует комбинированный тур: ${x.n}.`));pg.querySelector('.art').classList.add('lt')};
-const heal=()=>{pg.innerHTML=art(D.healImg||null,'48vh','home','Лечение на Хайнане',fmt(D.heal.replace('из пункта 1','из первого пункта').replace('из пункта 3','из третьего пункта'))+two('Здравствуйте! Нужна консультация по лечению на Хайнане.',C.waHeal));
+const heal=()=>{pg.innerHTML=art(D.healImg||null,'48vh','home','Лечение на Хайнане',fmt(D.heal.replace('из пункта 1','из первого пункта').replace('из пункта 3','из третьего пункта'))+two('Здравствуйте! Нужна консультация по лечению на Хайнане.',C.waHeal,'heal'));
   pg.querySelector('.art').classList.add('lt');const t=pg.querySelector('.tx');[...t.querySelectorAll('h2')].forEach(h=>{const ok=/внимание/.test(h.textContent),s=document.createElement('section');s.className='hs '+(ok?'ok':'no');h.before(s);let n=h.nextElementSibling;h.innerHTML=`<i>${ic(ok?I.ok:I.no,20,2)}</i>`+h.innerHTML;s.append(h);while(n&&n.matches('.it')){const k=n.nextElementSibling;s.append(n);n=k}})};
 const memo=k=>pg.innerHTML=flat(hd('Памятка туриста','Всё, что пригодится в Китае'),`<div class="seg">${[['apps','Приложения'],['info','О стране']].map(([a,t])=>`<button type="button" data-memo="${a}" aria-pressed="${a===k}">${t}</button>`).join('')}</div>`+lines(D[k].map((x,i)=>[`memo-${k}-${i}`,x.n])));
 const memoP=(k,i)=>D[k]?.[i]?pg.innerHTML=art(null,'0px',k==='info'?'memo-info':'memo',D[k][i].n,fmt(D[k][i].t)):memo('apps');
