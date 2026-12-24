@@ -67,6 +67,10 @@ textarea{min-height:100px;resize:vertical}
 .ed:empty::before{content:attr(data-ph);color:#9AA08F}
 .ed p{margin:0 0 10px}.ed h2{font-size:1.3rem;margin:12px 0 8px}.ed h3{font-size:1.1rem;margin:10px 0 6px}.ed h4{margin:8px 0 4px}.ed ul,.ed ol{margin:0 0 10px;padding-left:24px}.ed img{max-width:100%;height:auto;border-radius:10px}
 .ed table{border-collapse:collapse;width:100%;margin:8px 0}.ed th,.ed td{border:1px solid #CADEC8;padding:6px 8px;min-width:40px}.ed th{background:#E8F2EA}.ed a{color:var(--jade);text-decoration:underline}
+.pvs{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 0}.pvs figure{margin:0}.pvs figcaption{font-size:.74rem;color:var(--mut);margin-top:4px}.pv{background:#1A2733 center/cover;border-radius:12px;position:relative;overflow:hidden}
+.v-page{width:195px;height:140px}.v-card{width:122px;height:60px}.v-home{width:98px;height:124px}.v-hero{width:150px;height:286px}.v-wide{width:210px;height:120px}
+.v-page::after,.v-home::after,.v-hero::after,.v-wide::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,28,38,.25),rgba(18,28,38,0) 30%,rgba(18,28,38,.75) 78%,#121C26)}.v-card::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1A2733,rgba(26,39,51,0) 60%)}
+.pick{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 10px;margin-top:8px}.pick label{display:flex;gap:10px;align-items:center;margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}.pick label:first-child{border-top:0}.pick input{width:20px;height:20px;flex:none;accent-color:var(--jade)}
 </style>
 </head>
 <body>
@@ -79,7 +83,7 @@ textarea{min-height:100px;resize:vertical}
 <script>
 var C=null,TW=[],dirty=false,ui={sec:'home',sub:null,q:''};
 var $=function(s){return document.querySelector(s)};
-function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k==='on'){for(var ev in a.on)e.addEventListener(ev,a.on[ev])}else if(k==='class')e.className=a[k];else if(k==='value')e.value=a[k];else if(k==='checked')e.checked=!!a[k];else e.setAttribute(k,a[k])}
+function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(a[k]==null)continue;if(k==='on'){for(var ev in a.on)e.addEventListener(ev,a.on[ev])}else if(k==='class')e.className=a[k];else if(k==='value')e.value=a[k];else if(k==='checked')e.checked=!!a[k];else e.setAttribute(k,a[k])}
   for(var i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(function(c){if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))})}return e}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 async function api(a,body){var r=await fetch('/api/admin?a='+a,{method:body!==undefined?'POST':'GET',headers:{'Content-Type':'application/json'},body:body!==undefined?JSON.stringify(body):undefined});var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error||'Ошибка '+r.status);return j}
@@ -114,6 +118,41 @@ var WD=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'В
 function days(o,k){var w=h('div',{class:'days'});WD.forEach(function(d){var c=h('input',{type:'checkbox',checked:(o[k]||[]).indexOf(d[0])>=0});c.addEventListener('change',function(){var a=(o[k]||[]).filter(function(x){return x!==d[0]});if(c.checked)a.push(d[0]);o[k]=a;touch()});w.append(h('label',0,c,d[1]))});return h('div',0,h('span',{class:'l muted'},'Дни вылета'),w)}
 function shrink(f,max){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){var fr=new FileReader();fr.onload=function(){ok(fr.result.split(',')[1])};fr.readAsDataURL(b)},'image/jpeg',.82)};im.onerror=function(){no(new Error('Не удалось открыть фото'))};im.src=URL.createObjectURL(f)})}
 async function upload(file,max){var d=await shrink(file,max);return (await api('upload',{type:'image/jpeg',data:d})).url}
+/* ---- снимок нового сайта: большой файл, маленькая копия и видимая часть ---- */
+function draw2(im,r,q){return new Promise(function(ok,no){var c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*r);c.height=Math.round(im.naturalHeight*r);var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
+  c.toBlob(function(b){if(b&&b.type==='image/webp')return ok(b);c.toBlob(function(j){j?ok(j):no(new Error('Не удалось сжать фото'))},'image/jpeg',q)},'image/webp',q)})}
+function b64(b){return new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result.split(',')[1])};f.onerror=no;f.readAsDataURL(b)})}
+function loadImg(u){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){no(new Error('Не удалось открыть фото'))};im.src=u})}
+async function putBlob(b){return (await api('upload',{type:b.type,data:await b64(b)})).url}
+async function smallOf(im){return putBlob(await draw2(im,Math.min(1,Math.max(540/im.naturalWidth,540/im.naturalHeight)),.72))}
+var DEF=null;async function defImg(find){if(!DEF)DEF=await (await fetch('/content.default.json')).json();var x=find&&find(DEF);return x?JSON.parse(JSON.stringify(x)):null}
+function bg(e,u,f){e.style.backgroundImage="url('"+String(u).replace(/'/g,'%27')+"')";e.style.backgroundPosition=f[0]+'% '+f[1]+'%'}
+// kind: exc (страница, список, главная), page (страница), card (страница и список), hero (весь экран), wide (широкая плитка)
+function imgEdit(o,k,kind,find,title){
+  var box=h('div',{class:'card'});
+  function draw(){box.innerHTML='';var i=o[k];box.append(h('h3',0,title||'Фото'));
+    if(i&&i.u){i.f=i.f||[50,50];
+      box.append(h('span',{class:'hint'},'Нажмите на фото там, где самое важное. Ниже видно, как оно встанет на сайте.'));
+      var dot=h('i',{class:'fd'}),fi=h('img',{src:i.u,alt:''}),fw=h('div',{class:'fp'},fi,dot),pv=h('div',{class:'pvs'}),P=[];
+      function add(cls,cap,src,cut){var e=h('div',{class:'pv '+cls});P.push([e,src,cut]);pv.append(h('figure',0,e,h('figcaption',0,cap)))}
+      if(kind==='hero')add('v-hero','Главный экран',function(){return i.u});
+      else if(kind==='wide')add('v-wide','Плитка на главной',function(){return i.u});
+      else{add('v-page','Страница',function(){return i.u});if(kind!=='page')add('v-card','В списке',function(){return i.s||i.u},1);if(kind==='exc')add('v-home','На главной',function(){return i.h||i.s||i.u},1)}
+      function show(){dot.style.left=i.f[0]+'%';dot.style.top=i.f[1]+'%';P.forEach(function(p){bg(p[0],p[1](),p[2]&&i.c?[50,50]:i.f)})}
+      fw.addEventListener('click',function(e){var q=fi.getBoundingClientRect(),c=function(v){return Math.max(0,Math.min(100,Math.round(v*100)))};i.f=[c((e.clientX-q.left)/q.width),c((e.clientY-q.top)/q.height)];touch();
+        if(i.c){i.c=0;i.s='';i.h='';if(kind!=='page')loadImg(i.u).then(smallOf).then(function(u){if(o[k]===i){i.s=u;touch();show()}}).catch(function(){})}show()});
+      box.append(fw,pv);show()}
+    else box.append(h('span',{class:'hint'},'Фото пока нет.'));
+    var f=h('input',{type:'file',accept:'image/*',class:'hide'}),b=toolbtn(i&&i.u?'Заменить фото':'Добавить фото','',function(){f.click()});
+    f.addEventListener('change',async function(){var file=f.files[0];if(!file)return;b.disabled=true;b.textContent='Загрузка…';var ou=URL.createObjectURL(file);
+      try{var im=await loadImg(ou),W=kind==='hero'?2000:1100,H=1500,u=await putBlob(await draw2(im,Math.min(1,W/im.naturalWidth,H/im.naturalHeight),.76)),s2=kind==='exc'||kind==='card'?await smallOf(im):'';
+        o[k]={u:u,s:s2,h:'',f:[50,50],c:0};touch();say('Фото загружено. Проверьте вид и нажмите «Сохранить».',true)}catch(e){say(e.message,false)}
+      URL.revokeObjectURL(ou);draw()});
+    box.append(h('div',{class:'tools'},b,f,i&&i.u&&find?toolbtn('Вернуть исходное','sec',async function(){try{var d=await defImg(find);if(!d)return say('У этого пункта нет исходного фото',false);o[k]=d;touch();draw()}catch(e){say(e.message,false)}}):null))}
+  draw();return box}
+function chk(label,on,fn){var c=h('input',{type:'checkbox',checked:on});c.addEventListener('change',function(){fn(c.checked);touch()});return h('label',{class:'sw'},c,h('i'),h('span',0,label))}
+function setIn(arr,id,on){var i=arr.indexOf(id);if(on&&i<0)arr.push(id);if(!on&&i>=0)arr.splice(i,1)}
+
 function photos(o,k,max,size,onchange,fx){
   var box=h('div'),sel=-1;
   function drop(u){if(fx){if(o.focus)delete o.focus[u];if(o.cover===u)o.cover=''}}
@@ -198,13 +237,7 @@ function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return false;arr.splice(j
 function priceFrom(e){var v=e.variants||[];if(!v.length)return 'нет вариантов';var m=Math.min.apply(null,v.map(function(x){return +x.price||0}));return m===0&&v.length===1?'бесплатно':(v.length>1?'от ':'')+m+' ¥'}
 
 /* ---- разделы ---- */
-var SECS=[['exc','Экскурсии'],['tour','Подбор тура'],['pages','Страницы: лечение и бухты'],['contacts','Контакты и реквизиты'],['social','Соцсети'],['team','Команда'],['reviews','Отзывы'],['texts','Тексты сайта'],['set','Настройки']];
-var TL={allExcBtn:'Кнопка под плитками (описание всех экскурсий)',allExcTitle:'Заголовок окна со списком экскурсий',allExcBack:'Ссылка «назад» в окне экскурсии',excMore:'Ссылка под выбором экскурсии в форме',cardApps:'Плитка «Приложения для Китая»',cardInfo:'Плитка «Информация по стране»',navApps:'Меню: «Приложения для Китая»',"navPick":"Меню: «Подбор туров и экскурсий»","navExc":"Меню: «Популярные экскурсии»","navWhy":"Меню: «Почему мы»","navHeal":"Меню: «Лечение на Хайнане»","fTour":"Подпись поля «Выбрать тур»","fCity":"Подпись поля «Город вылета»","fDate":"Подпись поля «Планируемая дата вылета»","fNights":"Подпись поля «Количество ночей»","fAdults":"Подпись поля «Взрослые»","fKids":"Подпись поля «Дети»","fAgeHint":"Подсказка про возраст ребёнка","fBay":"Подпись поля «Бухта»","btnWA":"Кнопка «Отправить в WhatsApp»","btnTG":"Кнопка «Отправить в Telegram»","fExc":"Подпись поля «Экскурсия»","fVar":"Подпись поля «Вариант»","fExcDate":"Подпись поля «Дата экскурсии»","fPeople":"Подпись «Количество человек» (слово {cm} заменится на рост ребёнка, не удаляйте его)","dateEmpty":"В календаре, пока дата не выбрана","dateWait":"В календаре, пока не выбран город","dateReq":"В календаре, если вылет по запросу","phSelect":"В списках: «Выберите»","phExc":"В списке экскурсий: «Выберите экскурсию»","phExcFirst":"В списке вариантов: «Сначала выберите экскурсию»","phCityFirst":"В списке ночей: «Сначала выберите город»","healEmpty":"Окно «Лечение», если текста нет","bayEmpty":"Окна со списками (бухты, приложения, информация), если у пункта нет описания","excEmpty":"Окно экскурсии, если описания нет","healWA":"Окно «Лечение»: кнопка WhatsApp","healTG":"Окно «Лечение»: кнопка Telegram","lblCost":"Окно экскурсии: слово «Стоимость»","excPhotoHint":"Окно экскурсии: подсказка под фото","btnPick":"Окно экскурсии: кнопка «Выбрать эту экскурсию»","dockSend":"Нижняя панель: «Отправьте заявку»"};
-var TL0={heroTitle:'Заголовок на первом экране',cardTours:'Плитка «Туры»',cardExc:'Плитка «Экскурсии»',healBanner:'Баннер про лечение',cardBays:'Плитка «Бухты»',cardWhy:'Плитка «Почему выбрать нас»',cardSupport:'Плитка «Поддержка туристов»',pickerTitle:'Заголовок подбора',tabTours:'Вкладка «Туры»',tabExc:'Вкладка «Экскурсии»',bookBtn:'Кнопка «Забронировать»',excNote:'Памятка про детей (общая)',payNote:'Фраза под итогом экскурсии',excTitle:'Заголовок «Популярные экскурсии»',excLead:'Подпись под ним',whyTitle:'Заголовок «Почему отдых на Хайнане…»',whyHealT:'Карточка «Лечение»: заголовок',whyHealP:'Карточка «Лечение»: текст',whyHealB:'Карточка «Лечение»: кнопка',whyGuideT:'Карточка «Гид»: заголовок',whyGuideP:'Карточка «Гид»: текст',whyChinaT:'Карточка «Китай»: заголовок',whyChinaP:'Карточка «Китай»: текст',whyChinaB:'Карточка «Китай»: кнопка',whySupT:'Карточка «Поддержка»: заголовок',whySupP:'Карточка «Поддержка»: текст',safeTitle:'Заголовок «Это безопасно»',teamTitle:'Заголовок «Мы и наша команда»',teamLead:'Подпись под ним',footerText:'Текст внизу страницы'};
-Object.keys(TL0).forEach(function(k){TL[k]=TL0[k]});
-Object.assign(TL,{ftAddr:'Нижнее меню: заголовок «Наш адрес»',rvTitle:'Отзывы: заголовок',rvLead:'Отзывы: подпись под заголовком',rvMore:'Отзывы: ссылка «Читать полностью»',ftUseful:'Нижнее меню: заголовок первого блока',ftTour:'Нижнее меню: «Подбор тура»',ftExc:'Нижнее меню: заголовок второго блока',ftPick:'Нижнее меню: «Выбрать экскурсию»',ftPopular:'Нижнее меню: подзаголовок над популярными экскурсиями',ftSocial:'Нижнее меню: заголовок «Мы в соцсетях»'});
-Object.assign(TL,{comboBanner:'Баннер: название',comboSub:'Баннер: строка под названием',comboBadge:'Баннер: метка в углу (PREMIUM)',comboTitle:'Заголовок окна (пусто: как название баннера)',comboMsg:'Сообщение, которое подставляется в WhatsApp и Telegram',comboWA:'Кнопка «Получить консультацию в WhatsApp»',comboTG:'Кнопка «Получить консультацию в Telegram»'});
-var TG=[['Главный экран',['heroTitle','cardTours','cardExc','healBanner','cardBays','cardApps','cardInfo']],['Комбинированные туры (баннер и кнопки окна)',['comboBanner','comboSub','comboBadge','comboMsg','comboWA','comboTG']],['Подбор туров и экскурсий',['pickerTitle','tabTours','tabExc','bookBtn','excNote','payNote']],['Популярные экскурсии',['excTitle','excLead','allExcBtn','allExcTitle','allExcBack']],['Почему отдых на Хайнане лучше у нас',['whyTitle','whyHealT','whyHealP','whyHealB','whyGuideT','whyGuideP','whyChinaT','whyChinaP','whyChinaB','whySupT','whySupP']],['Безопасность, команда, низ страницы',['safeTitle','teamTitle','teamLead','dockSend']],['Отзывы',['rvTitle','rvLead','rvMore']],['Меню сайта (три полоски)',['navPick','navExc','navApps','navHeal','cardInfo']],['Подбор тура: подписи и кнопки',['fTour','fCity','fDate','fNights','fAdults','fKids','fAgeHint','fBay','btnWA','btnTG']],['Подбор экскурсии: подписи',['fExc','fVar','fExcDate','fPeople','excMore']],['Календарь и выпадающие списки',['dateEmpty','dateWait','dateReq','phSelect','phExc','phExcFirst','phCityFirst']],['Нижнее меню (тёмный блок внизу)',['ftUseful','ftTour','ftExc','ftPick','ftPopular','ftSocial','ftAddr']],['Окна: заглушки и кнопки',['healEmpty','bayEmpty','excEmpty','healWA','healTG','lblCost','excPhotoHint','btnPick']]];
+var SECS=[['main','Главная страница'],['exc','Экскурсии'],['filters','Фильтры экскурсий'],['tour','Подбор тура'],['pages','Страницы: бухты, лечение, памятка, Premium'],['contacts','Контакты и реквизиты'],['social','Соцсети'],['team','Команда'],['reviews','Отзывы'],['set','Настройки']];
 
 var V={};
 V.home=function(){var w=h('div',{class:'homemenu'},h('p',{class:'muted'},'Выберите, что изменить:'));SECS.forEach(function(x){w.append(h('button',{type:'button',class:'btn sec hm',on:{click:function(){go(x[0])}}},x[1]))});return w};
@@ -212,13 +245,13 @@ V.exc=function(){
   if(ui.sub!=null){var e=C.excursions.filter(function(x){return x.id===ui.sub})[0];if(e)return excEdit(e);ui.sub=null}
   var box=h('div'),list=h('div'),q=h('input',{type:'search',placeholder:'Поиск по названию',value:ui.q});
   function draw(){list.innerHTML='';var qq=ui.q.trim().toLowerCase(),n=0;C.excursions.forEach(function(e){if(qq&&(e.n||'').toLowerCase().indexOf(qq)<0)return;n++;
-    var th=h('div',{class:'th'},e.photos&&e.photos[0]?null:(e.n||'?').charAt(0));if(e.photos&&e.photos[0])th.style.backgroundImage="url('"+e.photos[0].replace(/'/g,'%27')+"')";
+    var im=e.img&&(e.img.s||e.img.u),th=h('div',{class:'th'},im?null:(e.n||'?').charAt(0));if(im){bg(th,im,e.img.c?[80,50]:e.img.f)}
     var on=h('input',{type:'checkbox',checked:e.active!==false});on.addEventListener('click',function(ev){ev.stopPropagation()});on.addEventListener('change',function(){e.active=on.checked;touch();row.classList.toggle('off',!on.checked)});
-    var row=h('div',{class:'row'+(e.active===false?' off':''),on:{click:function(){go('exc',e.id)}}},th,h('div',{class:'rt'},h('b',0,e.n||'(без названия)'),h('small',0,priceFrom(e)+(e.pop?' · в популярных':''))),h('label',{class:'sw',on:{click:function(ev){ev.stopPropagation()}}},on,h('i')));list.append(row)});
+    var row=h('div',{class:'row'+(e.active===false?' off':''),on:{click:function(){go('exc',e.id)}}},th,h('div',{class:'rt'},h('b',0,e.n||'(без названия)'),h('small',0,priceFrom(e)+(C.home.pop.indexOf(e.id)>=0?' · на главной':''))),h('label',{class:'sw',on:{click:function(ev){ev.stopPropagation()}}},on,h('i')));list.append(row)});
     if(!n)list.append(h('p',{class:'muted'},'Ничего не найдено'))}
   q.addEventListener('input',function(){ui.q=q.value;draw()});draw();
   box.append(h('p',{class:'muted'},'Нажмите на экскурсию, чтобы изменить. Переключатель справа показывает или скрывает её на сайте.'),q,list,
-    h('div',{class:'tools'},toolbtn('+ Добавить экскурсию','',function(){var e={id:'e'+Date.now(),n:'Новая экскурсия',active:true,pop:false,desc:'',photos:[],childCm:100,childNote:'',variants:[{n:'Стандартная',price:0,perBoat:false}]};C.excursions.unshift(e);touch();go('exc',e.id)})),
+    h('div',{class:'tools'},toolbtn('+ Добавить экскурсию','',function(){var e={id:'e'+Date.now(),n:'Новая экскурсия',active:true,pop:false,desc:'',photos:[],childCm:100,childNote:'',kid:{f:0,t:0,age:''},variants:[{n:'Стандартная',price:0,perBoat:false,unit:0}]};C.excursions.unshift(e);touch();go('exc',e.id)})),
     importCard());
   return box};
 function importCard(){
@@ -244,20 +277,51 @@ function importCard(){
     btn.disabled=false});
   return h('div',{class:'card'},h('h3',0,'Готовые описания'),h('span',{class:'hint'},'Вставляет подготовленные описания в экскурсии с подходящими названиями. По умолчанию заполняются только пустые описания, уже написанные вами не трогаются.'),
     h('label',{class:'sw'},rep,h('i'),h('span',0,'Заменить и уже заполненные описания')),h('div',{class:'tools'},btn),res)}
+function unitSel(v){var o={u:String(v.unit||0)};return sel('Цена указана',o,'u',[['0','за человека'],['1','за лодку'],['2','за машину'],['3','за группу']],function(){v.unit=+o.u;v.perBoat=v.unit>0})}
+function kidCard(e){e.kid=e.kid||{f:0,t:0,age:''};var k=e.kid,out=h('p',{class:'muted',style:'margin:12px 0 0'});
+  function say2(){var t=k.age?'только «'+k.age+'», детских билетов нет':k.f?'до '+k.f+' см бесплатно, '+(k.t>k.f?k.f+'–'+k.t+' см детский билет, выше '+k.t+' см полный':'выше '+k.f+' см полный билет'):'«Дети, цена у гида»';out.textContent='На сайте будет: '+t+'.'}
+  var c=h('div',{class:'card'},h('h3',0,'Дети'),h('span',{class:'hint'},'Рост в сантиметрах. Если правила не известны, оставьте нули.'),txt('Бесплатно до, см',k,'f',{num:1,type:'number'}),txt('Детский билет до, см (0, если его нет)',k,'t',{num:1,type:'number'}),txt('Ограничение по возрасту',k,'age',{hint:'Например: возраст старше 13 лет. Если заполнено, детские билеты не показываются.'}),out);
+  c.addEventListener('input',say2);say2();return c}
 function excEdit(e){
   var vb=h('div');function dv(){vb.innerHTML='';e.variants.forEach(function(v,i){vb.append(h('div',{class:'vrow'},txt('Вариант (например, «С гидом»)',v,'n'),txt('Цена, ¥',v,'price',{num:1,type:'number'}),
-    h('div',{class:'full'},sw('Цена за всю лодку или группу',v,'perBoat'),toolbtn('Удалить','red',function(){e.variants.splice(i,1);touch();dv()}))))});
-    vb.append(h('div',{class:'tools'},toolbtn('+ Добавить вариант','sec',function(){e.variants.push({n:'Новый вариант',price:0,perBoat:false});touch();dv()})))}
+    h('div',{class:'full'},unitSel(v),toolbtn('Удалить','red',function(){e.variants.splice(i,1);touch();dv()}))))});
+    vb.append(h('div',{class:'tools'},toolbtn('+ Добавить вариант','sec',function(){e.variants.push({n:'Новый вариант',price:0,perBoat:false,unit:0});touch();dv()})))}
   dv();
   var ix=C.excursions.indexOf(e);
-  return h('div',0,back('exc'),h('div',{class:'card'},txt('Название',e,'n',{hint:'Так экскурсия называется в списке и в заявке.'}),sw('Показывать на сайте',e,'active'),h('br'),sw('Плитка в «Популярных экскурсиях» на главной (нужно ровно 6)',e,'pop'),txt('Короткое название для плитки',e,'short',{hint:'Показывается на плитке «Популярные», в заголовке окна экскурсии и в нижнем меню. Если пусто, всё, что в скобках, отрезается само. Полное название остаётся в списке выбора и в заявке.'})),
-    h('div',{class:'card'},h('h3',0,'Описание'),rte('Текст для окна экскурсии',e,'desc','Видят туристы, когда нажимают на плитку экскурсии.')),
-    h('div',{class:'card'},h('h3',0,'Варианты и цены'),h('span',{class:'hint'},'Цена 0 показывается как «бесплатно». Цена не умножается на число людей, если включено «за лодку».'),vb),
-    h('div',{class:'card'},h('h3',0,'Дети'),txt('Бесплатно до, см',e,'childCm',{num:1,type:'number'}),txt('Своя памятка (необязательно)',e,'childNote',{hint:'Если пусто, берётся общая памятка из «Тексты сайта».'})),
-    h('div',{class:'card'},h('h3',0,'Фото (до 8)'),h('span',{class:'hint'},'Нажмите на фото, чтобы выбрать, какая часть видна в превью, и сделать его обложкой плитки (★). Если обложка не выбрана, на плитке первое фото. Вертикальные фото подходят.'),photos(e,'photos',8,1600,null,true)),
+  return h('div',0,back('exc'),h('div',{class:'card'},txt('Название',e,'n',{hint:'Полное название, так экскурсия называется в заявке.'}),sw('Показывать на сайте',e,'active'),h('br'),chk('Показывать на главной, в «'+(C.home.popT||'Куда съездить')+'»',C.home.pop.indexOf(e.id)>=0,function(v){setIn(C.home.pop,e.id,v)}),txt('Короткое название',e,'short',{hint:'Показывается в списке, на главной и в заголовке страницы. Если пусто, всё, что в скобках, отрезается само. Полное название остаётся в заявке.'})),
+    h('div',{class:'card'},h('h3',0,'Описание'),rte('Текст страницы экскурсии',e,'desc','На сайте видны первые две строки, остальное по кнопке «Читать полностью».')),
+    h('div',{class:'card'},h('h3',0,'Варианты и цены'),h('span',{class:'hint'},'Цена 0 показывается как «бесплатно». Цена «за лодку», «за машину» и «за группу» на число людей не умножается.'),vb),
+    kidCard(e),
+    h('div',{class:'card'},h('h3',0,'Фильтры'),h('span',{class:'hint'},'В каких фильтрах списка показывать экскурсию.'),C.filters.map(function(f){return h('div',0,chk(f.n,f.ids.indexOf(e.id)>=0,function(v){setIn(f.ids,e.id,v)}))})),
+    imgEdit(e,'img','exc',function(d){var x=d.excursions.filter(function(q){return q.id===e.id})[0];return x&&x.img}),
     h('div',{class:'tools'},toolbtn('↑ Выше','sec',function(){if(move(C.excursions,ix,-1))go('exc',e.id)}),toolbtn('↓ Ниже','sec',function(){if(move(C.excursions,ix,1))go('exc',e.id)}),
       toolbtn('Копия','sec',function(){var c=JSON.parse(JSON.stringify(e));c.id='e'+Date.now();c.n+=' (копия)';C.excursions.splice(ix+1,0,c);touch();go('exc',c.id)}),
-      toolbtn('Удалить','red',function(){if(confirm('Удалить «'+e.n+'»? Её можно просто скрыть переключателем.')){C.excursions.splice(ix,1);touch();go('exc')}})))}
+      toolbtn('Удалить','red',function(){if(confirm('Удалить «'+e.n+'»? Её можно просто скрыть переключателем.')){C.excursions.splice(ix,1);setIn(C.home.pop,e.id,false);C.filters.forEach(function(f){setIn(f.ids,e.id,false)});touch();go('exc')}})))}
+
+V.main=function(){
+  var H=C.home,pb=h('div'),wb=h('div');
+  function dp(){pb.innerHTML='';H.pop=H.pop.filter(function(id){return C.excursions.some(function(e){return e.id===id})});
+    H.pop.forEach(function(id,i){var e=C.excursions.filter(function(x){return x.id===id})[0],im=e.img&&(e.img.h||e.img.s||e.img.u),th=h('div',{class:'th'});if(im)bg(th,im,e.img.c?[50,50]:e.img.f);
+      pb.append(h('div',{class:'row',style:'cursor:default'},th,h('div',{class:'rt'},h('b',0,e.short||e.n.replace(/\s*\([^)]*\)/g,'')),h('small',0,!im?'нет фото, не покажется':e.active===false?'скрыта, не покажется':''),h('div',{class:'tools',style:'margin:8px 0 0'},toolbtn('↑','sec',function(){if(move(H.pop,i,-1))dp()}),toolbtn('↓','sec',function(){if(move(H.pop,i,1))dp()}),toolbtn('Убрать','red',function(){H.pop.splice(i,1);touch();dp()}))))) });
+    var a={v:''},rest=C.excursions.filter(function(e){return H.pop.indexOf(e.id)<0&&e.active!==false});
+    if(rest.length)pb.append(sel('Добавить экскурсию',a,'v',[['','Выберите…']].concat(rest.map(function(e){return [e.id,e.short||e.n]})),function(){if(a.v){H.pop.push(a.v);dp()}}))}
+  function dw(){wb.innerHTML='';H.why.forEach(function(x,i){wb.append(h('div',{class:'vrow',style:'display:block'},txt('Заголовок',x,'t'),txt('Текст',x,'p',{area:1}),h('div',{class:'tools'},toolbtn('↑','sec',function(){if(move(H.why,i,-1))dw()}),toolbtn('↓','sec',function(){if(move(H.why,i,1))dw()}),toolbtn('Удалить','red',function(){H.why.splice(i,1);touch();dw()}))))});
+    wb.append(h('div',{class:'tools'},toolbtn('+ Добавить пункт','sec',function(){H.why.push({t:'Новый пункт',p:''});touch();dw()})))}
+  dp();dw();
+  return h('div',0,h('p',{class:'muted'},'Блоки в том же порядке, что на сайте.'),
+    imgEdit(H,'hero','hero',function(d){return d.home.hero},'Главный экран: фото'),
+    h('div',{class:'card'},h('h3',0,'Главный экран: текст'),txt('Строка 1 (самая крупная)',H,'t1'),txt('Строка 2',H,'t2'),txt('Строка 3',H,'t3'),txt('Текст под заголовком',H,'p',{area:1})),
+    imgEdit(H,'bay','wide',function(d){return d.home.bay},'Плитка бухт: фото'),
+    h('div',{class:'card'},h('h3',0,'Плитка бухт: текст'),txt('Название',H,'bayT'),txt('Подпись',H,'bayP')),
+    h('div',{class:'card'},h('h3',0,'Экскурсии на главной'),txt('Заголовок блока',H,'popT'),pb),
+    h('div',{class:'card'},h('h3',0,'Почему у нас'),txt('Заголовок блока',H,'whyT'),h('span',{class:'hint'},'Слова «Подписывайтесь на наш Telegram-канал» сами становятся ссылкой на канал.'),wb),
+    h('div',{class:'card'},h('h3',0,'Заголовки остальных блоков'),txt('Команда',H,'teamT'),txt('Отзывы',H,'rvT'),txt('Реквизиты',H,'safeT')))};
+V.filters=function(){var box=h('div');
+  function draw(){box.innerHTML='';C.filters.forEach(function(f,i){var p=h('div',{class:'pick'}),cnt=h('span',{class:'hint'});function n(){cnt.textContent='Экскурсий: '+C.excursions.filter(function(e){return f.ids.indexOf(e.id)>=0}).length}
+      C.excursions.forEach(function(e){var c=h('input',{type:'checkbox',checked:f.ids.indexOf(e.id)>=0});c.addEventListener('change',function(){setIn(f.ids,e.id,c.checked);touch();n()});p.append(h('label',0,c,e.short||e.n))});n();
+      box.append(h('details',{class:'grp'},h('summary',0,f.n||'(без названия)'),h('div',{class:'in'},txt('Название фильтра',f,'n'),cnt,p,h('div',{class:'tools'},toolbtn('↑ Раньше','sec',function(){if(move(C.filters,i,-1))draw()}),toolbtn('↓ Позже','sec',function(){if(move(C.filters,i,1))draw()}),toolbtn('Удалить','red',function(){if(confirm('Удалить фильтр «'+f.n+'»? Экскурсии останутся.')){C.filters.splice(i,1);touch();draw()}})))))});
+    box.append(h('div',{class:'tools'},toolbtn('+ Добавить фильтр','',function(){C.filters.push({n:'Новый фильтр',ids:[]});touch();draw()})))}
+  draw();return h('div',0,h('p',{class:'muted'},'Кнопки над списком экскурсий. «Все» есть всегда. Фильтр без экскурсий на сайте не показывается.'),box)};
 
 V.tour=function(){
   var cities=h('div');function dc(){cities.innerHTML='';C.cities.forEach(function(x,i){
@@ -278,34 +342,34 @@ V.tour=function(){
 function listPage(key,title,tk,defTitle,ph){
   var items=C[key],tkey=tk;
   var l=h('div');items.forEach(function(b,i){l.append(h('div',{class:'row'+(b.active===false?' off':''),on:{click:function(){go('pages',key+':'+i)}}},h('div',{class:'rt'},h('b',0,b.n||'(без названия)'),h('small',0,b.text?'описание есть':'нет описания'))))});
-  return h('div',0,back('pages'),h('div',{class:'card'},txt('Заголовок окна',C.texts,tk),h('span',{class:'hint'},'Оставьте пустым: заголовок будет таким же, как на плитке на главной.')),h('p',{class:'muted'},ph),l,
+  return h('div',0,back('pages'),h('p',{class:'muted'},ph),l,
     h('div',{class:'tools'},toolbtn('+ Добавить пункт','sec',function(){items.push({n:'Новый пункт',text:'',active:true});touch();go('pages',key+':'+(items.length-1))}),key==='apps'?toolbtn('Загрузить готовые тексты','sec',function(){if(!confirm('Заменить весь список готовым набором из 6 пунктов (Связь и интернет, Такси, Оплата, Карты и навигация, Переводчики, Еда)? Ваши правки в этом списке будут заменены. После этого нажмите «Сохранить».'))return;api('defaultapps').then(function(r){C.apps=r.apps;touch();go('pages','apps')})}):null))}
 function itemPage(key,i,label){
   var items=C[key],b=items[i];if(!b){ui.sub=key;return V.pages()}
-  return h('div',0,back('pages',key),h('div',{class:'card'},txt('Название пункта',b,'n'),sw('Показывать в списке',b,'active'),rte('Описание (раскрывается по нажатию на название)',b,'text')),
-    key==='combo'?h('div',{class:'card'},h('h3',0,'Фото (до 8)'),h('span',{class:'hint'},'Карусель встаёт в раздел перед абзацем «День 1» (если такого абзаца нет, в начало раздела). Под фото сама появляется подсказка нажать на фото. Пока фото не загружены, карусели нет.'),photos(b,'photos',8,1600,null,false)):null,
+  return h('div',0,back('pages',key),h('div',{class:'card'},txt('Название пункта',b,'n'),sw('Показывать в списке',b,'active'),key==='combo'?txt('Подпись под названием',b,'cap',{hint:'Например: 2 дня, 1 ночь.'}):null,rte('Текст страницы',b,'text')),
+    key==='combo'?imgEdit(b,'img','card',function(d){var x=d.combo.filter(function(q){return q.n===b.n})[0];return x&&x.img}):null,
     h('div',{class:'tools'},toolbtn('↑ Выше','sec',function(){if(move(items,i,-1))go('pages',key+':'+(i-1))}),toolbtn('↓ Ниже','sec',function(){if(move(items,i,1))go('pages',key+':'+(i+1))}),toolbtn('Удалить','red',function(){if(confirm('Удалить пункт «'+b.n+'»?')){items.splice(i,1);touch();go('pages',key)}})))}
 V.pages=function(){
-  if(ui.sub==='apps')return listPage('apps','Приложения для Китая','appsTitle','','Пункты окна «Приложения для Китая». Нажмите на пункт, чтобы изменить название и описание.');
-  if(ui.sub==='combo')return listPage('combo','Комбинированные туры','comboTitle','','Разделы окна «Комбинированные туры». Нажмите на раздел, чтобы изменить название и текст. Цены не указываем.');
+  if(ui.sub==='apps')return listPage('apps','Приложения для Китая','appsTitle','','Пункты вкладки «Приложения» в памятке туриста. Нажмите на пункт, чтобы изменить название и описание.');
+  if(ui.sub==='combo')return listPage('combo','Комбинированные туры','comboTitle','','Туры раздела Premium. Нажмите на тур, чтобы изменить название, подпись, фото и текст. Цены не указываем.');
   if(/^combo:\d+$/.test(ui.sub||''))return itemPage('combo',+ui.sub.split(':')[1]);
-  if(ui.sub==='info')return listPage('info','Информация по стране','infoTitle','','Разделы окна «Информация по стране — Китай». Нажмите на раздел, чтобы изменить название и текст.');
+  if(ui.sub==='info')return listPage('info','Информация по стране','infoTitle','','Пункты вкладки «О стране» в памятке туриста. Нажмите на раздел, чтобы изменить название и текст.');
   if(/^apps:\d+$/.test(ui.sub||''))return itemPage('apps',+ui.sub.split(':')[1]);
   if(/^info:\d+$/.test(ui.sub||''))return itemPage('info',+ui.sub.split(':')[1]);
-  if(ui.sub==='heal')return h('div',0,back('pages'),h('div',{class:'card'},txt('Заголовок окна',C.heal,'title'),rte('Текст окна «Лечение на Хайнане»',C.heal,'text','Открывается по нажатию на баннер «Лечение» и на карточку «Узнать больше».')));
+  if(ui.sub==='heal')return h('div',0,back('pages'),h('div',{class:'card'},rte('Текст страницы «Лечение»',C.heal,'text','Заголовки «Обходим стороной» и «На что обращать внимание» превращаются в красный и зелёный блоки, не меняйте их слова.')),imgEdit(C.heal,'img','page',function(d){return d.heal.img}));
   if(ui.sub==='bays'){var l=h('div');C.bays.forEach(function(b,i){l.append(h('div',{class:'row'+(b.active===false?' off':''),on:{click:function(){go('pages','bay:'+i)}}},h('div',{class:'rt'},h('b',0,b.n||'(без названия)'),h('small',0,b.text?'описание есть':'нет описания'))))});
-    return h('div',0,back('pages'),h('div',{class:'card'},txt('Заголовок окна',C.texts,'baysTitle'),h('span',{class:'hint'},'Оставьте пустым: заголовок будет таким же, как на плитке «'+(C.texts.cardBays||'Какую бухту выбрать?')+'» на главной.')),h('p',{class:'muted'},'Бухты из списка в подборе тура. Нажмите, чтобы изменить название и описание.'),l,h('div',{class:'tools'},toolbtn('+ Добавить бухту','sec',function(){C.bays.push({n:'Новая бухта',text:'',active:true});touch();go('pages','bay:'+(C.bays.length-1))})))}
+    return h('div',0,back('pages'),h('p',{class:'muted'},'Бухты из списка в подборе тура. Нажмите, чтобы изменить название и описание.'),l,h('div',{class:'tools'},toolbtn('+ Добавить бухту','sec',function(){C.bays.push({n:'Новая бухта',text:'',cap:'',active:true});touch();go('pages','bay:'+(C.bays.length-1))})))}
   if(/^bay:/.test(ui.sub||'')){var i=+ui.sub.slice(4),b=C.bays[i];if(!b){ui.sub='bays';return V.pages()}
-    return h('div',0,back('pages','bays'),h('div',{class:'card'},txt('Название бухты',b,'n'),sw('Показывать в списке',b,'active'),rte('Описание (раскрывается по нажатию на название бухты)',b,'text')),
+    return h('div',0,back('pages','bays'),h('div',{class:'card'},txt('Название бухты',b,'n'),sw('Показывать в списке',b,'active'),txt('Подпись в списке',b,'cap',{hint:'Одна короткая строка: чем бухта отличается.'}),rte('Текст страницы бухты',b,'text','Первая строка показывается крупнее, как подзаголовок.')),imgEdit(b,'img','page',function(d){var x=d.bays.filter(function(q){return q.n===b.n})[0];return x&&x.img}),
       h('div',{class:'tools'},toolbtn('↑ Выше','sec',function(){if(move(C.bays,i,-1))go('pages','bay:'+(i-1))}),toolbtn('↓ Ниже','sec',function(){if(move(C.bays,i,1))go('pages','bay:'+(i+1))}),toolbtn('Удалить','red',function(){if(confirm('Удалить бухту «'+b.n+'»?')){C.bays.splice(i,1);touch();go('pages','bays')}})))}
-  return h('div',0,h('p',{class:'muted'},'Страницы, которые открываются поверх сайта.'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','heal')}}},'Лечение на Хайнане'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','bays')}}},(C.texts.cardBays||'Какую бухту выбрать?')),h('button',{type:'button',class:'big',on:{click:function(){go('pages','apps')}}},C.texts.cardApps||'Приложения для Китая'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','info')}}},C.texts.cardInfo||'Информация по стране — Китай'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','combo')}}},C.texts.comboBanner||'Комбинированные туры'))};
+  return h('div',0,h('p',{class:'muted'},'Выберите страницу.'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','heal')}}},'Лечение на Хайнане'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','bays')}}},'Бухты'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','apps')}}},'Памятка: приложения'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','info')}}},'Памятка: о стране'),h('button',{type:'button',class:'big',on:{click:function(){go('pages','combo')}}},'Premium: комбинированные туры'))};
 
 var SK=[['youtube','YouTube'],['vkvideo','VK Видео'],['vk','ВКонтакте'],['tiktok','TikTok'],['instagram','Instagram'],['dzen','Дзен'],['rutube','Rutube'],['telegram','Telegram'],['whatsapp','WhatsApp'],['link','Другая ссылка']];
 V.social=function(){var l=h('div');C.social=C.social||[];
   function draw(){l.innerHTML='';C.social.forEach(function(s,i){l.append(h('div',{class:'card'},sel('Значок',s,'k',SK),txt('Название (для себя)',s,'n'),txt('Ссылка',s,'url',{hint:'Полный адрес, начиная с https://. Пока ссылки нет, значок на сайте не показывается.'}),sw('Показывать на сайте',s,'active'),
     h('div',{class:'tools'},toolbtn('↑ Выше','sec',function(){if(move(C.social,i,-1))draw()}),toolbtn('↓ Ниже','sec',function(){if(move(C.social,i,1))draw()}),toolbtn('Удалить','red',function(){if(confirm('Удалить «'+(s.n||'соцсеть')+'»? Её можно просто скрыть переключателем.')){C.social.splice(i,1);touch();draw()}}))))});
     l.append(h('div',{class:'tools'},toolbtn('+ Добавить соцсеть','',function(){C.social.push({k:'link',n:'Новая соцсеть',url:'',active:true});touch();draw()})))}
-  draw();return h('div',0,h('p',{class:'muted'},'Значки в тёмном блоке внизу сайта, по центру. Порядок здесь такой же, как на сайте: стрелки ↑ ↓ меняют очерёдность. Заголовок блока меняется в «Тексты сайта → Нижнее меню».'),l)};
+  draw();return h('div',0,h('p',{class:'muted'},'Значки внизу бокового меню. Стрелки ↑ ↓ меняют очерёдность.'),l)};
 
 var RSRC=[['','Не указывать'],['whatsapp','WhatsApp'],['instagram','Instagram'],['telegram','Telegram'],['gis','2ГИС'],['google','Google Карты'],['yandex','Яндекс Карты'],['vk','ВКонтакте'],['tiktok','TikTok'],['youtube','YouTube'],['other','Другое (впишу сам)']];
 V.reviews=function(){
@@ -314,13 +378,12 @@ V.reviews=function(){
     return h('div',0,back('reviews'),h('div',{class:'card'},txt('Имя или ник',r,'n'),sel('Где оставлен отзыв',r,'src',RSRC),txt('Название источника (только для «Другое»)',r,'srcName'),h('span',{class:'l muted',style:'display:block;margin-top:12px'},'Аватарка (необязательно, без неё покажется первая буква имени)'),photos(ph,'p',1,400,function(){r.avatar=ph.p[0]||''}),txt('Текст отзыва',r,'text',{area:1}),sw('Показывать на сайте',r,'active')),
       h('div',{class:'tools'},toolbtn('↑ Выше','sec',function(){if(move(C.reviews,i,-1))go('reviews',i-1)}),toolbtn('↓ Ниже','sec',function(){if(move(C.reviews,i,1))go('reviews',i+1)}),toolbtn('Удалить','red',function(){if(confirm('Удалить отзыв «'+(r.n||'')+'»? Его можно просто скрыть переключателем.')){C.reviews.splice(i,1);touch();go('reviews')}})))}ui.sub=null}
   var l=h('div');C.reviews.forEach(function(r,i){var th=h('div',{class:'th'},r.avatar?null:(r.n||'?').charAt(0));if(r.avatar)th.style.backgroundImage="url('"+r.avatar.replace(/'/g,'%27')+"')";l.append(h('div',{class:'row'+(r.active===false?' off':''),on:{click:function(){go('reviews',i)}}},th,h('div',{class:'rt'},h('b',0,r.n||'(без имени)'),h('small',0,(r.text||'').slice(0,60)))))});
-  return h('div',0,h('p',{class:'muted'},'Отзывы показываются на сайте после блока «Наша команда» каруселью: по одному, листаются сами. Пока нет ни одного отзыва, блок на сайте скрыт.'),
-    h('div',{class:'card'},txt('Задержка между отзывами, секунд',C.settings,'reviewDelay',{num:1,type:'number',hint:'От 1 до 30. Заголовок и подпись блока меняются в «Тексты сайта → Отзывы».'})),l,
+  return h('div',0,h('p',{class:'muted'},'Отзывы показываются на главной после блока команды, их листают вбок. Пока нет ни одного отзыва, блок скрыт.'),l,
     h('div',{class:'tools'},toolbtn('+ Добавить отзыв','',function(){C.reviews.push({n:'Новый отзыв',src:'',srcName:'',avatar:'',text:'',active:true});touch();go('reviews',C.reviews.length-1)})))};
 
 V.contacts=function(){return h('div',0,
-  h('div',{class:'card'},h('h3',0,'Контакты'),txt('WhatsApp основной',C.contacts,'whatsapp',{type:'tel',hint:'Только цифры, без плюса. Подбор тура, поддержка, нижняя панель.'}),txt('WhatsApp для лечения',C.contacts,'waHeal',{type:'tel'}),txt('WhatsApp для заказа экскурсий',C.contacts,'waExc',{type:'tel'}),txt('Telegram',C.contacts,'telegram',{hint:'Имя без @. Кнопки заявки и нижняя панель.'}),txt('Telegram-канал',C.contacts,'channel',{hint:'Имя без @. Кнопка «Подписаться».'}),txt('Max (ссылка)',C.contacts,'max',{hint:'Можно оставить пустым, кнопка скроется.'})),
-  h('div',{class:'card'},h('h3',0,'Реквизиты'),txt('ИП (название)',C.legal,'ip'),txt('БИН',C.legal,'bin'),txt('Номер уведомления о турагентской деятельности',C.legal,'notice'),txt('Адрес (внизу сайта)',C.legal,'address',{area:1,hint:'Показывается внизу сайта по центру. Пустое поле скрывает блок.'}),txt('Виджет 2ГИС (код вставки)',C.legal,'gis',{area:1,hint:'Вставьте код целиком (начинается с <iframe). Виджет показывается внизу сайта справа от адреса. Принимается только код с адресом widget.2gis.ru, widget.2gis.kz и т. п., остальное отбрасывается. Пустое поле убирает виджет.'})))};
+  h('div',{class:'card'},h('h3',0,'Контакты'),txt('WhatsApp основной',C.contacts,'whatsapp',{type:'tel',hint:'Только цифры, без плюса. Подбор тура и Premium.'}),txt('WhatsApp для лечения',C.contacts,'waHeal',{type:'tel'}),txt('WhatsApp для заказа экскурсий',C.contacts,'waExc',{type:'tel'}),txt('Telegram',C.contacts,'telegram',{hint:'Имя без @. Кнопки заявок.'}),txt('Telegram-канал',C.contacts,'channel',{hint:'Имя без @. Ссылка в блоке «Почему у нас».'})),
+  h('div',{class:'card'},h('h3',0,'Реквизиты'),txt('ИП (название)',C.legal,'ip'),txt('БИН',C.legal,'bin'),txt('Номер уведомления о турагентской деятельности',C.legal,'notice'),txt('Адрес (внизу сайта)',C.legal,'address',{area:1,hint:'Показывается внизу главной и в боковом меню.'}))) };
 
 V.team=function(){
   if(ui.sub!=null){var i=+ui.sub,m=C.team[i];if(m){var ph={p:m.photo?[m.photo]:[]};return h('div',0,back('team'),h('div',{class:'card'},txt('Имя',m,'name'),txt('Должность',m,'role'),h('span',{class:'l muted',style:'display:block;margin-top:12px'},'Фото (необязательно)'),photos(ph,'p',1,600,function(){m.photo=ph.p[0]||''})),
@@ -328,10 +391,6 @@ V.team=function(){
   var l=h('div');C.team.forEach(function(m,i){var th=h('div',{class:'th'},m.photo?null:(m.name||'?').charAt(0));if(m.photo)th.style.backgroundImage="url('"+m.photo.replace(/'/g,'%27')+"')";l.append(h('div',{class:'row',on:{click:function(){go('team',i)}}},th,h('div',{class:'rt'},h('b',0,m.name),h('small',0,m.role))))});
   return h('div',0,l,h('div',{class:'tools'},toolbtn('+ Добавить человека','sec',function(){C.team.push({name:'Новый человек',role:'',photo:''});touch();go('team',C.team.length-1)})))};
 
-V.texts=function(){var w=h('div');w.append(h('p',{class:'muted'},'Тексты в порядке появления на сайте. Раскрывайте нужный блок.'));
-  TG.forEach(function(g){var keys=g[1].filter(function(k){return k in C.texts});if(!keys.length)return;w.append(h('details',{class:'grp'},h('summary',0,g[0]),h('div',{class:'in'},keys.map(function(k){return txt(TL[k]||k,C.texts,k,{area:(C.texts[k]||'').length>60})}))))});
-  var known=[].concat.apply([],TG.map(function(g){return g[1]})),rest=Object.keys(C.texts).filter(function(k){return known.indexOf(k)<0&&['baysTitle','appsTitle','infoTitle','comboTitle','slogan','helpText','helpBtn','cardWhy','cardSupport','navWhy','footerText'].indexOf(k)<0});
-  if(rest.length)w.append(h('details',{class:'grp'},h('summary',0,'Остальное'),h('div',{class:'in'},rest.map(function(k){return txt(TL[k]||k,C.texts,k)}))));return w};
 
 V.set=function(){var vbox=h('div'),pw={};
   function loadV(){vbox.textContent='Загрузка…';api('versions').then(function(r){vbox.innerHTML='';if(!r.versions.length)vbox.append(h('p',{class:'muted'},'Пока нет сохранённых версий.'));r.versions.forEach(function(v){var d=v.id.replace(/^(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2}).*/,'$3.$2.$1 $4:$5');vbox.append(h('div',{class:'row',style:'cursor:default'},h('div',{class:'rt'},h('b',0,d)),toolbtn('Вернуть','sec',async function(){if(!confirm('Вернуть версию от '+d+'? Несохранённые правки пропадут.'))return;try{await api('restore',{id:v.id});await reload();say('Версия возвращена',true)}catch(e){say(e.message,false)}})))})}).catch(function(e){vbox.textContent=e.message})}
@@ -349,7 +408,7 @@ $('#drawer').onclick=function(e){if(e.target.id==='drawer')$('#drawer').classLis
 
 async function reload(){var r=await api('content');C=r.content;dirty=false;render()}
 async function save(){C.tours=TW.length||!C.tours.length?TW.map(function(o){return String(o.t||'').trim()}).filter(Boolean):C.tours;
-  try{say('Сохранение…',true);await api('save',{content:C});dirty=false;say('Сохранено. На сайте изменения появятся в течение минуты.',true)}catch(e){say(e.message,false)}}
+  try{say('Сохранение…',true);await api('save',{content:C});dirty=false;say('Сохранено. На сайте изменения появятся через 2–3 минуты.',true)}catch(e){say(e.message,false)}}
 $('#save').onclick=save;
 window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
 
