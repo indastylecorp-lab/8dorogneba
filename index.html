@@ -88,7 +88,7 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:roun
 .w{position:relative;display:flex;align-items:center;min-height:100px;padding:10px 18px;border-radius:24px;overflow:hidden;background:#1A2733}.w img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover}.w::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1A2733 42%,rgba(26,39,51,.7) 58%,rgba(26,39,51,0) 84%)}.w.no::after{background:linear-gradient(120deg,rgba(255,255,255,0) 50%,rgba(255,255,255,.05))}
 .w span{position:relative;z-index:1;max-width:58%;font-size:16px;font-weight:600;line-height:1.25;text-wrap:balance}.w.no span{max-width:none}.w small{display:block;margin-top:5px;font-size:13px;font-weight:400;color:var(--sub)}.w.big{min-height:128px}.w.big span{font-size:20px;letter-spacing:-.015em}
 .rt{position:relative;margin:0 0 0 7px}.rt::before{content:"";position:absolute;left:5px;top:21px;bottom:31px;width:1px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.22))}
-.rt a,.air{position:relative;display:block;padding:8px 0 8px 32px}.rt a::before{content:"";position:absolute;left:0;top:16px;width:11px;height:11px;border:1.5px solid #fff;border-radius:6px;background:var(--bg)}.rt b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.015em}.rt small{display:block;font-size:13.5px;line-height:1.4;color:var(--sub)}
+.rt a,.air{position:relative;display:block;padding:8px 0 8px 32px}.rt a::before{content:"";position:absolute;left:0;top:16px;width:11px;height:11px;border:1.5px solid #fff;border-radius:50%;background:var(--bg)}.rt b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.015em}.rt small{display:block;font-size:13.5px;line-height:1.4;color:var(--sub)}
 .air{padding:4px 0 5px 32px;font-size:13px;color:#A9BAC7}.air svg{position:absolute;left:-7px;top:3px;width:25px;height:25px;padding:4px;background:var(--bg)}
 .art{position:relative;padding-bottom:108px}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:var(--h)}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 .vl{position:absolute;left:0;right:0;top:0;height:calc(var(--h) + 1px);pointer-events:none;background:linear-gradient(180deg,rgba(18,28,38,.4) 0,rgba(18,28,38,0) 24%,rgba(18,28,38,.7) 62%,rgba(18,28,38,.96) 84%,var(--bg) 96%)}
@@ -295,7 +295,8 @@ function all(){
     $('#res').innerHTML=r.map(e=>{const m=Math.min(...e.v.map(v=>v[1]));return card('trip-'+e.id,e.s,m?(e.v.length>1?'от ':'')+m+' ¥'+(e.v[0][2]?PER[e.v[0][2]]:''):'есть бесплатный вариант',e.img)}).join('')||'<p class="box">Ничего не нашлось. Попробуйте другое слово.</p>'};
   if(so)$('#q').oninput=e=>{sq=e.target.value;dr()};dr();
 }
-const bays=()=>pg.innerHTML=flat(hd('Бухты Санья','По удалённости от аэропорта'),`<div class="rt">${D.bays.map((b,i)=>`<a href="#bay-${i}"><b>${esc(b.n)}</b><small>${esc(b.cap||lead(b.t))}</small></a>${i?'':`<div class="air">${ic(I.air,17,1.6)}Аэропорт</div>`}`).join('')}</div>`);
+// аэропорт стоит после Тяньли (она западнее), а если Тяньли не первая, то в начале списка
+const bays=()=>{const air=`<div class="air">${ic(I.air,17,1.6)}Аэропорт</div>`,w=/тяньли/i.test(D.bays[0]?.n||'');pg.innerHTML=flat(hd('Бухты Санья','По удалённости от аэропорта'),`<div class="rt">${w?'':air}${D.bays.map((b,i)=>`<a href="#bay-${i}"><b>${esc(b.n)}</b><small>${esc(b.cap||lead(b.t))}</small></a>${w&&!i?air:''}`).join('')}</div>`)};
 function bay(i){
   const b=D.bays[i];if(!b)return bays();
   const d=plain(b.t),s=d.firstElementChild,l=s?s.textContent:'';s?.remove();
