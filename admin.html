@@ -401,7 +401,7 @@ V.reviews=function(){
 V.contacts=function(){return h('div',0,
   h('div',{class:'card'},h('h3',0,'Контакты'),txt('WhatsApp основной',C.contacts,'whatsapp',{type:'tel',hint:'Только цифры, без плюса. Подбор тура и Premium.'}),txt('WhatsApp для лечения',C.contacts,'waHeal',{type:'tel'}),txt('WhatsApp для заказа экскурсий',C.contacts,'waExc',{type:'tel'}),txt('Telegram',C.contacts,'telegram',{hint:'Имя без @. Кнопки заявок.'}),txt('Telegram-канал',C.contacts,'channel',{hint:'Имя без @. Ссылка в блоке «Почему у нас».'})),
   h('div',{class:'card'},h('h3',0,'Тексты кнопок связи'),h('span',{class:'hint'},'Меняется только надпись, номер и сообщение остаются прежними. Если стереть надпись, после сохранения вернётся обычная.'),
-    [['Подбор тура','tour'],['Экскурсии','exc'],['Лечение','heal'],['Premium: комбинированные туры','combo']].map(function(g){return h('div',{class:'bt'},h('b',0,g[0]),g[1]==='exc'?txt('Кнопка брони',C.btn,'exc',{max:20,hint:'До 20 знаков, места рядом с ценой немного.'}):[txt('Кнопка WhatsApp',C.btn,g[1]+'Wa',{max:34}),txt('Кнопка Telegram',C.btn,g[1]+'Tg',{max:34})])})),
+    [['Подбор тура','tour'],['Экскурсии','exc'],['Лечение','heal'],['Premium: комбинированные туры','combo']].map(function(g){return h('div',{class:'bt'},h('b',0,g[0]),g[1]==='exc'?[txt('Кнопка WhatsApp',C.btn,'exc',{max:20,hint:'До 20 знаков.'}),txt('Кнопка заявки через бота',C.btn,'excBot',{max:24,hint:'До 24 знаков. Самолётик Telegram сайт поставит сам. Кнопка видна, когда бот подключён: «Настройки», «Заявки в Telegram».'}),txt('Текст под датой экскурсии',C.btn,'excDay',{area:1,max:160})]:[txt('Кнопка WhatsApp',C.btn,g[1]+'Wa',{max:34}),txt('Кнопка Telegram',C.btn,g[1]+'Tg',{max:34})])})),
   h('div',{class:'card'},h('h3',0,'Реквизиты'),txt('ИП (название)',C.legal,'ip'),txt('БИН',C.legal,'bin'),txt('Номер уведомления о турагентской деятельности',C.legal,'notice'),txt('Адрес (внизу сайта)',C.legal,'address',{area:1,hint:'Показывается внизу главной и в боковом меню.'}))) };
 
 V.team=function(){
@@ -411,11 +411,24 @@ V.team=function(){
   return h('div',0,l,h('div',{class:'tools'},toolbtn('+ Добавить человека','sec',function(){C.team.push({name:'Новый человек',role:'',photo:''});touch();go('team',C.team.length-1)})))};
 
 
+function botCard(){var box=h('div');
+  function act(name,body,ok){return async function(){try{var r=await api(name,body||{});await ok(r)}catch(e){say(e.message,false);alert(e.message)}}}
+  function draw(){box.textContent='Загрузка…';api('bot').then(function(s){box.innerHTML='';
+    if(!s.token){box.append(h('p',{class:'muted'},'Бот не подключён: на Vercel не задана переменная TELEGRAM_BOT_TOKEN. Кнопка заявки на сайте скрыта.'));return}
+    if(s.error){box.append(h('p',{class:'err'},s.error),h('div',{class:'tools'},toolbtn('Проверить снова','sec',draw)));return}
+    var list=h('div');box.append(h('p',{class:'muted'},'Бот: @'+s.bot),h('p',{class:'muted'},s.chat?'Заявки приходят в группу «'+s.chat+'».':'Группа ещё не выбрана, кнопка заявки на сайте скрыта. Добавьте бота в группу и нажмите «Найти группу».'),list,
+      h('div',{class:'tools'},toolbtn(s.chat?'Сменить группу':'Найти группу',s.chat?'sec':'',act('botfind',null,function(r){list.innerHTML='';
+        if(!r.groups.length){list.append(h('p',{class:'hint'},'Бот пока не видит группу. Удалите его из группы, добавьте снова и нажмите кнопку ещё раз.'));return}
+        list.append(h('p',{class:'hint'},'Выберите группу:'));r.groups.forEach(function(g){list.append(h('div',{class:'row',style:'cursor:default'},h('div',{class:'rt'},h('b',0,g.title)),toolbtn('Выбрать','sec',act('botset',{id:g.id},function(){alert('Готово. В группу пришло сообщение от бота. Кнопка на сайте появится через несколько минут.');draw()}))))})})),
+        s.chat?toolbtn('Проверить связь','sec',act('bottest',null,function(){alert('Отправлено. Проверьте группу.')})):null,
+        s.chat?toolbtn('Отключить','red',function(){if(confirm('Отключить заявки через бота? Кнопка на сайте исчезнет.'))act('botoff',null,draw)()}):null))}).catch(function(e){box.textContent=e.message})}
+  draw();return h('div',{class:'card'},h('h3',0,'Заявки в Telegram'),box)}
 V.set=function(){var vbox=h('div'),pw={},vr=C.settings.verify=C.settings.verify||{g:'',y:'',b:''};
   function loadV(){vbox.textContent='Загрузка…';api('versions').then(function(r){vbox.innerHTML='';if(!r.versions.length)vbox.append(h('p',{class:'muted'},'Пока нет сохранённых версий.'));r.versions.forEach(function(v){var d=v.id.replace(/^(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2}).*/,'$3.$2.$1 $4:$5');vbox.append(h('div',{class:'row',style:'cursor:default'},h('div',{class:'rt'},h('b',0,d)),toolbtn('Вернуть','sec',async function(){if(!confirm('Вернуть версию от '+d+'? Несохранённые правки пропадут.'))return;try{await api('restore',{id:v.id});await reload();say('Версия возвращена',true)}catch(e){say(e.message,false)}})))})}).catch(function(e){vbox.textContent=e.message})}
   var vs=h('details',{class:'grp'},h('summary',0,'Прошлые версии (последние 10)'),h('div',{class:'in'},vbox));vs.addEventListener('toggle',function(){if(vs.open)loadV()});
   return h('div',0,h('div',{class:'card'},h('h3',0,'Поисковики'),sw('Скрыть сайт от поисковиков',C.settings,'noindex'),h('span',{class:'hint'},'Когда выключите и сохраните, сайт откроется для Google, Яндекса и других.'),
       h('details',{class:'grp',style:'margin-top:14px'},h('summary',0,'Коды подтверждения'),h('div',{class:'in'},h('span',{class:'hint'},'Google, Яндекс и Bing попросят доказать, что сайт ваш. Выберите у них способ «HTML-тег» и вставьте сюда то, что они покажут, целиком.'),txt('Google Search Console',vr,'g'),txt('Яндекс Вебмастер',vr,'y'),txt('Bing Webmaster',vr,'b')))),
+    botCard(),
     h('div',{class:'card'},h('h3',0,'Сменить пароль'),txt('Текущий пароль',pw,'cur',{type:'password'}),txt('Новый пароль (от 8 символов)',pw,'nw',{type:'password'}),h('div',{class:'tools'},toolbtn('Сменить пароль','',async function(){try{await api('password',{current:pw.cur||'',next:pw.nw||''});say('Пароль изменён',true)}catch(e){say(e.message,false)}}))),
     vs,h('div',{class:'tools'},toolbtn('Выйти','sec',async function(){await api('logout',{});location.reload()})))};
 

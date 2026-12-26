@@ -2,6 +2,7 @@ const auth = require('../lib/auth');
 const store = require('../lib/store');
 const content = require('../lib/content');
 const { ping } = require('../lib/seo');
+const bot = require('../lib/bot');
 
 const fail = (status, msg) => { const e = new Error(msg); e.status = status; return e; };
 const stamp = () => new Date().toISOString().replace(/[:.]/g, '-');
@@ -93,6 +94,11 @@ module.exports = async (req, res) => {
       const name = Date.now().toString(36) + '.' + EXT[type];
       return res.status(200).json({ url: await store.putImage(name, buf, type) });
     }
+    if (a === 'bot') return res.status(200).json(await bot.status());
+    if (a === 'botfind' && post) return res.status(200).json({ groups: await bot.groups() });
+    if (a === 'botset' && post) return res.status(200).json({ title: await bot.connect(body.id) });
+    if (a === 'bottest' && post) { await bot.send('✅ Проверка связи: заявки с сайта 8dorog.kz приходят сюда.'); return res.status(200).json({ ok: true }); }
+    if (a === 'botoff' && post) { await bot.off(); return res.status(200).json({ ok: true }); }
     if (a === 'password' && post) {
       const next = String(body.next || '');
       if (next.length < 8) throw fail(400, 'Новый пароль не короче 8 символов');

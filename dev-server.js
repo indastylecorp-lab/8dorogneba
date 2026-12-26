@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 const store = require('./lib/store');
-const H = { content: require('./api/content'), robots: require('./api/robots'), page: require('./api/page'), sitemap: require('./api/sitemap'), admin: require('./api/admin') };
+const H = { content: require('./api/content'), robots: require('./api/robots'), page: require('./api/page'), sitemap: require('./api/sitemap'), admin: require('./api/admin'), order: require('./api/order') };
 const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript', '.txt': 'text/plain; charset=utf-8' };
 const PORT = process.env.PORT || 3100;
 
@@ -22,6 +22,7 @@ http.createServer(async (req, res) => {
   try {
     if (p === '/api/content') return H.content(req, res);
     if (p === '/api/admin') return H.admin(req, res);
+    if (p === '/api/order') return await H.order(req, res);
     if (p === '/robots.txt' || p === '/api/robots') return H.robots(req, res);
     if (p === '/sitemap.xml') return await H.sitemap(req, res);
     if (/^\/(tury-hainan|lechenie|ekskursii|buhty|kombinirovannye-tury|pamyatka)?(\/|$)/.test(p)) { req.query = { p }; return await H.page(req, res); }
