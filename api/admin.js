@@ -1,6 +1,7 @@
 const auth = require('../lib/auth');
 const store = require('../lib/store');
 const content = require('../lib/content');
+const { ping } = require('../lib/seo');
 
 const fail = (status, msg) => { const e = new Error(msg); e.status = status; return e; };
 const stamp = () => new Date().toISOString().replace(/[:.]/g, '-');
@@ -60,8 +61,12 @@ module.exports = async (req, res) => {
     if (a === 'content') return res.status(200).json({ content: await content.load({ fresh: true }) });
     if (a === 'save' && post) {
       const c = content.clean(body.content);
+      const before = await content.load({ fresh: true });
       await snapshot();
       await store.writeJSON(content.CURRENT, c);
+      // первый раз поисковикам уходят все страницы, дальше только изменившиеся
+      const first = !(await store.readJSON('seo.json', { fresh: true }).catch(() => null));
+      if ((await ping(first ? null : before, await content.load({ fresh: true }))) && first) await store.writeJSON('seo.json', { at: new Date().toISOString() }).catch(() => {});
       return res.status(200).json({ ok: true, savedAt: new Date().toISOString() });
     }
     if (a === 'defaultapps') return res.status(200).json({ apps: content.DEFAULT.apps });

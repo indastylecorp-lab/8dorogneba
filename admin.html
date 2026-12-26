@@ -353,7 +353,8 @@ V.tour=function(){
   TW=C.tours.map(function(t){return {t:t}});dt();
   return h('div',0,h('p',{class:'muted'},'Что турист выбирает в форме «Подбор туров». Описания бухт редактируются в разделе «Страницы».'),
     h('div',{class:'card'},h('h3',0,'Города вылета и дни'),h('span',{class:'hint'},'«По расписанию» — календарь показывает только отмеченные дни. «По запросу» — даты не выбираются.'),cities),
-    h('div',{class:'card'},h('h3',0,'Список «Выбрать тур»'),tours))};
+    h('div',{class:'card'},h('h3',0,'Список «Выбрать тур»'),tours),
+    h('div',{class:'card'},h('h3',0,'Текст страницы туров'),txt('Заголовок страницы',C.tour,'t'),rte('Текст под формой',C.tour,'text','Его читают туристы и поисковики. Города и дни вылета добавляются в конец сами.')))};
 
 function listPage(key,title,tk,defTitle,ph){
   var items=C[key],tkey=tk;
@@ -410,10 +411,11 @@ V.team=function(){
   return h('div',0,l,h('div',{class:'tools'},toolbtn('+ Добавить человека','sec',function(){C.team.push({name:'Новый человек',role:'',photo:''});touch();go('team',C.team.length-1)})))};
 
 
-V.set=function(){var vbox=h('div'),pw={};
+V.set=function(){var vbox=h('div'),pw={},vr=C.settings.verify=C.settings.verify||{g:'',y:'',b:''};
   function loadV(){vbox.textContent='Загрузка…';api('versions').then(function(r){vbox.innerHTML='';if(!r.versions.length)vbox.append(h('p',{class:'muted'},'Пока нет сохранённых версий.'));r.versions.forEach(function(v){var d=v.id.replace(/^(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2}).*/,'$3.$2.$1 $4:$5');vbox.append(h('div',{class:'row',style:'cursor:default'},h('div',{class:'rt'},h('b',0,d)),toolbtn('Вернуть','sec',async function(){if(!confirm('Вернуть версию от '+d+'? Несохранённые правки пропадут.'))return;try{await api('restore',{id:v.id});await reload();say('Версия возвращена',true)}catch(e){say(e.message,false)}})))})}).catch(function(e){vbox.textContent=e.message})}
   var vs=h('details',{class:'grp'},h('summary',0,'Прошлые версии (последние 10)'),h('div',{class:'in'},vbox));vs.addEventListener('toggle',function(){if(vs.open)loadV()});
-  return h('div',0,h('div',{class:'card'},h('h3',0,'Поисковики'),sw('Скрыть сайт от поисковиков',C.settings,'noindex'),h('span',{class:'hint'},'Оставьте включённым, пока сайт на временном адресе. Выключите, когда подключите домен.')),
+  return h('div',0,h('div',{class:'card'},h('h3',0,'Поисковики'),sw('Скрыть сайт от поисковиков',C.settings,'noindex'),h('span',{class:'hint'},'Когда выключите и сохраните, сайт откроется для Google, Яндекса и других.'),
+      h('details',{class:'grp',style:'margin-top:14px'},h('summary',0,'Коды подтверждения'),h('div',{class:'in'},h('span',{class:'hint'},'Google, Яндекс и Bing попросят доказать, что сайт ваш. Выберите у них способ «HTML-тег» и вставьте сюда то, что они покажут, целиком.'),txt('Google Search Console',vr,'g'),txt('Яндекс Вебмастер',vr,'y'),txt('Bing Webmaster',vr,'b')))),
     h('div',{class:'card'},h('h3',0,'Сменить пароль'),txt('Текущий пароль',pw,'cur',{type:'password'}),txt('Новый пароль (от 8 символов)',pw,'nw',{type:'password'}),h('div',{class:'tools'},toolbtn('Сменить пароль','',async function(){try{await api('password',{current:pw.cur||'',next:pw.nw||''});say('Пароль изменён',true)}catch(e){say(e.message,false)}}))),
     vs,h('div',{class:'tools'},toolbtn('Выйти','sec',async function(){await api('logout',{});location.reload()})))};
 

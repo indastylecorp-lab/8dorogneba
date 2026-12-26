@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 const store = require('./lib/store');
-const H = { content: require('./api/content'), robots: require('./api/robots'), admin: require('./api/admin') };
-const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript' };
+const H = { content: require('./api/content'), robots: require('./api/robots'), page: require('./api/page'), sitemap: require('./api/sitemap'), admin: require('./api/admin') };
+const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.js': 'text/javascript', '.txt': 'text/plain; charset=utf-8' };
 const PORT = process.env.PORT || 3100;
 
 http.createServer(async (req, res) => {
@@ -23,7 +23,9 @@ http.createServer(async (req, res) => {
     if (p === '/api/content') return H.content(req, res);
     if (p === '/api/admin') return H.admin(req, res);
     if (p === '/robots.txt' || p === '/api/robots') return H.robots(req, res);
-    let f = p === '/' ? '/index.html' : p === '/admin' ? '/admin.html' : p === '/old' ? '/old.html' : p;
+    if (p === '/sitemap.xml') return await H.sitemap(req, res);
+    if (/^\/(tury-hainan|lechenie|ekskursii|buhty|kombinirovannye-tury|pamyatka)?(\/|$)/.test(p)) { req.query = { p }; return await H.page(req, res); }
+    let f = p === '/admin' ? '/admin.html' : p === '/old' ? '/old.html' : p;
     let file = path.join(__dirname, f);
     if (p.startsWith('/__img/')) file = path.join(store.DIR, 'img', path.basename(p));
     if (!file.startsWith(__dirname) && !file.startsWith(store.DIR)) { res.statusCode = 403; return res.end(); }

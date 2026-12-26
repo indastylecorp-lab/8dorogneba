@@ -2,11 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>8 дорог неба: туры, экскурсии и лечение на Хайнане</title>
-<meta name="description" content="Туры на Хайнань из Казахстана, экскурсии с русскоговорящим гидом без предоплаты, помощь в подборе клиники в Санья.">
+<!--HEAD-->
 <meta name="theme-color" content="#121C26">
 <meta name="format-detection" content="telephone=no">
-<link rel="preload" href="/api/content" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -68,7 +66,7 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:roun
   </section>
   <div class="tail">
     <section class="sec"><a class="tile" style="width:100%;height:200px" href="#bays"><img class="ph" id="bImg" src="/assets/new/choose.webp" alt="" loading="lazy"><span class="shade" style="position:absolute;background:linear-gradient(180deg,rgba(14,22,30,0) 34%,rgba(14,22,30,.5) 64%,rgba(14,22,30,.82))"></span><span style="font-size:22px;letter-spacing:-.02em"><span id="bayT">Какую бухту выбрать</span><br><small class="sub" id="bayP" style="font-weight:500;letter-spacing:0">Чем отличаются и кому подойдут</small></span></a></section>
-    <section class="sec"><h2 id="popT">Куда съездить</h2><div class="row" id="pop"></div><a class="btn g" href="#trips">Все экскурсии</a></section>
+    <section class="sec"><h2 id="popT">Куда съездить</h2><div class="row" id="pop"><!--POP--></div><a class="btn g" href="#trips">Все экскурсии</a></section>
     <section class="sec" id="whyS"><h2 id="whyT"></h2><div class="why" id="why"></div></section>
     <section class="sec"><h2 id="teamT">Мы и наша команда онлайн</h2><div class="team" id="team"></div></section>
     <section class="sec" id="rv" hidden><h2 id="rvT">Ваши отзывы</h2><div class="row" id="rvl"></div></section>
@@ -111,7 +109,7 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:roun
 .seg button{flex:1;min-height:46px;border-radius:23px;font-weight:600;font-size:14px;padding:0 6px}.seg button[aria-pressed=true]{background:#fff;color:var(--bg)}
 input[type=search]{width:100%;height:52px;padding:0 20px;border-radius:26px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;-webkit-appearance:none;appearance:none}input::placeholder{color:rgba(255,255,255,.72)}
 </style>
-<main class="scr" id="s-page" tabindex="-1" hidden></main>
+<main class="scr" id="s-page" hidden tabindex="-1"><!--PAGE--></main>
 <style>
 .box{padding:18px 16px;border-radius:24px;background:#1A2733}
 .fld{position:relative;display:block;width:100%;height:52px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left}
@@ -160,27 +158,14 @@ nav.bar{background:linear-gradient(172deg,rgba(255,255,255,.17),rgba(255,255,255
 <dialog id="dMenu" aria-label="Меню"><button type="button" class="rnd" data-x aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><nav id="mnu" aria-label="Все разделы"></nav><div id="mft"></div></dialog>
 <dialog id="dCal" aria-labelledby="dcl"><div class="dh"><button type="button" class="rnd" id="mP" aria-label="Предыдущий месяц"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="dcl" aria-live="polite"></h2><button type="button" class="rnd" id="mN" aria-label="Следующий месяц"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cal" id="cal"></div><p class="lg" id="calH" style="margin:14px 0"></p><button type="button" class="btn g" data-x style="min-height:48px;font-weight:600">Закрыть</button></dialog>
 <dialog id="dSel" aria-labelledby="dsl"><div class="dh"><h2 id="dsl"></h2><button type="button" class="rnd" data-x aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="opts"></div></dialog>
-<noscript><p style="position:fixed;inset:auto 20px 110px;z-index:9">Включите JavaScript, чтобы сайт заработал.</p></noscript>
+<!--DATA-->
 <script>
-// Данные: /api/content (тексты и цены из админки). Фото экскурсий и бухт лежат в assets/new.
-function norm(c,imp){
-  const on=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.active!==false),low=t=>String(t||'').toLowerCase().replace(/ё/g,'е'),has=h=>!!String(h||'').replace(/<[^>]*>/g,'').trim();
-  const from=n=>((imp&&imp.items)||[]).find(it=>!(it.exclude||[]).some(x=>low(n).includes(x))&&(it.match||[]).some(g=>g.every(x=>low(n).includes(x))));
-  return {contacts:c.contacts||{},legal:c.legal||{},social:on(c.social).filter(x=>/^https:\/\//.test(x.url||'')),
-    team:(c.team||[]).map(m=>[m.name||'?',m.role||'',m.photo||'']),reviews:on(c.reviews).filter(x=>has(x.text)),
-    tours:(c.tours||[]).filter(Boolean),cities:on(c.cities).map(x=>({...x,days:x.days||[],nights:x.nights||[]})),
-    bays:on(c.bays).filter(b=>!/^(санья сити|яджоу)$/i.test(b.n.trim())).map(b=>({n:b.n,t:b.text||'',cap:b.cap||'',img:b.img})),
-    combo:on(c.combo).map(b=>({n:b.n,t:b.text||'',cap:b.cap||'',img:b.img})),apps:on(c.apps).map(b=>({n:b.n,t:b.text||''})),info:on(c.info).map(b=>({n:b.n,t:b.text||''})),heal:(c.heal&&c.heal.text)||'',healImg:c.heal&&c.heal.img,home:c.home||{},btn:c.btn||{},filters:(c.filters||[]).filter(f=>f&&f.n),
-    exc:on(c.excursions).map(e=>({id:String(e.id).replace(/[^\w]/g,''),n:e.n,s:e.short||e.n.replace(/\s*\([^)]*\)/g,'').trim(),d:has(e.desc)?e.desc:(from(e.n)||{}).desc||'',img:e.img,kid:e.kid||{},v:(e.variants||[]).map(v=>[v.n,+v.price||0,v.unit||0])})).filter(e=>e.v.length)};
-}
-async function boot(){
-  let c=null;const K='8dn-content';
-  try{const r=await fetch('/api/content');if(!r.ok)throw 0;c=await r.json();try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
-  catch(e){try{c=JSON.parse(localStorage.getItem(K))}catch(x){}if(!c)c=await(await fetch('/content.default.json')).json()}
-  let imp=null;if((c.excursions||[]).some(e=>e&&e.active!==false&&!String(e.desc||'').replace(/<[^>]*>/g,'').trim())){try{imp=await(await fetch('/import/descriptions.json')).json()}catch(e){}}
-  run(norm(c,imp));
-}
-function run(D){
+// Данные и адреса страниц подставляет сервер (api/page.js, lib/seo.js)
+{
+const {D,U,T}=JSON.parse(document.getElementById('data').textContent),KEY=Object.fromEntries(Object.entries(U).map(([k,p])=>[p,k]));
+let key=KEY[location.pathname.replace(/\/+$/,'')||'/']||'home';
+// старые ссылки вида /#trip-e4 открывают новый адрес
+{const h=location.hash.slice(1);if(U[h]&&key==='home'){key=h;history.replaceState(null,'',U[h])}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ic=(d,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke-width="${w}" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -219,7 +204,7 @@ const card=(h,t,s,im,c='')=>`<a class="w ${c} ${im?'':'no'}" href="#${h}">${im?`
 // страница: фото растворяется в фоне, под ним заголовок и текст
 const art=(im,h,back,t,b)=>`<div class="hd"><a class="rnd glass" href="#${back}" data-back aria-label="Назад">${ic(I.l,22)}</a></div><article class="art" style="--h:${h}">${im?`<div class="gal"><img src="${esc(im.u)}" alt="" style="${at(im)}"></div><div class="vl"></div>`:''}<div class="ab ${im?'':'low'}"><h1${t.length>28&&im?' class="hl"':t.length===18?' class="h1l"':''}>${esc(t).replace(/ (на|в|с|и) /g,' $1\u00a0')}</h1>${b}</div></article>`;
 // длинный текст свёрнут, чтобы форма или кнопка были сразу под ним
-let opn='';const fold=h=>{const o=opn===location.hash;return h.replace('class="tx"',`id="txt" class="tx${o?'':' cl'}"`)+`<button type="button" class="mr" id="mr" aria-expanded="${o}" aria-controls="txt"><span>${o?'Свернуть':'Читать полностью'}</span>${ic(I.d,18)}</button>`};
+let opn='';const fold=h=>{const o=opn===key;return h.replace('class="tx"',`id="txt" class="tx${o?'':' cl'}"`)+`<button type="button" class="mr" id="mr" aria-expanded="${o}" aria-controls="txt"><span>${o?'Свернуть':'Читать полностью'}</span>${ic(I.d,18)}</button>`};
 // мягкие переносы по слогам, чтобы выравнивание по ширине не давало дыр
 const HR=(()=>{const V='[аеёиоуыэюя]',N='[бвгджзклмнпрстфхцчшщ]',Q='[йъь]';return [`(${Q})(${N}${V})`,`(${V}${Q}?)([бвгдкптфх][рл]${V})`,`(${V}${N}{1,2})([бвгдкптфх][рл]${V})`,`(${V})(${N}${V})`,`(${V}${N})(${N}${V})`,`(${V}${N}${N})(${N}${V})`,`(${V}${N}${N}${N})(${N}${V})`].map(r=>new RegExp(r,'gi'));})();
 const hw=w=>{for(const r of HR)for(let k=0;k<2;k++)w=w.replace(r,'$1\u00ad$2');const p=w.split('\u00ad');while(p.length>1&&p[0].length<3)p.splice(0,2,p[0]+p[1]);while(p.length>1&&p.at(-1).length<3)p.splice(-2,2,p.at(-2)+p.at(-1));return p.join('\u00ad')};
@@ -253,17 +238,18 @@ const price=v=>v[1]?v[1]+' ¥'+(v[2]?PER[v[2]]:''):'бесплатно';
 const O={};
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 const vn=q=>q[0]+(q[1]?', '+price(q):'');
-const say=(id,v)=>id==='xVar'?vn(ex(location.hash.split('-')[1]).v[v]):!/^\d+$/.test(v)?v:id==='fNights'?v+' '+pl(+v,'ночь','ночи','ночей'):id.startsWith('age')?(+v?v+' '+pl(+v,'год','года','лет'):'Младше года'):v;
-const sel=(id,l,o,v,ph,dis)=>{O[id]={l,o,v:String(v)};return `<button type="button" class="fld" id="${id}" data-s ${dis?'disabled':''} aria-haspopup="dialog"><span>${l}</span><b>${esc(v===''?ph:id==='xVar'?ex(location.hash.split('-')[1]).v[v][0]:say(id,v))}</b>${ic(I.d)}</button>`};
+const say=(id,v)=>id==='xVar'?vn(ex(key.split('-')[1]).v[v]):!/^\d+$/.test(v)?v:id==='fNights'?v+' '+pl(+v,'ночь','ночи','ночей'):id.startsWith('age')?(+v?v+' '+pl(+v,'год','года','лет'):'Младше года'):v;
+const sel=(id,l,o,v,ph,dis)=>{O[id]={l,o,v:String(v)};return `<button type="button" class="fld" id="${id}" data-s ${dis?'disabled':''} aria-haspopup="dialog"><span>${l}</span><b>${esc(v===''?ph:id==='xVar'?ex(key.split('-')[1]).v[v][0]:say(id,v))}</b>${ic(I.d)}</button>`};
 const cnt=(k,l,n,h='')=>`<div class="cnt"><span>${l}${h?`<small>${h}</small>`:''}</span><button type="button" data-c="${k}" data-by="-1" aria-label="${l}: меньше">${ic(I.m,18,2.2)}</button><output>${n}</output><button type="button" data-c="${k}" data-by="1" aria-label="${l}: больше">${ic(I.p,18,2.2)}</button></div>`;
 const dt=(id,l,v,ph,dis)=>`<button type="button" class="fld" id="${id}" ${dis?'disabled':''}><span>${l}</span><b>${v||ph}</b>${ic(I.c)}</button>`;
 const DN=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 
 const TR=D.tours.length?D.tours:['Санья','Санья + Хайкоу','Санья + Чунцин'];
+const TT=plain(D.tour.text).textContent.trim()?fmt(D.tour.text):'';
 function tour(){
   const c=D.cities.find(x=>x.n===F.city),rq=c&&c.mode==='request';
   const msg=`Здравствуйте! Хочу подобрать тур.\nТур: ${F.tour}\nГород вылета: ${F.city||'не выбрано'}\nДата вылета: ${rq?'по запросу':F.date||'не выбрано'}\nНочей: ${rq?'по запросу':F.nights||'не выбрано'}\nВзрослых: ${F.ad}\nДетей: ${F.ch}${F.ch?` (возраст: ${F.ages.slice(0,F.ch).map(a=>a||'?').join(', ')})`:''}\nБухта: ${F.bay||'не выбрано'}`;
-  pg.innerHTML=wrap('sunset',hd('Подбор тура'),
+  pg.innerHTML=wrap('sunset',hd(D.tour.t),
    `<div class="frm">`+sel('fTour','Выбрать тур',TR,F.tour,'Выберите')
    +sel('fCity','Город вылета',D.cities.map(x=>x.n),F.city,'Выберите')
    +dt('fDate',c&&!rq?'Дата вылета: '+c.days.map(d=>DN[d]).join(', '):'Дата вылета',rq?'По запросу':F.date,c?'Выберите дату':'Сначала выберите город',!c||rq)
@@ -271,7 +257,7 @@ function tour(){
    +cnt('ad','Взрослые',F.ad)+cnt('ch','Дети',F.ch)
    +(F.ch?[...Array(F.ch)].map((_,i)=>sel('age'+i,F.ch>1?`Возраст ребёнка ${i+1}`:'Возраст ребёнка',[...Array(18).keys()],F.ages[i]??'','Полных лет')).join('')+'<p class="sub" style="padding:0 6px">Полных лет на момент окончания поездки</p>':'')
    +sel('fBay','Бухта',[...D.bays.map(b=>b.n),'Нужен совет'],F.bay,'Выберите')
-   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn',esc(D.btn.tourWa||'Отправить в WhatsApp'),'min-height:50px')}${out(tg(msg),'btn g',esc(D.btn.tourTg||'Отправить в Telegram'),'min-height:50px')}</div></div>`);
+   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn',esc(D.btn.tourWa||'Отправить в WhatsApp'),'min-height:50px')}${out(tg(msg),'btn g',esc(D.btn.tourTg||'Отправить в Telegram'),'min-height:50px')}</div></div>`+(TT?`<section class="box" style="margin-top:14px">${TT}</section>`:''));
 }
 const total=(v,n)=>v[1]?(v[2]?v[1]+' ¥':n*v[1]+' ¥'):'0 ¥';
 function trip(id){
@@ -326,10 +312,15 @@ const SI={
 const SOC=D.social.length?D.social.map(x=>[x.n,x.url,SI[x.k]||SI.link]):[['Instagram','https://www.instagram.com/8dorog.travel',SI.instagram],['TikTok','https://www.tiktok.com/@8dorog.travel',SI.tiktok]];
 $('#mft').innerHTML=`<img src="/assets/new/logo-full.webp" alt="8 дорог неба, туристическое агентство"><span>${esc(String(L.address||'').replace(/^Республика Казахстан,\s*(город\s*)?/,''))}</span><p class="soc">${SOC.map(([n,u,p])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}"><svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.6">${p}</svg></a>`).join('')}</p>`;
 
-let depth=0,back=false;const pos={};let last='';
+let depth=history.state?.d||0,back=false;const pos={};let last='';
+function go(k,rep){if(k===key)return;key=k;if(!rep)depth++;history[rep?'replaceState':'pushState']({d:depth},'',U[k]);route()}
+// в ссылках страниц ключи вида #trip-e4 превращаются в настоящие адреса
+const links=()=>$$('a[href^="#"]').forEach(a=>{const p=U[a.getAttribute('href').slice(1)];if(p)a.setAttribute('href',p)});
+new MutationObserver(links).observe(document.body,{childList:true,subtree:true});
 function route(){
-  const h=location.hash.slice(1)||'home',[a,b,c]=h.split('-');
+  const h=key,[a,b,c]=h.split('-');
   if(last)pos[last]=(last==='home'?$('#s-home'):pg).scrollTop;
+  document.title=T[h]||document.title;$('link[rel=canonical]')?.setAttribute('href',new URL(U[h]||'/',$('link[rel=canonical]').href).href);
   const R={tour,all,trips:all,bays,combo,heal,trip:()=>trip(b),bay:()=>bay(+b),memo:()=>c!=null?memoP(b,+c):memo(b==='info'?'info':'apps')};
   if(a==='combo'&&b!=null)R.combo=()=>comboP(+b);
   const own=!R[a],k='home';
@@ -337,18 +328,18 @@ function route(){
   if(!own){R[a]();pg.scrollTop=back?pos[h]||0:0}else $('#s-home').scrollTop=back?pos.home||0:0;
   const tab=own?k:/^(trip|trips|all)$/.test(a)?'trips':a;
   $$('#bar [data-k]').forEach(e=>{const o=e.dataset.k===tab;e.classList.toggle('on',o);o?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current')});
-  if(!back&&opn!==location.hash)opn='';last=h;back=false;
+  if(!back&&opn!==key)opn='';last=h;back=false;links();
 }
-addEventListener('hashchange',route);addEventListener('popstate',()=>{});
+addEventListener('popstate',()=>{const h=location.hash.slice(1);if(U[h]){go(h,1);return}key=KEY[location.pathname]||'home';depth=history.state?.d||0;$$('dialog[open]').forEach(d=>d.close());back=true;route()});
 document.addEventListener('click',e=>{
   const q=s=>e.target.closest(s);let b;
-  if(b=q('[data-back]')){if(depth>0){e.preventDefault();depth-=1;back=true;history.back()}return}
-  if(b=q('a[href^="#"]')){b.closest('dialog')?.close();if(b.dataset.bay)F.bay=b.dataset.bay;if(b.getAttribute('href')!=='#'+(location.hash.slice(1)||'home'))depth++;else if(last==='home')$('#s-home').scrollTo({top:0,behavior:smooth()});return}
+  if(b=q('[data-back]')){e.preventDefault();if(depth>0)history.back();else go(KEY[b.pathname]||'home',1);return}
+  if(b=q('a[href]')){const k=b.origin===location.origin&&!b.target&&KEY[b.pathname];if(!k||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();b.closest('dialog')?.close();if(b.dataset.bay)F.bay=b.dataset.bay;if(k!==key)go(k);else if(k==='home')$('#s-home').scrollTo({top:0,behavior:smooth()});return}
   if(q('#bMenu'))return op($('#dMenu'));
   if(b=q('dialog [data-x]'))return b.closest('dialog').close();
   if(e.target.tagName==='DIALOG')return e.target.close();
-  if(b=q('[data-memo]')){memo(b.dataset.memo);return}
-  if(b=q('#mr')){const o=opn!==location.hash,t=$('#txt');opn=o?location.hash:'';t.classList.toggle('cl',!o);b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Свернуть':'Читать полностью';if(!o){const y=t.getBoundingClientRect().top;if(y<90)pg.scrollTop+=y-170}return}
+  if(b=q('[data-memo]')){go(b.dataset.memo==='info'?'memo-info':'memo',1);return}
+  if(b=q('#mr')){const o=opn!==key,t=$('#txt');opn=o?key:'';t.classList.toggle('cl',!o);b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Свернуть':'Читать полностью';if(!o){const y=t.getBoundingClientRect().top;if(y<90)pg.scrollTop+=y-170}return}
   if(q('#sb')){so=!so;sq='';all();if(so)$('#q').focus();return}
   if(b=q('[data-f]')){const x=$('.fl').scrollLeft;fl=b.dataset.f;all();$('.fl').scrollLeft=x;pg.scrollTop=0;return}
   if(b=q('[data-c]')){const k=b.dataset.c,by=+b.dataset.by,o=k[0]==='x'?F.x[last.split('-')[1]]:F,f={xn:'n',xk:'k',xf:'f'}[k]||k,[lo,hi]={ad:[1,9],ch:[0,6],xn:[1,15],xk:[0,9],xf:[0,9]}[k];o[f]=Math.min(hi,Math.max(lo,(o[f]||0)+by));return keep(redraw,`[data-c="${k}"][data-by="${by}"]`)}
@@ -384,7 +375,6 @@ $('#cal').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){$('#
 
 route();$('#ld')?.remove();
 }
-boot().catch(()=>{const l=document.querySelector('#ld');if(l)l.innerHTML='Нет связи. <a href="" style="text-decoration:underline">Обновить</a>'});
 </script>
 </body>
 </html>
