@@ -635,7 +635,7 @@
       "variants": [
         {
           "n": "Стандартная",
-          "price": 370,
+          "price": 340,
           "perBoat": false,
           "unit": 0
         }
@@ -845,7 +845,7 @@
       "variants": [
         {
           "n": "С гидом (зиплайн + шоу + обед)",
-          "price": 260,
+          "price": 280,
           "perBoat": false,
           "unit": 0
         },
