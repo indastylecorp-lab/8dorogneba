@@ -1499,13 +1499,10 @@
     "rvT": "Ваши отзывы",
     "safeT": "«8 дорог неба» — это безопасно",
     "hero": {
-      "u": "/assets/new/hero.webp",
+      "u": "/assets/new/hero-sanyabay.webp",
       "s": "",
       "h": "",
-      "f": [
-        74,
-        50
-      ],
+      "f": [25, 50],
       "c": 0
     },
     "bay": {
