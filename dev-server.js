@@ -25,7 +25,7 @@ http.createServer(async (req, res) => {
     if (p === '/api/order') return await H.order(req, res);
     if (p === '/robots.txt' || p === '/api/robots') return H.robots(req, res);
     if (p === '/sitemap.xml') return await H.sitemap(req, res);
-    if (/^\/(tury-hainan|lechenie|ekskursii|buhty|kombinirovannye-tury|pamyatka)?(\/|$)/.test(p)) { req.query = { p }; return await H.page(req, res); }
+    if (/^\/(tury-hainan|lechenie|ekskursii|buhty|kombinirovannye-tury|kruizy|pamyatka)?(\/|$)/.test(p)) { req.query = { p }; return await H.page(req, res); }
     let f = p === '/admin' ? '/admin.html' : p === '/old' ? '/old.html' : p;
     let file = path.join(__dirname, f);
     if (p.startsWith('/__img/')) file = path.join(store.DIR, 'img', path.basename(p));

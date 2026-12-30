@@ -47,6 +47,10 @@
       "destination": "/api/page?p=/kombinirovannye-tury"
     },
     {
+      "source": "/kruizy",
+      "destination": "/api/page?p=/kruizy"
+    },
+    {
       "source": "/pamyatka",
       "destination": "/api/page?p=/pamyatka"
     },
@@ -61,6 +65,10 @@
     {
       "source": "/kombinirovannye-tury/:a",
       "destination": "/api/page?p=/kombinirovannye-tury/:a"
+    },
+    {
+      "source": "/kruizy/:a",
+      "destination": "/api/page?p=/kruizy/:a"
     },
     {
       "source": "/pamyatka/:a",
