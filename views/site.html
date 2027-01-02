@@ -310,7 +310,12 @@ const cruise=i=>{const x=D.cruises[i];if(!x)return cruises();const l=crDates(x);
   const t=plain(fmt(x.t,x.n)),w=[...t.querySelectorAll('.nt')].find(e=>/^\s*Важно/.test(e.textContent));if(w)w.remove();
   pg.innerHTML=art(x.img||null,'38vh',one()?'combo':'cruise',x.n,`${x.cap?`<p class="ld">${esc(x.cap)}</p>`:''}${fold(t.innerHTML)}${w?`<div class="box" style="margin-top:16px;padding:13px 16px;border-radius:18px;font-size:14.5px;line-height:1.45">${w.innerHTML}</div>`:''}<div class="frm" style="margin-top:10px">${l.length?sel('crDt','Дата круиза',l,c,'Выберите дату'):''}${out(wa(m),'btn','Узнать цену в WhatsApp','min-height:50px')}${out(tg(m),'btn g','Узнать цену в Telegram','min-height:50px')}</div>`);pg.querySelector('.art').classList.add('lt')};
 const comboP=i=>{const x=D.combo[i];if(!x)return combo();pg.innerHTML=art(x.img||null,/чунцин/i.test(x.n)?'54vh':'48vh','combo',x.n,(/\d/.test(x.cap)?`<p class="ld">${esc(x.cap)}</p>`:'')+fmt(x.t,x.n)+two(`Здравствуйте! Интересует комбинированный тур: ${x.n}.`));pg.querySelector('.art').classList.add('lt')};
-const heal=()=>{pg.innerHTML=art(D.healImg||null,'48vh','home','Лечение на Хайнане',fmt(D.heal.replace('из пункта 1','из первого пункта').replace('из пункта 3','из третьего пункта'))+two('Здравствуйте! Нужна консультация по лечению на Хайнане.',C.waHeal,'heal'));
+// лечение: два направления карточками, как Premium
+const heals=()=>pg.innerHTML=flat(hd('Лечение на Хайнане','Китайская и западная медицина'),`<div id="res">${card('heal-sanya','Лечение в Санья',D.healCap,D.healImg,'big')}${card('heal-check',D.med.n,D.med.cap,D.med.img,'big')}</div>`);
+let medT='check';
+const med=()=>{pg.innerHTML=art(D.med.img||null,'44vh','heal',D.med.n,`<p class="ld">${esc(D.med.cap)}</p><div class="seg" style="margin-top:16px">${[['check','Чекап'],['about','О Лэчэне']].map(([k,t])=>`<button type="button" data-med="${k}" aria-pressed="${k===medT}">${t}</button>`).join('')}</div>${fmt(D.med[medT])}${two('Здравствуйте! Хочу узнать стоимость чекапа в Боао Лэчэн.',C.waHeal,'heal')}`);pg.querySelector('.art').classList.add('lt')};
+pg.addEventListener('click',e=>{const b=e.target.closest('[data-med]');if(b&&b.dataset.med!==medT){const y=pg.scrollTop;medT=b.dataset.med;med();pg.scrollTop=y}});
+const heal=()=>{pg.innerHTML=art(D.healImg||null,'48vh','heal','Лечение в Санья',`<p class="ld">${esc(D.healCap)}</p>`+fmt(D.heal.replace('из пункта 1','из первого пункта').replace('из пункта 3','из третьего пункта'))+two('Здравствуйте! Нужна консультация по лечению на Хайнане.',C.waHeal,'heal'));
   pg.querySelector('.art').classList.add('lt');const t=pg.querySelector('.tx');[...t.querySelectorAll('h2')].forEach(h=>{const ok=/внимание/.test(h.textContent),s=document.createElement('section');s.className='hs '+(ok?'ok':'no');h.before(s);let n=h.nextElementSibling;h.innerHTML=`<i>${ic(ok?I.ok:I.no,20,2)}</i>`+h.innerHTML;s.append(h);while(n&&n.matches('.it')){const k=n.nextElementSibling;s.append(n);n=k}})};
 const memo=k=>pg.innerHTML=flat(hd('Памятка туриста','Всё, что пригодится в Китае'),`<div class="seg">${[['apps','Приложения'],['info','О стране']].map(([a,t])=>`<button type="button" data-memo="${a}" aria-pressed="${a===k}">${t}</button>`).join('')}</div>`+lines(D[k].map((x,i)=>[`memo-${k}-${i}`,x.n])));
 const memoP=(k,i)=>D[k]?.[i]?pg.innerHTML=art(null,'0px',k==='info'?'memo-info':'memo',D[k][i].n,fmt(D[k][i].t)):memo('apps');
@@ -340,7 +345,7 @@ function route(){
   const h=key,[a,b,c]=h.split('-');
   if(last)pos[last]=(last==='home'?$('#s-home'):pg).scrollTop;
   document.title=T[h]||document.title;$('link[rel=canonical]')?.setAttribute('href',new URL(U[h]||'/',$('link[rel=canonical]').href).href);
-  const R={tour,all,trips:all,bays,combo,heal,cruise:()=>b!=null?cruise(+b):cruises(),trip:()=>trip(b),bay:()=>bay(+b),memo:()=>c!=null?memoP(b,+c):memo(b==='info'?'info':'apps')};
+  const R={tour,all,trips:all,bays,combo,heal:()=>b==='sanya'?heal():b==='check'?med():heals(),cruise:()=>b!=null?cruise(+b):cruises(),trip:()=>trip(b),bay:()=>bay(+b),memo:()=>c!=null?memoP(b,+c):memo(b==='info'?'info':'apps')};
   if(a==='combo'&&b!=null)R.combo=()=>comboP(+b);
   const own=!R[a],k='home';
   $('#s-home').hidden=!own;pg.hidden=own;
