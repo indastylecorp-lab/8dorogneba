@@ -11,6 +11,11 @@
       "source": "/new",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/chekap",
+      "destination": "/lechenie/chekap-lechen",
+      "permanent": false
     }
   ],
   "rewrites": [
