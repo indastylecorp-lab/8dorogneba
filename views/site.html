@@ -252,7 +252,6 @@ const dt=(id,l,v,ph,dis)=>`<button type="button" class="fld" id="${id}" ${dis?'d
 const DN=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 
 const TR=D.tours.length?D.tours:['Санья','Санья + Хайкоу','Санья + Чунцин'];
-const TT=plain(D.tour.text).textContent.trim()?fmt(D.tour.text):'';
 function tour(){
   const c=D.cities.find(x=>x.n===F.city),rq=c&&c.mode==='request';
   const msg=`Здравствуйте! Хочу подобрать тур.\nТур: ${F.tour}\nГород вылета: ${F.city||'не выбрано'}\nДата вылета: ${rq?'по запросу':F.date||'не выбрано'}\nНочей: ${rq?'по запросу':F.nights||'не выбрано'}\nВзрослых: ${F.ad}\nДетей: ${F.ch}${F.ch?` (возраст: ${F.ages.slice(0,F.ch).map(a=>a||'?').join(', ')})`:''}\nБухта: ${F.bay||'не выбрано'}`;
@@ -264,7 +263,7 @@ function tour(){
    +cnt('ad','Взрослые',F.ad)+cnt('ch','Дети',F.ch)
    +(F.ch?[...Array(F.ch)].map((_,i)=>sel('age'+i,F.ch>1?`Возраст ребёнка ${i+1}`:'Возраст ребёнка',[...Array(18).keys()],F.ages[i]??'','Полных лет')).join('')+'<p class="sub" style="padding:0 6px">Полных лет на момент окончания поездки</p>':'')
    +sel('fBay','Бухта',[...D.bays.map(b=>b.n),'Нужен совет'],F.bay,'Выберите')
-   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn',esc(D.btn.tourWa||'Отправить в WhatsApp'),'min-height:50px')}${out(tg(msg),'btn g',esc(D.btn.tourTg||'Отправить в Telegram'),'min-height:50px')}</div></div>`+(TT?`<section class="box" style="margin-top:14px">${TT}</section>`:''));
+   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn',esc(D.btn.tourWa||'Отправить в WhatsApp'),'min-height:50px')}${out(tg(msg),'btn g',esc(D.btn.tourTg||'Отправить в Telegram'),'min-height:50px')}</div></div>`);
 }
 const total=(v,n)=>v[1]?(v[2]?v[1]+' ¥':n*v[1]+' ¥'):'0 ¥';
 let WM='';
