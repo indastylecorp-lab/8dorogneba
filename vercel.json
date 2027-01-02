@@ -35,6 +35,10 @@
       "destination": "/api/page?p=/lechenie"
     },
     {
+      "source": "/lechenie/:a",
+      "destination": "/api/page?p=/lechenie/:a"
+    },
+    {
       "source": "/ekskursii",
       "destination": "/api/page?p=/ekskursii"
     },
