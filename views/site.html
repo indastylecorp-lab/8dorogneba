@@ -264,7 +264,7 @@ function tour(){
    +cnt('ad','Взрослые',F.ad)+cnt('ch','Дети',F.ch)
    +(F.ch?[...Array(F.ch)].map((_,i)=>sel('age'+i,F.ch>1?`Возраст ребёнка ${i+1}`:'Возраст ребёнка',[...Array(18).keys()],F.ages[i]??'','Полных лет')).join('')+'<p class="sub" style="padding:0 6px">Полных лет на момент окончания поездки</p>':'')
    +sel('fBay','Бухта',[...D.bays.map(b=>b.n),'Нужен совет'],F.bay,'Выберите')
-   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn',esc(D.btn.tourWa||'Отправить в WhatsApp'),'min-height:50px')}${out(tg(msg),'btn g',esc(D.btn.tourTg||'Отправить в Telegram'),'min-height:50px')}</div></div>`+(TT?`<section class="box" style="margin-top:14px">${TT}</section>`:''));
+   +`<div class="frm" style="margin-top:4px">${out(wa(msg),'btn',esc(D.btn.tourWa||'Отправить в WhatsApp'),'min-height:50px')}${out(tg(msg),'btn g',esc(D.btn.tourTg||'Отправить в Telegram'),'min-height:50px')}</div></div>`+(TT?`<details class="pk" style="margin-top:6px"><summary><span>Подробнее о турах<small>Виды туров и дни вылета</small></span>${ic(I.d,20)}</summary>${TT}</details>`:''));
 }
 const total=(v,n)=>v[1]?(v[2]?v[1]+' ¥':n*v[1]+' ¥'):'0 ¥';
 let WM='';
